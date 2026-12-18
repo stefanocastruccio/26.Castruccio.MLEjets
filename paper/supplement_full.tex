@@ -1,0 +1,53 @@
+% Complete Supplementary Material (numbering F). Build with paper/build.sh.
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1in]{geometry}% JRSSB format: 12pt, A4; single-spaced (supplementary material)
+\usepackage[authoryear,round]{natbib}
+\usepackage{booktabs,enumitem,graphicx,longtable,caption,array}
+\usepackage{xr-hyper}
+\usepackage[colorlinks,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\externaldocument[M-]{main}
+\input{macros}
+\renewcommand{\thesection}{F\arabic{section}}
+\renewcommand{\thetheorem}{F\arabic{theorem}}
+\renewcommand{\theproposition}{F\arabic{proposition}}
+\renewcommand{\thelemma}{F\arabic{lemma}}
+\renewcommand{\thecorollary}{F\arabic{corollary}}
+\renewcommand{\theremark}{F\arabic{remark}}
+\renewcommand{\theexample}{F\arabic{example}}
+\renewcommand{\theconjecture}{F\arabic{conjecture}}
+\renewcommand{\theassumption}{F\arabic{assumption}}
+\renewcommand{\theequation}{F\arabic{equation}}
+\renewcommand{\thetable}{F\arabic{table}}
+\renewcommand{\thefigure}{F\arabic{figure}}
+
+\title{Complete Supplementary Material for ``Efficient estimation for Gaussian fields under infill asymptotics: a unified theory''}
+\author{Stefano Castruccio}
+\date{Draft, \today}
+
+\begin{document}
+\sloppy
+\maketitle
+\noindent This is the complete supplement: it contains every statement and proof behind the main text, numbered with the prefix F. The shorter journal supplement (numbering S) contains every section except Section~\ref{app:numerics}, without remarks and examples; it keeps the proofs of Sections~\ref{sec:designs}, \ref{sec:pc-grids} and~\ref{sec:nugget}, identical to those here, and replaces every other proof by a pointer to this supplement. Section~\ref{sec:guide} is a guide, and Section~\ref{sec:outlines} outlines the proofs of the results of the main text. Sections~\ref{sec:tooltrace}--\ref{sec:toolfar} prove five tools used throughout: the trace representation, test vectors, identifiability, an abstract likelihood theorem, and the region far from the true smoothness. Sections~\ref{sec:designs}--\ref{sec:semipar} apply them, in the order of the main text: without measurement error to general designs (Section~\ref{sec:designs}, including the comparison with the quadrature estimator) and regular grids (Section~\ref{sec:pc-grids}), with measurement error to general designs and grids (Section~\ref{sec:nugget}), and, in both settings, to an unknown mean, posterior distributions (Section~\ref{sec:remlbvm}) and misspecification (Section~\ref{sec:semipar}). Section~\ref{sec:coverage} compares the results with earlier ones, Section~\ref{sec:numerics} contains the simulation study, Section~\ref{sec:num:more} further numerical studies, and Section~\ref{sec:complements} gives in full the passages that the main text shortens. Section~\ref{app:numerics} contains exact information computations and simulation tables.
+
+\input{supp/guide}
+\input{supp/notation}
+\input{supp/outlines}
+\input{supp/tool_trace}
+\input{supp/tool_test}
+\input{supp/tool_kl}
+\input{supp/tool_lik}
+\input{supp/tool_far}
+\input{supp/part1}
+\input{supp/part3}
+\input{supp/part2}
+\input{supp/remlbvm}
+\input{supp/semipar}
+\input{supp/coverage}
+\input{supp/simulations}
+\input{supp/numerics_more}
+\input{supp/complements}
+\input{supp/appendix_numerics}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

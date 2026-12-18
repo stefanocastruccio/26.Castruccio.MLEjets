@@ -1,0 +1,60 @@
+name: Lean
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build and check the Lean proofs
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan (the toolchain is read from lean/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          bash /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache the toolchain and the build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            lean/.lake
+          key: lean-${{ runner.os }}-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}-${{ github.sha }}
+          restore-keys: |
+            lean-${{ runner.os }}-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}-
+
+      - name: Get the compiled Mathlib
+        run: lake exe cache get
+
+      - name: Build
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+          if grep -q "declaration uses 'sorry'" build.log; then
+            echo "::error::a declaration uses sorry"; exit 1
+          fi
+
+      - name: Library-wide axiom check
+        run: lake env lean AxiomsCheck.lean
+
+      - name: Per-result check and side-by-side table
+        run: python3 scripts/verify_table.py
+
+      - name: The committed table is up to date
+        run: git diff --exit-code -- VERIFICATION_TABLE.md VerifyTable.lean
+
+      - name: Upload the table
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-table
+          path: lean/VERIFICATION_TABLE.md

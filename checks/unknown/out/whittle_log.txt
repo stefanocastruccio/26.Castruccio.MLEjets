@@ -1,0 +1,5 @@
+n=1e3: (tc,th)=0.733 (tc,b)=-0.347 (th,b)=0.309  J_thth=0.900  J_thb/J_bb^(1/2)=0.294  slope check log(n)/(2pi)=1.099
+n=1e4: (tc,th)=0.650 (tc,b)=-0.347 (th,b)=0.341  J_thth=1.257  J_thb/J_bb^(1/2)=0.383  slope check log(n)/(2pi)=1.466
+n=1e6: (tc,th)=0.532 (tc,b)=-0.348 (th,b)=0.324  J_thth=1.985  J_thb/J_bb^(1/2)=0.456  slope check log(n)/(2pi)=2.199
+n=1e8: (tc,th)=0.456 (tc,b)=-0.348 (th,b)=0.286  J_thth=2.718  J_thb/J_bb^(1/2)=0.472  slope check log(n)/(2pi)=2.932
+n=1e12: (tc,th)=0.368 (tc,b)=-0.348 (th,b)=0.232  J_thth=4.184  J_thb/J_bb^(1/2)=0.475  slope check log(n)/(2pi)=4.398

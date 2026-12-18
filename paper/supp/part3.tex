@@ -1,0 +1,982 @@
+\section{Regular grids}\label{sec:pc-grids}
+This section states the results for regular grids $G_h=h\Z^d\cap D$ (Section~\ref{M-sec:part3} of the main text, and Corollary~\ref{M-cor:closedform}; grids with measurement error are treated in Section~\ref{sec:pb-grid}) with their exact assumptions and proves them from the tools. The information is a trace (Lemma~\ref{lem:trace}),
+bounded above by the Christoffel bound (Lemma~\ref{lem:christoffel}) and below by tapered exponentials (Lemmas~\ref{lem:taper}, \ref{lem:tv-gridsum}, \ref{lem:lower}); these computations and the limit $\Gamma$ are done here.
+The likelihood statements follow from Theorem~\ref{thm:lk-main} once its hypotheses are verified on grids (Section~\ref{sec:pc-verify}), identifiability from Proposition~\ref{prop:kl-ID}, the statements about the field on $D$
+from Theorem~\ref{thm:lk-field}, and the far region for unknown smoothness from Corollary~\ref{cor:far}(a). Throughout, $n=\#G_h$, limits are as $h\to0$, $c,C$ are positive constants that may change between
+occurrences, and the notation is that of Sections~\ref{sec:setting} and~\ref{sec:operator}.
+
+\subsection{Global conditions for maximum likelihood on grids}\label{sec:gridglobal}
+Maximum likelihood on grids (Theorem~\ref{M-thm:main1}(b) applied on grids, and Theorem~\ref{thm:globalmle}) uses the following global conditions, in the notation of Section~\ref{M-sec:part1} ($\tilde I_h$, $f_h$, $C_h$ and $\Delta_h$ of
+Assumption~\ref{ass:nondeg}); Section~\ref{sec:proofthm2} reduces them to Assumptions~\ref{ass:D}, \ref{ass:J} and~\ref{ass:K} below.
+
+\begin{assumption}[Global identifiability]\label{ass:global}
+The smoothness is known, and the parameter set is $\Theta\times H$, with $\Theta$ a compact box containing $\tjetz$ in its interior and $H$ a compact
+convex set with nonempty interior (or a single point). Assumptions~\ref{ass:ellip} and~\ref{ass:scorebounds} hold uniformly on a neighbourhood of $\Theta\times H$, including the bounds on gradients in $\omega$ and $|\nabla_\omega\log f|\le Cw_1$ at every point of it, and
+$\int_{C_h}(f_{\tjet,\tremz,h}/f_{\tjetz,\tremz,h}-1)^2\,d\omega\ge c|\Delta_h^{-1}(\tjet-\tjetz)|^2-C$ for $\tjet\in\Theta$.
+\end{assumption}
+
+\begin{assumption}[Global identifiability with unknown smoothness]\label{ass:globalbeta}
+The smoothness is unknown. The set $\Theta$ is a compact box containing $\tjetz$ in its interior,
+with smoothness in $[\beta_-,\beta_+]$, $\beta_->d/2$; if there is a nuisance, $H$ is as in Assumption~\ref{ass:global}. On a neighbourhood of $\Theta\times H$ (of $\Theta$ if there is no nuisance), each $f_{\tjet,\trem}$ satisfies Assumption~\ref{ass:ellip} with its own smoothness, and
+Assumption~\ref{ass:scorebounds} holds there, including the bounds on gradients in $\omega$ and $|\nabla_\omega\log f|\le Cw_1$ at every point. At frequencies of order $1/h$, a change of the smoothness changes the shape of the spectral density, not only its
+level (the \emph{band condition}): with $B_h=\{\pi/(4h)\le|\omega|\le\pi/(2h)\}$,
+$\inf_{a\in\R}h^d\int_{B_h}\min\{(\log f_{\tjet,h}/f_{\tjetz,h}-a)^2,1\}\,d\omega\ge c\min\{(\beta-\beta_0)^2,1\}$ whenever $|\beta-\beta_0|\ge1/\log(1/h)$. Finally, the inequality of Assumption~\ref{ass:global}
+holds in centred coordinates, $\tjetc$ in place of $\tjet$, for $|\beta-\beta_0|\le C_0/\log(1/h)$, with a constant depending on $C_0$.
+\end{assumption}
+
+\subsection{Known smoothness}\label{sec:known}
+Here the smoothness is known and every coordinate is a jet coordinate: its score symbol decays no faster than $|\omega|^{-d/2}$. Theorem~\ref{thm:info} compares the exact and the Whittle information,
+Theorem~\ref{thm:lan} gives local asymptotic normality and Theorem~\ref{thm:mle} the limit of the maximum likelihood and REML estimators. $\theta_0$ is the true parameter, $\Theta$ a compact box containing it
+in its interior, and the assumptions are made on an open convex neighbourhood $\Theta'$ of $\Theta$.
+
+\begin{assumption}[Power-law decay]\label{ass:A}
+$f_\theta$ is even and continuous, $2\beta>d$, and $c(1+|\omega|)^{-2\beta}\le f_\theta(\omega)\le C(1+|\omega|)^{-2\beta}$ for all $\omega\in\R^d$, $\theta\in\Theta'$.
+\end{assumption}
+
+\begin{assumption}[Score symbols]\label{ass:B}
+There are $\gamma_1,\dots,\gamma_p\in[0,d/2]$ such that, with $w_j=w_{\gamma_j}$, for all $\theta\in\Theta'$ and $\omega\in\R^d$: $\theta\mapsto f_\theta(\omega)$ is $C^2$, and
+\begin{itemize}
+\item[(B1)] $|\partial_jf_\theta|\le Cw_jf_\theta$ and $|\partial_j\partial_kf_\theta|\le Cw_jw_kf_\theta$;
+\item[(B2)] $f_\theta$ and $\partial_jf_\theta$ are $C^1$ in $\omega$, with $|\nabla_\omega f_\theta|\le C(1+|\omega|)^{-1}f_\theta$ and $|\nabla_\omega\partial_jf_\theta|\le Cw_j(1+|\omega|)^{-1}f_\theta$.
+\end{itemize}
+\end{assumption}
+\noindent Away from $\theta_0$, the gradient bounds (B2) are used only to verify (K): through the bound on $\nabla_\omega r_\theta$ in Lemma~\ref{lem:pc-K}, in the proofs of Theorems~\ref{thm:mle}
+and~\ref{thm:jointmle} and of the likelihood part of Theorem~\ref{thm:gdperiodic}. Elsewhere they enter only through Lemma~\ref{lem:pc-facts} with $F=f_{\theta_0,h}$ (with a nuisance,
+$F=f_{\tjetz,\trem,h}$, $\trem\in H$). So Theorems~\ref{thm:info}, \ref{thm:lan}, \ref{thm:nuislan}, \ref{thm:onestep} and~\ref{thm:nugget} hold with (B2) required only at $\theta_0$ (at
+$(\tjetz,\trem)$, $\trem\in H$, with a nuisance), which is what Assumption~\ref{ass:scorebounds} provides.
+
+\noindent Below, $m_j=m_{\gamma_j}$ is the periodic envelope ($=w_j$ on $C_h$). The \emph{score symbols} at $\theta$ are $s_{\theta,j}=(\partial_jf_\theta)_h/f_{\theta,h}$, and the \emph{Whittle information} is
+\[
+\tilde I_h(\theta)=\frac{|D|}{2(2\pi)^d}\int_{C_h}s_\theta s_\theta^\top\,d\omega,\qquad s_\theta=(s_{\theta,1},\dots,s_{\theta,p})^\top .
+\]
+Write $\tilde I_h=\tilde I_h(\theta_0)$, $s_j=s_{\theta_0,j}$ and $\Delta_h=\operatorname{diag}(\tilde I_h)^{-1/2}$.
+
+\begin{assumption}[Growth and nondegeneracy at $\theta_0$]\label{ass:C}
+$\int_{C_h}m_j^2\,d\omega\le C\tilde I_{h,jj}$ for each $j$; and $\Delta_h\tilde I_h\Delta_h\to\Gamma$, a positive definite matrix.
+\end{assumption}
+
+\begin{assumption}[Global identifiability]\label{ass:D}
+For all $\theta\in\Theta$ and small $h$, $\int_{C_h}(f_{\theta,h}/f_{\theta_0,h}-1)^2\,d\omega\ge c|\Delta_h^{-1}(\theta-\theta_0)|^2-C$.
+\end{assumption}
+
+Since $\int_{C_h}m_j^2\asymp h^{2\gamma_j-d}$ for $\gamma_j<d/2$ and $\asymp\log(1/h)$ for $\gamma_j=d/2$, the first part of Assumption~\ref{ass:C} forces $\tilde I_{h,jj}\to\infty$ and
+$\Delta_{h,jj}^2\le Ch^{d-2\gamma_j}$ (resp.\ $C/\log(1/h)$). Directions with $\gamma_j>d/2$, such as the Mat\'ern range in $d\le3$, have bounded information and are not microergodic; they are
+treated as nuisance parameters in Section~\ref{sec:nuisance}. The smoothness is known: its score symbol grows like $\log|\omega|$ and violates (B1).
+Let $I_h(\theta)$ be the Fisher information matrix of $(Y(t))_{t\in G_h}$, $I_h(\theta)_{jk}=\frac12\tr(\Sigma_\theta^{-1}\partial_j\Sigma_\theta\Sigma_\theta^{-1}\partial_k\Sigma_\theta)$, and $I_h=I_h(\theta_0)$.
+
+\begin{theorem}[Information]\label{thm:info}
+Under Assumptions~\ref{ass:A}--\ref{ass:B} and the first part of Assumption~\ref{ass:C}, $\Delta_h(I_h-\tilde I_h)\Delta_h\to0$ as $h\to0$.
+\end{theorem}
+
+\begin{theorem}[Local asymptotic normality]\label{thm:lan}
+Under Assumptions~\ref{ass:A}--\ref{ass:C}, for every $u\in\R^p$,
+\[
+\log\frac{dP_{\theta_0+\Delta_hu}}{dP_{\theta_0}}(Y)=u^\top Z_h-\tfrac12u^\top\Gamma u+o_P(1),\qquad Z_h\Rightarrow\mathcal N(0,\Gamma),
+\]
+under $P_{\theta_0}$, where $Z_{h,j}=\frac12\Delta_{h,jj}\{Y^\top\Sigma_{\theta_0}^{-1}\partial_j\Sigma_{\theta_0}\Sigma_{\theta_0}^{-1}Y-\tr(\Sigma_{\theta_0}^{-1}\partial_j\Sigma_{\theta_0})\}$ is the normalised score.
+\end{theorem}
+\noindent Consequently \citep{Hajek1972,Hajek1970,LeCamYang2000}, no estimator sequence $T_h$ has local asymptotic minimax risk below that of $\mathcal N(0,\Gamma^{-1})$ for
+$\Delta_h^{-1}(T_h-\theta)$, and regular estimators have limits that are convolutions of $\mathcal N(0,\Gamma^{-1})$ with another law.
+
+\begin{theorem}[Maximum likelihood and REML]\label{thm:mle}
+Under Assumptions~\ref{ass:A}--\ref{ass:D}, every measurable maximiser $\hat\theta_h$ of the likelihood over $\Theta$ satisfies $\Delta_h^{-1}(\hat\theta_h-\theta_0)\Rightarrow\mathcal N(0,\Gamma^{-1})$. The same holds for
+the REML estimator based on the contrasts $A_h^\top Y$, where the columns of $A_h$ span the orthogonal complement in $\R^{G_h}$ of the span of a fixed number $r_0$ of linearly
+independent regressors.
+\end{theorem}
+\noindent Equivalently, $\hat\theta_h\approx\mathcal N(\theta_0,\tilde I_h^{-1})$, in the sense that $\Delta_h^{-1}\tilde I_h^{-1}\Delta_h^{-1}\to\Gamma^{-1}$, and $\hat\theta_h$ is asymptotically efficient; for REML the central
+sequence is the REML score, with the same limit.
+
+\begin{example}[Linear jet model]\label{ex:linear}
+Let $f_\mu=\sum_{j=0}^J\mu_jb_j$, where $b_j$ are even and continuous with $b_0\asymp(1+|\omega|)^{-2\beta}$, $|b_j|\le C(1+|\omega|)^{-2\beta-\gamma_j}$, $|\nabla b_j|\le C(1+|\omega|)^{-2\beta-\gamma_j-1}$,
+and, for $|\omega|\ge1$, $b_j(\omega)=|\omega|^{-2\beta-\gamma_j}\{1+O(|\omega|^{-\delta})\}$ for some $\delta>0$, with $0=\gamma_0<\dots<\gamma_J\le d/2$. Let $\Theta$ be a box on which
+Assumption~\ref{ass:A} holds. Then Assumptions~\ref{ass:A}--\ref{ass:D} hold (Section~\ref{sec:examples}), and $\Gamma$ is the limit of the normalised Gram matrix of the functions
+$\sigma_j(u)=\Psi_{\gamma_j}(u)/\Psi_0(u)$, $u\in[-\pi,\pi)^d$, with $\Psi_\gamma(u)=\sum_q|u+2\pi q|^{-2\beta-\gamma}$, where the coordinate with $\gamma_J=d/2$, if any, decouples: $\Gamma_{jJ}=0$ for $j<J$.
+\end{example}
+
+\begin{example}[Mat\'ern, $d\ge4$]\label{ex:matern}
+Let $f_\theta(\omega)=\mu_0\,C_\nu(\alpha^2+|\omega|^2)^{-\beta}$, $\beta=\nu+d/2$, $\nu>0$ known, $\theta=(\mu_0,\alpha^2)$ in a box in $(0,\infty)^2$, so that $\mu_0\propto\sigma^2\alpha^{2\nu}$. Then
+Assumptions~\ref{ass:A}--\ref{ass:D} hold with $\gamma_1=0$, $\gamma_2=2$ (Section~\ref{sec:examples}). For $d=4$, $\tilde I_{h,11}=\frac12|D|h^{-4}\mu_0^{-2}$, $\tilde I_{h,22}\sim|D|\beta^2\log(1/h)/(16\pi^2)$ and $\Gamma=I$, so
+\[
+\hat\alpha^2-\alpha^2\approx\mathcal N\Big(0,\frac{16\pi^2}{|D|\beta^2\log(1/h)}\Big),\qquad\frac{\hat\mu_0-\mu_0}{\mu_0}\approx\mathcal N\Big(0,\frac{2}{n}\Big),
+\]
+asymptotically independent. For $d\ge5$, $\tilde I_{h,22}\asymp h^{4-d}$ and $\Gamma_{12}\ne0$. These closed forms are first-order only: for $\gamma_j=d/2$ the diagonal entries converge at
+relative rate $1/\log(1/h)$, and in $d=4$ the normalised correlation $(\Delta_h\tilde I_h\Delta_h)_{12}$ tends to $0$ like $(\log(1/h))^{-1/2}$ (Section~\ref{app:numerics}); for $\nu=1/2$, $\alpha=1$ (lengths in the units of $D$) it is $0.31$, $0.26$, $0.19$ at $h=10^{-2},10^{-3},10^{-6}$. The natural scale is
+$\log\{1/(\alpha h)\}$: the $O(1)$ excess of $\int_{C_h}s_2^2$ over $2\pi^2\beta^2\log(1/h)$ is about $8\%$ of the leading term at $\alpha=1$, $h=10^{-3}$, but comparable to it for small $\alpha$.
+For inference one should use the finite-$h$ matrix $\tilde I_h^{-1}$, computed by folding, or $I_h^{-1}$.
+\end{example}
+
+\begin{remark}[Comparison with the localised least-squares estimator]\label{rem:ls}
+For the coordinate with $\gamma_J=d/2$, the least-squares estimator of \citet{Castruccio2026} has asymptotic variance $1/\eff(\chi)$ times the inverse Whittle information, with
+$\eff(\chi)=(\int\chi^2)^2/(|D|\int\chi^4)$, because the band $|k|\le c\pi/h$ and aliasing change $\log(1/h)$ only by $O(1)$. Since that coordinate decouples ($\Gamma_{jJ}=0$ for $j<J$: Example~\ref{ex:linear}, and for
+a general family the estimate in the proof of Corollary~\ref{M-cor:closedform}(a), Section~\ref{sec:proofs-cor}), Theorem~\ref{thm:mle} shows that this ratio is exactly its efficiency relative to maximum
+likelihood. For coordinates with $\gamma_j<d/2$ the restriction to the band and the aliasing weights in its grid limit also enter the ratio.
+\end{remark}
+
+\subsubsection{Verification of the tool hypotheses on grids}\label{sec:pc-verify}
+All proofs use the folded representation of Section~\ref{sec:operator} at a \emph{base point} $p_{\mathrm b}$ (the truth, or $(\tjetz,\trem)$ in Section~\ref{sec:nuisance}): $\mathcal H=L^2(C_h)$,
+$F=f_{p_{\mathrm b},h}$, $\Phi a=F^{1/2}\hat a$, $V$, $\Pi$ and $Q=\Phi\Sigma_{p_{\mathrm b}}^{-1/2}$. For a parameter value $p$, $r_p=f_{p,h}/F-1$ (real, even, periodic) and $R_p$ is multiplication by it. By~\eqref{eq:form},
+$\Sigma_p=\Phi^*(I+R_p)\Phi$, so $\Sigma_{p_{\mathrm b}}^{-1/2}\Sigma_p\Sigma_{p_{\mathrm b}}^{-1/2}=I+Q^*R_pQ$, and derivatives in $p$ are represented by $Q^*(\partial r_p)Q$ whenever $\partial\Sigma_p=\Sigma[\partial f_p]$
+(differentiation under the integral, justified below by dominating envelopes). This is the setting of Section~\ref{sec:lk-setting} without noise, with frequencies in $C_h$, $|\omega|=\dist(\omega,\Lambda_h^*)$,
+periodic symbols, and $d\mu=\Pi(\omega,\omega)\,d\omega$ on $C_h$. Jet coordinates $a$ have periodic envelopes $M^h_a$, the norming is $\Delta=\Delta_h=\diag(\tilde I_h)^{-1/2}$, and the \emph{normalised envelopes} are
+$M_a=C_1\Delta_{aa}M^h_a$, with $C_1$ fixed in each application. $(M^h_a,\Delta_{aa})_a$ is an \emph{envelope system} if, with constants independent of $h$:
+\begin{enumerate}[label=(e\arabic*)]
+\item $M^h_a(\omega+\xi)\le C(1+|\xi|)^{A}M^h_a(\omega)$ for all $\omega,\xi$, for a fixed exponent $A\ge d/2$ (the \emph{growth exponent}; $A=d/2$ unless stated otherwise);
+\item $\Delta_{aa}^2\int_{C_h}(M^h_a)^2\le C$;
+\item $\Delta_{aa}^2\int_{C_h}(M^h_a)^2m_1^2\to0$, $\Delta_{aa}\sup_{\R^d}M^h_a\to0$;
+\item $\Delta_{aa}M^h_a\le Ch^{d/2}$ on $C_h\setminus C_h^\delta$ for every $\delta\in(0,\frac12]$, with $C$ independent of $\delta$ ($C_h^\delta=[-(1-\delta)\pi/h,(1-\delta)\pi/h]^d$).
+\end{enumerate}
+By (e4), $\Delta_{aa}^2\int_{C_h\setminus C_h^\delta}(M^h_a)^2\le Ch^d|C_h\setminus C_h^\delta|\le Cd\delta$, with $C$ independent of $\delta$.
+
+\begin{lemma}[Envelopes for known smoothness]\label{lem:pc-env}
+Under Assumption~\ref{ass:B} and the first part of Assumption~\ref{ass:C}, $(m_j,\Delta_{h,jj})_j$ is an envelope system.
+\end{lemma}
+\begin{proof}
+(e1) holds since $\gamma_j\le d/2$ (Section~\ref{sec:setting}); (e2) is Assumption~\ref{ass:C}. For (e3), $\Delta_{h,jj}\to0$ (as $\tilde I_{h,jj}\ge c\int m_j^2\to\infty$), $m_j\le1$, and for every $A$,
+$\Delta_{h,jj}^2\int_{C_h}m_j^2m_1^2\le\Delta_{h,jj}^2(CA^d+A^{-2}\int_{C_h}m_j^2)\le C\Delta_{h,jj}^2A^d+CA^{-2}$. For (e4), $m_j\le Ch^{\gamma_j}$ on $C_h\setminus C_h^{1/2}$ and
+$\Delta_{h,jj}^2\le C/\int_{C_h}m_j^2\le Ch^{d-2\gamma_j}$, since the part of $C_h$ outside $B(0,\pi/(2h))$ gives $\int_{C_h}m_j^2\ge ch^{2\gamma_j-d}$.
+\end{proof}
+
+\begin{lemma}[Grid facts]\label{lem:pc-facts}
+Let $F>0$ be even and periodic with $F(\omega+\xi)\le C(1+|\xi|)^{2\beta}F(\omega)$ and $|\nabla\log F|\le Cm_1$ ($2\beta>d$); for instance $F=f_{\theta,h}$, $\theta\in\Theta'$, under
+Assumptions~\ref{ass:A}--\ref{ass:B}, or $F=f_h$ for a single density with $c(1+|\omega|)^{-2b}\le f\le C(1+|\omega|)^{-2b}$, $2b>d$, and $|\nabla_\omega\log f|\le Cw_1$ (Lemma~\ref{lem:fold}). Then, with constants
+depending only on those of $F$, on $\beta$ and on $D$:
+(i) (F3): for $g$ real, bounded and periodic, $\|G\Pi\|_\HS^2=\int g^2\,d\mu$ and $\tr(\Pi|G|\Pi)=\int|g|\,d\mu$;
+(ii) (F5): $\Pi(\omega,\omega)\le C_0$, so $\int_{|\omega|\le A}|g|\,d\mu\le C_0|B_1|A^d\sup_{|\omega|\le A}|g|$ and $\int_{|\omega|>A}g^2\,d\mu\le C_0\int_{C_h\cap\{|\omega|>A\}}g^2\,d\omega$; and for every
+$\varepsilon>0$ there are $\rho_0,h_0$ with $\Pi(\omega,\omega)\le(1+\varepsilon)|D|(2\pi)^{-d}$ for $\omega\in C_h$, $|\omega|\ge\rho_0$, $h\le h_0$;
+(iii) (F1): if $c'\le1+r\le C'$ pointwise, the spectrum of $I+\Pi R\Pi$ on $V$ lies in $[c',C']$, and $\sigma(R)\le\sup|r|$.
+\end{lemma}
+\begin{proof}
+(i) With an orthonormal basis $(\phi_i)$ of $V$, $\|G\Pi\|_\HS^2=\tr(\Pi G^2\Pi)=\sum_i\int g^2|\phi_i|^2=\int g^2\Pi(\omega,\omega)\,d\omega$, and the same with $|g|$.
+(ii) Lemma~\ref{lem:christoffel}, in its version for general $F$. (iii) For $w\in V$, $\langle(I+R)w,w\rangle\in[c',C']\|w\|^2$ and $\|Rw\|\le\sup|r|\,\|w\|$.
+\end{proof}
+
+\begin{lemma}[Symbol bounds]\label{lem:pc-symb}
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Known smoothness.} Under Assumptions~\ref{ass:A}--\ref{ass:B}, uniformly in $\theta,\theta'\in\Theta'$, $h\le1$ and $\omega\in\R^d$: $f_{\theta,h}/f_{\theta',h}\in[c,C]$, $|(\partial_jf_\theta)_h|\le Cm_jf_{\theta',h}$,
+$|(\partial_j\partial_kf_\theta)_h|\le Cm_jm_kf_{\theta',h}$, $|\nabla(\partial_jf_\theta)_h|\le Cm_jm_1f_{\theta',h}$ and $|\nabla f_{\theta,h}|\le Cm_1f_{\theta',h}$.
+\item \emph{Unknown smoothness} (notation of Section~\ref{sec:unknown}). Under Assumptions~\ref{ass:E}--\ref{ass:F}, let $N_h$ be a set of centred parameters as in Lemma~\ref{lem:foldS}, and
+$M^h_\tau=1$, $M^h_j=m_{\gamma_j}$, $M^h_\beta=\Lh$. Uniformly in $\tjetc\in N_h$, with $F^{\mathrm c}=F^{\mathrm c}(\cdot;\tjetc)$ and $f=f_{\tjetz}$: $F^{\mathrm c}_h/f_h\in[c,C]$,
+$|(\partial_aF^{\mathrm c})_h|\le CM^h_af_h$ and $|(\partial_a\partial_bF^{\mathrm c})_h|\le CM^h_aM^h_bf_h$. If moreover Assumption~\ref{ass:F}(iii) holds at the raw point of $\tjetc$ with uniform
+constants, $|\nabla(\partial_aF^{\mathrm c})_h|\le CM^h_am_1f_h$ and $|\nabla F^{\mathrm c}_h|\le Cm_1f_h$.
+\item \emph{Nuisance.} Let $f_{\tjet,\trem}$ satisfy Assumption~\ref{ass:H}(i) on $U\times H'$, let $H_c=\mathrm{conv}(H)\subset H'$, and let $\tjet$ range over a set on which (a) (resp.\ (b)) holds
+for the model $\tjet\mapsto f_{\tjet,\tremz}$, with $f_{0,h}=f_{\tjetz,\tremz,h}$. Then, uniformly in $\trem\in H_c$: $f_{\tjet,\trem,h}/f_{\tjet,\tremz,h}\in[c,C]$,
+$|f_{\tjet,\trem,h}-f_{\tjet,\tremz,h}|\le Cm_{\gamma'}f_{0,h}$, $|(\partial_{\trem} f_{\tjet,\trem})_h|\le Cm_{\gamma'}f_{0,h}$, $|(\partial_a\partial_{\trem} f_{\tjet,\trem})_h|\le CM^h_am_{\gamma'}f_{0,h}$ and
+$|(\partial_af_{\tjet,\trem})_h-(\partial_af_{\tjet,\tremz})_h|\le CM^h_am_{\gamma'}f_{0,h}$ (derivatives in centred coordinates if the smoothness is unknown); if also
+$|\partial^2_{\trem}\log f|\le Cw_{\gamma'}$, then $|(\partial_{\trem}^2f_{\tjet,\trem})_h|\le Cm_{\gamma'}f_{0,h}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Lemma~\ref{lem:fold}(1) gives $f_{\theta,h}\asymp m_{2\beta}$ uniformly, hence the ratio bound. By (B1)--(B2), $g=\partial_jf_\theta$ has $|g|\le Cw_{\gamma_j}f_\theta$ and $|\nabla g|\le Cw_{\gamma_j}w_1f_\theta$, and
+$g=\partial_j\partial_kf_\theta$ has $|g|\le Cw_{\gamma_j+\gamma_k}f_\theta$; Lemma~\ref{lem:fold}(2) folds these bounds ($m_{\gamma_j+\gamma_k}=m_jm_k$), and $f_{\theta,h}\le Cf_{\theta',h}$.
+(b) By Assumption~\ref{ass:F}(i)--(ii), $|\kappa_h|\le C\Lambda_h$ and $\Lambda_h\ge1$: $|\partial_a\log F^{\mathrm c}|\le CM_a$ and $|\partial_a\partial_bF^{\mathrm c}/F^{\mathrm c}|=|\partial_a\partial_b\log F^{\mathrm c}+\partial_a\log F^{\mathrm c}\,\partial_b\log F^{\mathrm c}|\le CM_aM_b$,
+with the unfolded envelopes $M_\tau=1$, $M_j=w_j$, $M_\beta=\Lambda_h$ (e.g.\ $\partial_\beta^2F^{\mathrm c}/F^{\mathrm c}=\partial_\beta^2\log f+\kappa_h^2$). Under Assumption~\ref{ass:F}(iii),
+$\nabla_\omega\partial_aF^{\mathrm c}=F^{\mathrm c}(\partial_a\log F^{\mathrm c}\,\nabla\log F^{\mathrm c}+\nabla\partial_a\log F^{\mathrm c})$ is at most $CM_aw_1F^{\mathrm c}$, using
+$|\nabla\kappa_h|\le|\nabla\{\partial_\beta\log f+\log(1+|\omega|^2)\}|+|\nabla\log(1+|\omega|^2)|\le Cw_1$. Lemma~\ref{lem:foldS}, with $M\in\{1,w_j,w_jw_k,\Lambda_h,w_j\Lambda_h,\Lambda_h^2\}$ and its
+gradient version, folds these bounds and gives $F^{\mathrm c}_h\le Cf_h$. Conversely, on $C_h$, keeping the term $q=0$ of the folded sum, the hypothesis of Lemma~\ref{lem:foldS} and $\Lambda_h\le C\log(1/h)$
+give $F^{\mathrm c}_h\ge F^{\mathrm c}\ge e^{-C-C\varepsilon_h\Lambda_h}f\ge cf\ge c'f_h$ (Lemma~\ref{lem:fold}(1) for the single density $f$); by periodicity on $\R^d$.
+(c) Integrating Assumption~\ref{ass:H}(i) along the segment from $\tremz$ to $\trem$ ($H_c$ is compact) gives $|\log(f_{\tjet,\trem}/f_{\tjet,\tremz})|\le Cw_{\gamma'}$, so $|f_{\tjet,\trem}-f_{\tjet,\tremz}|\le Cw_{\gamma'}f_{\tjet,\tremz}$
+and $|\partial_{\trem} f_{\tjet,\trem}|\le Cw_{\gamma'}f_{\tjet,\tremz}$; with $\ell_a=\partial_a\log f$, $|\ell_a(\tjet,\trem)-\ell_a(\tjet,\tremz)|\le Cw_aw_{\gamma'}$, so $|\ell_a(\tjet,\trem)|\le CM_a$, and
+$|\partial_a\partial_{\trem} f|=|\partial_a\partial_{\trem}\log f+\ell_a\partial_{\trem}\log f|f\le CM_aw_{\gamma'}f_{\tjet,\tremz}$, $|\partial_{\trem}^2f|\le C(w_{\gamma'}+w_{\gamma'}^2)f_{\tjet,\tremz}$. Folding with Lemma~\ref{lem:fold}(2)
+(resp.\ Lemma~\ref{lem:foldS}, whose list contains $w_{\gamma'}$, $w_jw_{\gamma'}$, $w_{\gamma'}\Lambda_h$) and (a) (resp.\ (b)) for $f_{\tjet,\tremz,h}\le Cf_{0,h}$ gives the bounds; integrating the mixed
+derivative in $\trem$ gives the last but one; the ratio bound follows from $w_{\gamma'}\le1$ and Lemma~\ref{lem:fold}(1), resp.\ the argument of (b).
+\end{proof}
+
+\begin{lemma}[Lower bound on grids]\label{lem:pc-lower}
+Let $F$ satisfy (i)--(iv) of Section~\ref{sec:taper}, let $(M^h_a,\Delta_{aa})_{a\le q}$ be an envelope system, $v\in\R^q$, $\bar m_v=\sum_a|v_a|\Delta_{aa}M^h_a$, and let $s$ be real, periodic, bounded and $C^1$ on
+$\{\omega\in C_h:|\omega|\ge1\}$, with $|s|\le C_2\bar m_v$ on $\R^d$ and $|\nabla s|\le C_2\bar m_vm_1$ there. Fix $\chi$, $\eta\in(0,1]$, $\delta\in(0,\frac14]$, $R\ge1$, and let $\rho\ge\max\{2R,2r_L\}$, with $r_L$ the
+diameter of the lattice cells. Then, with $c_\chi=|D|\eff(\chi)/(2\pi)^d$ and $E_\rho=\int_{C_h\cap B(0,\rho+r_L)}(s^2+\bar m_v^2)$,
+\[
+\tr(S\Pi S\Pi)\ge c_\chi\{1+o(1)\}\Big\{(1-\eta)\int_{C_h}s^2-C\big(\delta+C_\delta\eta^{-1}\tau'^2_{R,A}+\varepsilon_h\big)|v|^2-CE_\rho-C_M\eta^{-1}h^{2M-d}\|s\|_\infty^2\Big\},
+\]
+where $o(1)$ is as in Lemma~\ref{lem:taper} (uniform in $v$ and $s$), $C$ depends only on the constants of the envelope system, on $q$ and $C_2$, $C_\delta$ also on $\delta$, $\chi$ and $F$, and
+$\varepsilon_h\to0$ for fixed $\chi,\delta,R,\rho$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:tv-gridsum} with $\bar m=C_2\bar m_v$, $A$ the growth exponent of the envelope system, $\bar o=\bar m_vm_1$. By (e1), $\bar m$ has the required growth and $\bar o(\omega)\le C\bar o(k)$ for $|\omega-k|\le r_L$. For $k\in C_h^\delta$
+with $|k|\ge2R$ and $|\xi|\le R\le\delta\pi/h$, the segment $[k,k+\xi]$ lies in $C_h$ at distance at least $|k|/2\ge1$ from $0$, where $\bar m_vm_1\le C(1+R)^{A+1}\bar o(k)$; so
+$\osc_R(s)(k)\le C_R\bar o(k)$ with $C_R=CC_2R(1+R)^{A+1}$. By (e2)--(e3), $\int_{C_h}\bar m^2\le C|v|^2$ and $\int_{C_h}\bar o^2\le C|v|^2\epsilon'_h$ with
+$\epsilon'_h=\sum_a\Delta_{aa}^2\int_{C_h}(M^h_a)^2m_1^2\to0$. Lemma~\ref{lem:tv-gridsum}(a) gives $\nu\sum_{k\in K}(\sigma_k-s(k))^2\le C_\delta(C_R^2\epsilon'_h|v|^2+\tau'^2_{R,A}|v|^2+C_Mh^{2M-d}\|s\|_\infty^2)$.
+In Lemma~\ref{lem:tv-gridsum}(b), the cells of $N$ near $\partial B(0,\rho)$ lie in $B(0,\rho+r_L)$, and those near $\partial C_h^\delta$ lie in $C_h\setminus C_h^{2\delta}$ (for small $h$) and have total volume $O(h^{1-d})$,
+where $\bar m_v^2\le C|v|^2h^d$ by (e4); so $\int_N\bar m^2\le E_\rho+C|v|^2h$. Also $\int_{C_h^\delta\setminus B(0,\rho)}s^2\ge\int_{C_h}s^2-\int_{C_h\setminus C_h^\delta}\bar m_v^2-E_\rho\ge\int_{C_h}s^2-C\delta|v|^2-E_\rho$ by
+(e4). Hence $\nu\sum_{k\in K}s(k)^2\ge\int_{C_h}s^2-C\delta|v|^2-2E_\rho-C|v|^2(C_{r_L}\epsilon_h'^{1/2}+h)$, and Lemma~\ref{lem:tv-gridsum}(c) gives the claim with
+$\varepsilon_h=C_\delta C_R^2\epsilon'_h+C_{r_L}\epsilon_h'^{1/2}+h$.
+\end{proof}
+
+\begin{lemma}[Identifiability on grids]\label{lem:pc-K}
+In the setting of Lemma~\ref{lem:pc-lower} with $F=f_{0,h}$, let $U_h\subset\R^q$ and, for $u\in U_h$, let $r_u$ be the symbol of the parameter with local coordinate $u$, with: $1+r_u\in[c,C]$; $r_u$ satisfies
+the hypotheses of Lemma~\ref{lem:pc-lower} with $v=u$; $\int_{C_h\cap B(0,A)}(r_u^2+\bar m_u^2)\le C_A$ for every $A$; and $\int_{C_h}r_u^2\ge c|u|^2-C$. Then (K) of Section~\ref{sec:lk-hyp} holds on $U_h$: both
+Kullback--Leibler divergences between $P_u$ and $P_0$ are at least $c'|u|^2-C'$.
+\end{lemma}
+\begin{proof}
+Proposition~\ref{prop:kl-ID}(a) without noise, with $P_n=U_h$, $Q_n=|u|^2$, $E_u=\Pi R_u\Pi$ (so $\tr(E_u^2)=\tr(R_u\Pi R_u\Pi)$), the spectrum condition from $1+r_u\in[c,C]$, and (ID1) with the tapered
+vectors of Construction~1 and $B_n=\int_{C_h}r_u^2\ge c|u|^2-C$: Lemma~\ref{lem:pc-lower} with $s=r_u$ and $\eta=\frac12$ is the inequality of (ID1) with $\kappa=\frac12c_\chi\{1+o(1)\}\ge\frac14c_\chi$ and error
+$2C(\delta+2C_\delta\tau'^2_{R,A}+\varepsilon_h)|u|^2+2CE_\rho+4C_Mh^{2M-d}\|r_u\|_\infty^2$ (the factor $2=\eta^{-1}$ of Lemma~\ref{lem:pc-lower} doubled by $\kappa=\frac12c_\chi\{1+o(1)\}$). Choose $\delta$, then $R$, then $\rho$ so that $C(\delta+2C_\delta\tau'^2_{R,A})\le c/8$; then for $h$ small $C\varepsilon_h\le c/8$,
+$E_\rho\le C_{\rho+r_L}$ and $h^{2M-d}\|r_u\|_\infty^2\le C$, so the error is at most $\frac c2|u|^2+C$.
+\end{proof}
+
+\begin{lemma}[Local hypotheses]\label{lem:pc-local}
+Assume Assumptions~\ref{ass:A}--\ref{ass:C}, or Assumptions~\ref{ass:E}--\ref{ass:G} in centred coordinates, with the envelope system of Lemma~\ref{lem:pc-env} (resp.\ Section~\ref{app:unknown}).
+Let $T_h=\min\{(\max_a\Delta_{aa})^{-1/2},\log(1/h)\}\to\infty$, $\mathcal U_h=\{|u|\le T_h\}$, and base point the truth, with no nuisance. Then, for a suitable $C_1$, (P), (F1)--(F5) and (E) of
+Section~\ref{sec:lk-hyp} hold with $\Delta=\Delta_h$, $\mathcal U_n=\mathcal U_h$, $U_n=\{|u|\le T_h-\sqrt q\}$ and $M_a=C_1\Delta_{aa}M^h_a$, provided $\Gamma_n=\Delta_hI_h\Delta_h\to\Gamma$ (Theorems~\ref{thm:info} and~\ref{thm:infoS}).
+\end{lemma}
+\begin{proof}
+\emph{(P).} $\mathcal U_h$ is convex, both sets contain $\{|u|\le T\}$ for small $h$ as $T_h\to\infty$, and a unit cube meeting $U_n$ has diameter $\sqrt q$ ($q$ the dimension of $u$), so $U_n^+\subset\mathcal U_h$. \emph{The parameters.} With known smoothness, $\theta_0+\Delta_hu\in\Theta'$ for $|u|\le T_h$, since $T_h\max_a\Delta_{aa}\to0$. With unknown smoothness, along the segment from $\tjetcz$ to
+$\tjetcz+\Delta_hu$, $|\beta-\beta_0|\le T_h\Delta_{\beta\beta}=:\varepsilon_h$, with $\varepsilon_h\log(1/h)\le Ch^{d/2}\log^2(1/h)\to0$ ($\Delta_{\beta\beta}^2\le Ch^d$, Section~\ref{sec:unknown}); the raw coordinates move by
+$O(T_h\max_a\Delta_{aa}+\varepsilon_h\log(1/h))\to0$, so they stay in $U$; and integrating the first derivatives of $\log F^{\mathrm c}$ (Assumption~\ref{ass:F}(i) and $|\kappa_h|\le C\Lambda_h$),
+$|\log\{F^{\mathrm c}(\cdot;\tjetc)/f\}|\le CT_h\max_a\Delta_{aa}+C\varepsilon_h\Lambda_h$. So the image of $\mathcal U_h$ is a set $N_h$ as in Lemma~\ref{lem:foldS}.
+\emph{(F1)--(F5), (E)} by Theorem~\ref{thm:lk-verify}, bounded case, with $\mu=\Pi(\omega,\omega)\,d\omega$ and envelopes $M^h_a$: (V1) is Lemma~\ref{lem:pc-facts}(i)--(ii) with $F=f_{0,h}$; (V2) is
+Lemma~\ref{lem:pc-symb}(a) (resp.\ (b)), as $\partial_ar_u=(\partial_aF_u)_h/F_{0,h}$, $\partial_a\partial_br_u=(\partial_a\partial_bF_u)_h/F_{0,h}$ ($F_u$ the density at $u$), and these bounds are also the dominating
+functions that justify $\partial\Sigma=\Sigma[\partial f]$; (V3) is (e2)--(e3), with $\Gamma_n\to\Gamma$ positive definite.
+\end{proof}
+
+\subsubsection{Proof of Theorem~\ref{thm:info}}\label{sec:proofinfo}
+Both bounds are traces of the same compression: the upper bound is the Christoffel bound, the lower bound Lemma~\ref{lem:pc-lower}. The lemma is stated for a general envelope system, so that it also gives
+Theorem~\ref{thm:infoS}.
+
+\begin{lemma}[Information on grids]\label{lem:pc-info}
+Let $F$ be a periodic function satisfying (i)--(iv) of Section~\ref{sec:taper} and the hypotheses of Lemma~\ref{lem:pc-facts}; for instance $F=f_h$ for a single spectral density with $c(1+|\omega|)^{-2b}\le f\le C(1+|\omega|)^{-2b}$, $2b>d$, and $|\nabla_\omega\log f|\le Cw_1$, or the noisy folded density $g_h=f_h+\sigma_\epsilon^2(h/2\pi)^d$ of such an $f$. Let $s_a$ ($a\le q$) be real periodic symbols with
+$|s_a|\le CM^h_a$ on $\R^d$ and $|\nabla s_a|\le CM^h_am_1$ on $\{\omega\in C_h:|\omega|\ge1\}$, for an envelope system $(M^h_a,\Delta_{aa})$ with $\Delta_{aa}=\{\frac{|D|}{2(2\pi)^d}\int_{C_h}s_a^2\}^{-1/2}$. Let
+$I_{ab}=\frac12\tr(S_a\Pi S_b\Pi)$ and $\tilde I_{ab}=\frac{|D|}{2(2\pi)^d}\int_{C_h}s_as_b$. Then $\Delta(I-\tilde I)\Delta\to0$.
+\end{lemma}
+\begin{proof}
+Fix $u$, let $v=\Delta u$, $s_v=\sum_av_as_a$ and $W=\int_{C_h}s_v^2$, so $2v^\top Jv=|D|(2\pi)^{-d}W$ and $2v^\top Iv=\tr(S_v\Pi S_v\Pi)$; by Cauchy--Schwarz $|(\Delta \tilde I\Delta)_{ab}|\le1$, so $W\le C|u|^2$. By
+polarisation it suffices to show $v^\top(I-\tilde I)v\to0$. $|s_v|\le C\bar m_u$ with
+$\bar m_u=\sum_a|u_a|\Delta_{aa}M^h_a$, and $|\nabla s_v|\le C\bar m_um_1$. By (e3), $\sup_{C_h\cap B(0,A)}\bar m_u\to0$ for every $A$, and $\|s_v\|_\infty\to0$.
+\emph{Upper bound.} By Lemma~\ref{lem:pc-facts}(i)--(ii), for $\varepsilon>0$, $\tr(S_v\Pi S_v\Pi)\le\int s_v^2\,d\mu\le(1+\varepsilon)|D|(2\pi)^{-d}W+C_0\int_{C_h\cap B(0,\rho_0(\varepsilon))}C\bar m_u^2$,
+and the last term tends to $0$; so $\limsup v^\top(I-\tilde I)v\le C\varepsilon|u|^2$ for every $\varepsilon$.
+\emph{Lower bound.} Lemma~\ref{lem:pc-lower} with $s=s_v$ and $v=u$ applies, with $E_\rho\to0$ for fixed $\rho$ and $\|s_v\|_\infty\to0$. Hence
+\[
+\liminf_{h\to0}\big\{\tr(S_v\Pi S_v\Pi)-|D|(2\pi)^{-d}W\big\}\ge-C|u|^2\big\{(1-\eff(\chi))+\eta+\delta+C_\delta\eta^{-1}\tau'^2_{R,A}+o_\rho(1)\big\},
+\]
+with $o_\rho(1)\to0$ as $\rho\to\infty$. Choosing in order $\chi$; $\eta$ and $\delta$; $R$; $\rho$; then $h\to0$, and since $\eff(\chi)$ can be taken arbitrarily close to $1$ (the remark after
+Lemma~\ref{lem:tv-gridsum}), $\liminf v^\top(I-\tilde I)v\ge0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:info}]
+By (B1), $|\partial_jf_\theta|\le Cf_\theta\le C(1+|\omega|)^{-2\beta}$ near $\theta_0$, so $\partial_j\Sigma=\Sigma[\partial_jf]$ and $I_h=\frac12\tr(S_j\Pi S_k\Pi)$ by Lemma~\ref{lem:trace}. By Lemma~\ref{lem:fold}(3),
+$|s_j|\le Cm_j$ and $|\nabla s_j|\le Cm_jm_1$; $f_{\theta_0}$ satisfies the hypotheses of Lemma~\ref{lem:pc-info} by Assumptions~\ref{ass:A}--\ref{ass:B}; and $(m_j,\Delta_{h,jj})$ is an
+envelope system (Lemma~\ref{lem:pc-env}). Lemma~\ref{lem:pc-info} gives the claim.
+\end{proof}
+
+\subsubsection{Proofs of Theorems~\ref{thm:lan} and~\ref{thm:mle}}\label{sec:pc-lanmle}
+\begin{proof}[Proof of Theorem~\ref{thm:lan}]
+By Theorem~\ref{thm:info} and Assumption~\ref{ass:C}, $\Gamma_n=\Delta_hI_h\Delta_h\to\Gamma$, so Lemma~\ref{lem:pc-local} gives the hypotheses of Theorem~\ref{thm:lk-main}(a), whose normalised score is $Z_h$.
+It gives $\log(dP_{\theta_0+\Delta_hu}/dP_{\theta_0})=u^\top Z_h-\frac12u^\top\Gamma_nu+o_P(1)$ and $\Gamma_n^{-1/2}Z_h\Rightarrow\mathcal N(0,I)$; since $\Gamma_n\to\Gamma$, this is the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mle}]
+We verify the hypotheses of Section~\ref{sec:lk-hyp} without nuisance ($H=H_1=\{\tremz\}$), with $U_n=\Delta_h^{-1}(\Theta-\theta_0)$ and $\mathcal U_n=\Delta_h^{-1}(\Theta'-\theta_0)$, and apply
+Theorem~\ref{thm:lk-main}(d1) and~(e). \emph{(P).} $\mathcal U_n$ is convex; $U_n\supset\{|u|\le T\}$ for small $h$, as $\theta_0$ is interior and $\Delta_h\to0$; and the unit cubes meeting $U_n$ correspond to boxes of
+sides $\Delta_{h,aa}\to0$ around points of $\Theta$, which lie in $\Theta'$. \emph{(F1)--(F5), (E)}: Theorem~\ref{thm:lk-verify} as in the proof of Lemma~\ref{lem:pc-local}, Lemma~\ref{lem:pc-symb}(a) holding on all of $\Theta'$; (N) and (B) are void.
+\emph{(K).} We apply Lemma~\ref{lem:pc-K} on $U_n$. Integrating along the segment from $\theta_0$ to $\theta$ in $\Theta'$, Lemma~\ref{lem:pc-symb}(a) gives $|r_\theta|\le C\sum_j|\theta_j-\theta_{0j}|m_j=C\bar m_u$
+and, by the quotient rule, $|\nabla r_\theta|\le C\bar m_um_1$, with $u=\Delta_h^{-1}(\theta-\theta_0)$. Since $|\theta-\theta_0|\le C$ and $m_j\le1$, $\bar m_u\le C$ and $|r_\theta|\le C$, so
+$\int_{C_h\cap B(0,A)}(r_\theta^2+\bar m_u^2)\le CA^d$; and Assumption~\ref{ass:D} is $\int_{C_h}r_\theta^2\ge c|u|^2-C$.
+Theorem~\ref{thm:lk-main}(d1) with $D_n=0$ gives $\Delta_h^{-1}(\hat\theta_h-\theta_0)=\Gamma_n^{-1}Z_h+o_P(1)$, and $\Gamma_n\to\Gamma$ and Theorem~\ref{thm:lan} give the limit. Theorem~\ref{thm:lk-main}(e), with $M$ the
+$n\times r_0$ matrix of regressors, gives the same expansion for every REML maximiser.
+\end{proof}
+
+\subsubsection{The examples}\label{sec:examples}
+\emph{Example~\ref{ex:linear}.} Assumption~\ref{ass:A} holds on $\Theta'$ by hypothesis (shrinking $\Theta'$). Since $\partial_jf_\mu=b_j$, $|b_j|\le C(1+|\omega|)^{-2\beta-\gamma_j}\le Cw_jf_\mu$, second derivatives
+vanish, and (B2) follows from the bounds on $\nabla b_j$ and $f_\mu\ge c(1+|\omega|)^{-2\beta}$. For Assumption~\ref{ass:C}, let $\mu^*$ be the true parameter. For
+$\omega=w/h\in C_h$, $w\in[-\pi,\pi)^d$, $|\omega|\ge1$, the expansions of the $b_j$ give
+\[
+s_j(w/h)=\frac{(b_j)_h}{f_{\mu^*,h}}(w/h)=\frac{h^{\gamma_j}}{\mu^*_0}\,\frac{\Psi_{\gamma_j}(w)}{\Psi_0(w)}\{1+O(|\omega|^{-\delta'})\},\qquad\delta'=\min(\delta,\gamma_1)\ (\delta'=\delta\text{ if }J=0),
+\]
+the relative error being small where the mass of the integrals below sits ($|\omega|\asymp1/h$), since $f_\mu=\mu_0b_0\{1+O(|\omega|^{-\gamma_1})\}$ and the aliases have
+$|\omega+2\pi q/h|\ge|\omega|/\sqrt d$. The functions $\sigma_j=\Psi_{\gamma_j}/\Psi_0$ satisfy $\sigma_j(w)\asymp|w|^{-\gamma_j}$ on $[-\pi,\pi)^d$. Hence, for $\gamma_j+\gamma_k<d$,
+$\int_{C_h}s_js_k=h^{\gamma_j+\gamma_k-d}(\mu^*_0)^{-2}\{\int_{[-\pi,\pi)^d}\sigma_j\sigma_k+o(1)\}$ by dominated convergence in $w=h\omega$ (the integrand is dominated by $C|w|^{-\gamma_j-\gamma_k}$, by
+Lemma~\ref{lem:fold}(3), and $|\omega|<\rho$ contributes $O(\rho^d)$); for $\gamma_j=\gamma_k=d/2$, $\int_{C_h}s_J^2\sim(\mu^*_0)^{-2}|S^{d-1}|\log(1/h)$; and for $\gamma_j<d/2=\gamma_J$,
+$\int_{C_h}|s_js_J|=O(h^{\gamma_j-d/2})=o((\tilde I_{jj}\tilde I_{JJ})^{1/2})$. So $\tilde I_{h,jj}\to\infty$, $\int m_j^2\le C\tilde I_{h,jj}$, and $\Delta_h\tilde I_h\Delta_h$ converges to the stated matrix, positive definite because the
+$\sigma_j$, $\gamma_j<d/2$, are linearly independent (their orders of singularity at $w=0$ differ). For Assumption~\ref{ass:D}, $r_\mu=\sum_j(\mu_j-\mu^*_j)s_j$ exactly, so
+$\int r_\mu^2=\frac{2(2\pi)^d}{|D|}(\mu-\mu^*)^\top \tilde I_h(\mu-\mu^*)\ge c|\Delta_h^{-1}(\mu-\mu^*)|^2$ by positive definiteness of $\Gamma$.
+
+\emph{Example~\ref{ex:matern}.} Write $a=\alpha^2$ and $\theta_0=(\mu_0^*,a_0)$. Assumption~\ref{ass:A} is clear. With $x=a+|\omega|^2$: $\partial_{\mu_0}f=f/\mu_0$, $\partial_af=-\beta f/x$,
+$\partial_a^2f=\beta(\beta+1)f/x^2$, $\partial_{\mu_0}\partial_af=-\beta f/(\mu_0x)$, $\partial_{\mu_0}^2f=0$, so (B1) holds with $\gamma_1=0$, $\gamma_2=2\le d/2$, and (B2) is clear. The folded score
+$s_2=-\beta\sum_q\varpi_q/(a_0+|\omega_q|^2)$, with $\omega_q=\omega+2\pi q/h$ and weights $\varpi_q=f_{\theta_0}(\omega_q)/f_{\theta_0,h}(\omega)$ summing to one, satisfies $|s_2|\ge cm_2$ on $C_h$, since all terms have
+the same sign and $\varpi_0\ge c$; so $\int m_2^2\le C\tilde I_{h,22}$. In $d=4$, $s_2(\omega)=-\beta|\omega|^{-2}\{1+o(1)\}$ for $\rho\le|\omega|\le\epsilon/h$ with $\epsilon\to0$ slowly ($\log(1/\epsilon)=o(\log(1/h))$),
+$|s_2|\le C$ on $B(0,\rho)$ and $|s_2|\le C|\omega|^{-2}$ on $C_h$, so $\int_{C_h}s_2^2=2\pi^2\beta^2\log(1/h)\{1+o(1)\}$ ($|S^3|=2\pi^2$) and $\tilde I_{h,22}\sim|D|\beta^2\log(1/h)/(16\pi^2)$;
+$\tilde I_{h,11}=\frac{|D|}{2(2\pi)^d}|C_h|(\mu_0^*)^{-2}=\frac12|D|h^{-d}(\mu_0^*)^{-2}$; and $|\tilde I_{h,12}|\le C\int_{C_h}m_2=O(h^{-2})=o((\tilde I_{h,11}\tilde I_{h,22})^{1/2})$, so $\Gamma=I$. For $d\ge5$ the scaling
+argument of Example~\ref{ex:linear} gives $\tilde I_{h,22}\asymp h^{4-d}$ and a positive definite limit, since $\sigma_2$ is not constant. For Assumption~\ref{ass:D}, let $\varsigma=\mu_0/\mu_0^*$, $A=\varsigma-1$ and
+$B=\varsigma\beta(a-a_0)$. Since $((a_0+y)/(a+y))^\beta=1-\beta(a-a_0)/y+O(|a-a_0|y^{-2})$ uniformly for $y\ge1$, folding gives, on $C_h\setminus B(0,\rho)$, $r_\theta=A-B\varphi_h+O(|a-a_0|m_4)$ with
+$\varphi_h=\sum_q\varpi_q|\omega_q|^{-2}\asymp m_2$. The normalised correlation of $1$ and $\varphi_h$ on $C_h\setminus B(0,\rho)$ tends to $0$ ($d=4$: $\int\varphi_h\asymp h^{-2}$, $|C_h|\asymp h^{-4}$,
+$\int\varphi_h^2\asymp\log(1/h)$) or to a number of modulus less than one ($d\ge5$: the scaling limit $\int\sigma_2/(|[-\pi,\pi]^d|\int\sigma_2^2)^{1/2}$, by strict Cauchy--Schwarz); so
+$\int_{C_h\setminus B(0,\rho)}(A-B\varphi_h)^2\ge c(A^2|C_h|+B^2\int_{C_h\setminus B(0,\rho)}\varphi_h^2)$; and $\int_{C_h}m_4^2=o(\int_{C_h}m_2^2)$, so by $(x+y)^2\ge\frac12x^2-y^2$ the remainder costs a factor $\frac12$
+and an $o((a-a_0)^2\tilde I_{h,22})$ term. Since $A^2|C_h|\asymp(\mu_0-\mu_0^*)^2\tilde I_{h,11}$ and $B^2\int_{C_h\setminus B(0,\rho)}\varphi_h^2\ge c(a-a_0)^2\tilde I_{h,22}-C$, Assumption~\ref{ass:D} follows.
+
+\subsection{Unknown smoothness}\label{sec:unknown}
+When the smoothness is estimated, its score symbol is $-2\log|\omega|$ up to bounded terms and Assumption~\ref{ass:B} fails. After the leading coefficient is centred at the frequency $1/h$, it becomes
+$-2\log(h|\omega|)$ up to bounded terms: unbounded only near the origin, with normalised supremum $O(h^{d/2}\log(1/h))$. With this logarithmic envelope, Sections~\ref{sec:pc-verify}--\ref{sec:pc-lanmle} go through.
+
+\paragraph{Model} The parameter is $\tjet=(\tau,\theta,\beta)\in\R\times\R^p\times\R$ and $f_{\tjet}(\omega)=e^{\tau}g_{\theta,\beta}(\omega)$, so $\tau$ is a free log-scale. For the Mat\'ern family,
+$f=C_\nu\phi(\alpha^2+|\omega|^2)^{-\beta}$ with $\beta=\nu+d/2$, we take $\tau=\log(C_\nu\phi)$, $\theta=a=\alpha^2$; the map $(\phi,\alpha^2,\nu)\mapsto\tjet$ is a smooth bijection. $\tjetz$ is the truth,
+$U$ a convex open neighbourhood of $\tjetz$, and $\Lambda(\omega)=1+\log(1+|\omega|)$.
+
+\begin{assumption}[Power-law decay at the truth]\label{ass:E}
+$\beta_0>d/2$; $f_{\tjet}$ is even and continuous for $\tjet\in U$; and $c(1+|\omega|)^{-2\beta_0}\le f_{\tjetz}(\omega)\le C(1+|\omega|)^{-2\beta_0}$.
+\end{assumption}
+
+\begin{assumption}[Log-score bounds]\label{ass:F}
+There are $\gamma_1,\dots,\gamma_p\in[0,d/2]$, with $w_j=w_{\gamma_j}$, such that $\tjet\mapsto\log f_{\tjet}(\omega)$ is $C^2$ on $U$ and, for all $\tjet\in U$ and $\omega\in\R^d$,
+\begin{enumerate}[label=(\roman*)]
+\item $|\partial_{\theta_j}\log f_{\tjet}|\le Cw_j$ and $|\partial_\beta\log f_{\tjet}+\log(1+|\omega|^2)|\le C$;
+\item $|\partial_{\theta_j}\partial_{\theta_k}\log f_{\tjet}|\le Cw_jw_k$, $|\partial_{\theta_j}\partial_\beta\log f_{\tjet}|\le Cw_j$ and $|\partial_\beta^2\log f_{\tjet}|\le C$;
+\item at $\tjetz$, $\log f$ and its first $\tjet$-derivatives are $C^1$ in $\omega$, with $|\nabla_\omega\log f_{\tjetz}|\le Cw_1$, $|\nabla_\omega\partial_{\theta_j}\log f_{\tjetz}|\le Cw_jw_1$ and
+$|\nabla_\omega\{\partial_\beta\log f_{\tjetz}+\log(1+|\omega|^2)\}|\le Cw_1$.
+\end{enumerate}
+\end{assumption}
+\noindent The second half of (i) says that the smoothness enters as $|\omega|^{-2\beta}$ times a factor with bounded $\beta$-derivative; a bounded direction-dependent term $\ell(\omega/|\omega|)$ is allowed, so
+anisotropic models are covered. For Mat\'ern, $\log f=\tau-\beta\log(a+|\omega|^2)$: $\partial_a\log f=-\beta/(a+|\omega|^2)$ (order $\gamma=2$),
+$\partial_\beta\log f+\log(1+|\omega|^2)=-\log\{(a+|\omega|^2)/(1+|\omega|^2)\}$, $\partial_a^2\log f=\beta/(a+|\omega|^2)^2$, $\partial_a\partial_\beta\log f=-1/(a+|\omega|^2)$, $\partial_\beta^2\log f=0$; so Assumption~\ref{ass:F}
+holds near any $(\tau_0,a_0,\beta_0)$ with $a_0>0$, $\beta_0>d/2$, and $\gamma_1=2\le d/2$ when $d\ge4$.
+
+\paragraph{Centred coordinates} For $h\in(0,1)$ put $\tjetc=(\tau^{\mathrm c},\theta,\beta)$ with $\tau=\tau^{\mathrm c}+2(\beta-\beta_0)\log(1/h)$, and $F^{\mathrm c}(\omega;\tjetc)=f_{\tjet}(\omega)$ (the
+centred density, which depends on $h$). Since $\partial_\tau\log f=1$ and $\partial_\beta\log f$ does not depend on $\tau$,
+\[
+\partial_{\tau^{\mathrm c}}\log F^{\mathrm c}=1,\quad\partial_{\theta_j}\log F^{\mathrm c}=\partial_{\theta_j}\log f,\quad\partial_\beta\log F^{\mathrm c}=\kappa_h:=\partial_\beta\log f+2\log(1/h),
+\]
+the second derivatives in $(\theta,\beta)$ are those of $\log f$, and those involving $\tau^{\mathrm c}$ vanish. By Assumption~\ref{ass:F}(i), $|\kappa_h|\le C\Lambda_h$ with $\Lambda_h(\omega)=1+|\log\{h(1+|\omega|)\}|$,
+whose periodic counterpart is $\Lh(\omega)=1+|\log\{h(1+\dist(\omega,\Lambda_h^*))\}|$; $\Lh=\Lambda_h$ on $C_h$ and $1\le\Lh\le C\log(1/h)$ for $h\le\frac12$. At $\tjetz$ the folded score symbols in centred coordinates are
+\[
+s_\tau\equiv1,\qquad s_j=\frac{(\partial_{\theta_j}f)_h}{f_h},\qquad s_\beta=\frac{(\partial_\beta f)_h}{f_h}+2\log(1/h)=\frac{(\kappa_hf)_h}{f_h},
+\]
+with $f=f_{\tjetz}$. The Whittle information is $\tilde I_h=\frac{|D|}{2(2\pi)^d}\int_{C_h}ss^\top d\omega$, $s=(s_\tau,s_1,\dots,s_p,s_\beta)$, $\Delta_h=\diag(\tilde I_h)^{-1/2}$, and the envelopes are $M^h_\tau=1$,
+$M^h_j=m_{\gamma_j}$, $M^h_\beta=\Lh$.
+
+\begin{assumption}[Growth and nondegeneracy]\label{ass:G}
+$\int_{C_h}(M^h_a)^2\le C\tilde I_{h,aa}$ for each coordinate $a$, and $\Delta_h\tilde I_h\Delta_h\to\Gamma$, positive definite.
+\end{assumption}
+\noindent Since $\int_{C_h}\Lh^2\ge|C_h|$, the first part gives $\Delta_{h,\beta\beta}^2\le Ch^d$, as for $\tau^{\mathrm c}$. $I_h$ is the Fisher information of $(Y(t))_{t\in G_h}$ at $\tjetcz$ in the centred
+parametrisation, $I_h=A_h^\top I_h^{\mathrm{raw}}A_h$ with $A_h=\partial\tjet/\partial\tjetc$.
+
+\begin{theorem}[Information]\label{thm:infoS}
+Under Assumptions~\ref{ass:E}--\ref{ass:F} and the first part of Assumption~\ref{ass:G}, $\Delta_h(I_h-\tilde I_h)\Delta_h\to0$.
+\end{theorem}
+
+\begin{theorem}[Local asymptotic normality in centred coordinates]\label{thm:lanS}
+Under Assumptions~\ref{ass:E}--\ref{ass:G}, for every $u\in\R^{p+2}$, with $P_{\tjetc}$ the law of the grid data,
+\[
+\log\frac{dP_{\tjetcz+\Delta_hu}}{dP_{\tjetcz}}=u^\top Z_h-\tfrac12u^\top\Gamma u+o_P(1),\qquad Z_h\Rightarrow\mathcal N(0,\Gamma),
+\]
+where $Z_h$ is the normalised score in centred coordinates.
+\end{theorem}
+
+\begin{theorem}[The limit $\Gamma$]\label{thm:gammaS}
+Part~(a) assumes the hypotheses of Theorem~\ref{thm:lanS}; part~(b) is self-contained.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Boundary decoupling.} If $\gamma_J=d/2$ (so that $|s_J|\le Cm_{d/2}$, by Lemma~\ref{lem:symS}), then $(\Delta_h\tilde I_h\Delta_h)_{J\beta}$ and $(\Delta_h\tilde I_h\Delta_h)_{J\tau}$ are $O((\log(1/h))^{-1/2})$, so
+$\Gamma_{J\beta}=\Gamma_{J\tau}=0$.
+\item \emph{Mat\'ern, $d\ge4$, $\nu$ unknown.} Assumptions~\ref{ass:E}--\ref{ass:G} hold for $\tjet=(\tau,a,\beta)$. With
+\[
+\Lambda_0(w)=\frac{\sum_{q\in\Z^d}(-2\log|w+2\pi q|)\,|w+2\pi q|^{-2\beta_0}}{\sum_{q\in\Z^d}|w+2\pi q|^{-2\beta_0}},\qquad\sigma(w)=\frac{\sum_q|w+2\pi q|^{-2\beta_0-2}}{\sum_q|w+2\pi q|^{-2\beta_0}},
+\]
+$w\in[-\pi,\pi)^d$, $\Gamma$ is the normalised Gram matrix in $L^2([-\pi,\pi)^d)$ of $(1,-\beta_0\sigma,\Lambda_0)$ (for $\tau^{\mathrm c},a,\beta$) when $d\ge5$, and for $d=4$
+\[
+\Gamma=\begin{pmatrix}1&0&\rho_0\\0&1&0\\\rho_0&0&1\end{pmatrix},\qquad\rho_0=\frac{\int\Lambda_0}{\{(2\pi)^d\int\Lambda_0^2\}^{1/2}},\qquad \tilde I_{h,aa}\sim\frac{|D|\beta_0^2\log(1/h)}{16\pi^2}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Efficiency bounds]\label{cor:boundsS}
+Under the hypotheses of Theorem~\ref{thm:lanS}, the convolution and local asymptotic minimax bound \citep{Hajek1970,LeCamYang2000} for $\Delta_h^{-1}(T_h-\tjetcz)$ is $\mathcal N(0,\Gamma^{-1})$. In particular:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Mat\'ern range in $d=4$.} The bound for $\alpha^2$ with $\nu$ unknown is $16\pi^2/\{|D|\beta_0^2\log(1/h)\}$, as with $\nu$ known (Example~\ref{ex:matern}). By Corollary~4 of
+\citet{Castruccio2026} in its grid version (their Theorem~5, last paragraph), the spectral moment estimator with unknown smoothness has variance $16\pi^2/\{|D|\beta_0^2\eff(\chi)\log(1/h)\}$: its
+efficiency is exactly $\eff(\chi)$, arbitrarily close to $1$.
+\item \emph{Raw coordinates} (comparison with \citealp{SimasWallin2026}). For any estimator attaining the bound, $\hat\tau-\tau_0=(\hat\tau^{\mathrm c}-\tau^{\mathrm c}_0)+2(\hat\beta-\beta_0)\log(1/h)$
+is of exact order $h^{d/2}\log(1/h)\asymp n^{-1/2}\log n$, dominated by the second term, so the normalised raw errors of $\tau$ and $\beta$ are asymptotically perfectly correlated.
+If $\beta$ is known, $\tau$ is learned at rate $n^{-1/2}$, with variance bound $2/n\,\{1+o(1)\}$ when $\tau$ is asymptotically orthogonal to the other coordinates (e.g.\ Mat\'ern in $d=4$) and
+$2/n$ times the corresponding diagonal entry of the inverse of the reduced $\Gamma$ in general. If the raw $\tau$ is known, $\beta$ is learned at rate $n^{-1/2}/\log n$. These are the rates and limit
+structure stated by Simas and Wallin for the leading coefficient and the smoothness.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[The centring constant]\label{rem:centering}
+Replacing $\log(1/h)$ by $\log(c/h)$ in the centring is an equivalent parametrisation: it adds a constant to $\Lambda_0$ and changes $\Gamma$, but not the bounds for functions of the raw parameters.
+With $\log(1/h)$, the analogue of $\rho_0$ for $d=1$, $\beta_0=1$ ($\Gamma_{\tau\beta}$ for the model $(\tau^{\mathrm c},\beta)$ of Example~\ref{ex:materndle3}(b), $\Gamma$ the normalised Gram matrix of $(1,\Lambda_0)$)
+is $-0.348$, and $\rho_0\approx-0.968$ for $d=4$, $\nu=1/2$ (Section~\ref{app:numerics}): most of the volume of the cell sits where $\log|w|$ is nearly constant. Choosing $c$ so that $\int\Lambda_0=0$
+makes $\Gamma_{\tau\beta}=0$; this orthogonal centring is the natural one for reporting.
+\end{remark}
+
+\begin{remark}[Slow decoupling]\label{rem:slow}
+Theorem~\ref{thm:gammaS}(a) holds only at a logarithmic rate. In the $d=1$ computation of Section~\ref{app:numerics}, the normalised Whittle correlation between a boundary coefficient and $\beta$ is $0.34$
+at $n=10^4$, $0.29$ at $n=10^8$ and $0.23$ at $n=10^{12}$, more slowly than $(\log n)^{-1/2}$ because of a pre-asymptotic rise. As in Remark~5 of \citet{Castruccio2026}, at
+practical sample sizes inference for a boundary coefficient with unknown smoothness must use the finite-$h$ matrices $\tilde I_h$ or $I_h$, not $\Gamma$.
+\end{remark}
+
+\subsubsection{Proofs for unknown smoothness}\label{app:unknown}
+\emph{The envelope system.} Under Assumptions~\ref{ass:E}--\ref{ass:F} and the first part of Assumption~\ref{ass:G}, $(M^h_a,\Delta_{h,aa})$ is an envelope system. For $\theta_j$ this is the proof of
+Lemma~\ref{lem:pc-env}. For $\tau^{\mathrm c}$: (e1) is trivial, and $\Delta_{\tau\tau}^2=2(2\pi)^d/(|D||C_h|)\le Ch^d$ gives (e2)--(e4), as $h^d\int_{C_h}m_1^2\to0$. For $\beta$: (e1) is the bound
+$\Lh(\omega+\xi)\le2(1+|\xi|)^{1/2}\Lh(\omega)$ of Lemma~\ref{lem:symS}; (e2) is Assumption~\ref{ass:G}; (e3) holds since $\Delta_{\beta\beta}^2\le Ch^d$, $h^d\int_{C_h}\Lh^2m_1^2\to0$ (Lemma~\ref{lem:intS}) and
+$\Delta_{\beta\beta}\sup\Lh\le Ch^{d/2}\log(1/h)$; (e4) holds since $\Lh\le C_0$ on $C_h\setminus C_h^\delta$, $C_0$ independent of $\delta$ (Lemma~\ref{lem:intS}).
+
+\begin{proof}[Proof of Theorem~\ref{thm:infoS}]
+By Lemma~\ref{lem:symS}, $|s_a|\le CM^h_a$ and $|\nabla s_a|\le CM^h_am_1$; $f_{\tjetz}$ satisfies the hypotheses of Lemma~\ref{lem:pc-info} with $b=\beta_0$ by Assumptions~\ref{ass:E}
+and~\ref{ass:F}(iii); and the envelope system was checked above. It remains that $I_h=\frac12\tr(S_a\Pi S_b\Pi)$ in centred coordinates, which is Lemma~\ref{lem:trace} once
+$\partial_{\tjetus{\mathrm c}{a}}\Sigma=\Sigma[\partial_aF^{\mathrm c}]$. For fixed $h$ and $|\tjetc-\tjetcz|\le\varepsilon$ (raw image in $U$ for small $\varepsilon$), integrating the first derivatives of
+$\log F^{\mathrm c}$ gives $|\log\{F^{\mathrm c}(\omega;\tjetc)/f_{\tjetz}(\omega)\}|\le C\varepsilon\Lambda_h(\omega)\le C_h\varepsilon\{1+\log(1+|\omega|)\}$, so
+$|\partial_aF^{\mathrm c}|\le C\Lambda_hF^{\mathrm c}\le C_h\{1+\log(1+|\omega|)\}(1+|\omega|)^{-2\beta_0+C_h\varepsilon}$, integrable once $C_h\varepsilon<2\beta_0-d$. Lemma~\ref{lem:pc-info} gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lanS}]
+As for Theorem~\ref{thm:lan}, with Theorem~\ref{thm:infoS} and Assumption~\ref{ass:G} for $\Gamma_n\to\Gamma$ and Lemma~\ref{lem:pc-local} in centred coordinates.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gammaS}]
+(a) By Lemma~\ref{lem:symS}, $\int_{C_h}|s_Js_\beta|\le C\int_{C_h}(1+|\omega|)^{-d/2}\Lambda_h$; with $\omega=w/h$ this is $h^{-d/2}\int_{[-\pi,\pi)^d}(h+|w|)^{-d/2}(1+|\log(h+|w|)|)\,dw=O(h^{-d/2})$, since
+$|w|^{-d/2}|\log|w||$ is integrable. As $\tilde I_{h,JJ}\ge c\log(1/h)$ (Assumption~\ref{ass:G}) and $\tilde I_{h,\beta\beta}\ge ch^{-d}$, the normalised entry is $O((\log(1/h))^{-1/2})$. For $\tau$,
+$\int|s_J|=O(h^{-d/2})$ and $\tilde I_{h,\tau\tau}\asymp h^{-d}$.
+
+(b) Assumptions~\ref{ass:E}--\ref{ass:F} were checked after Assumption~\ref{ass:F}. \emph{Limits.} With $\omega=w/h$, $\omega_q=(w+2\pi q)/h$ and weights $p_q=f(\omega_q)/f_h(\omega)$ summing to one,
+\[
+s_\beta(w/h)=\sum_qp_q\{2\log(1/h)-\log(a_0+|\omega_q|^2)\}=\sum_qp_q\{-\log(a_0h^2+|w+2\pi q|^2)\}\to\Lambda_0(w),
+\]
+because $p_q\to|w+2\pi q|^{-2\beta_0}/\sum_{q'}|w+2\pi q'|^{-2\beta_0}$ for $w\ne0$, uniformly on compact subsets of $[-\pi,\pi)^d\setminus\{0\}$. Similarly
+$h^{-2}s_a(w/h)=-\beta_0\sum_qp_q(a_0h^2+|w+2\pi q|^2)^{-1}\to-\beta_0\sigma(w)$. \emph{Domination.} $|s_\beta(w/h)|\le C(1+|\log|w||)$ and $h^{-2}|s_a(w/h)|\le C|w|^{-2}$. Dominated convergence gives, for
+$d\ge5$, $\tilde I_{h,\beta\beta}=\frac{|D|}{2(2\pi)^d}h^{-d}\{\int\Lambda_0^2+o(1)\}$, $\tilde I_{h,aa}=\frac{|D|}{2(2\pi)^d}h^{4-d}\{\beta_0^2\int\sigma^2+o(1)\}$, the cross terms likewise, and $\tilde I_{h,\tau\tau}=\frac{|D|}{2(2\pi)^d}|C_h|$; hence
+$\Delta_h\tilde I_h\Delta_h$ converges to the stated Gram matrix. For $d=4$, $a$ is a boundary coordinate: $\tilde I_{h,aa}$ is computed in Example~\ref{ex:matern}, and (a) applies since $|s_a|\le Cm_2$.
+\emph{Growth.} $\int\Lh^2\asymp h^{-d}\asymp \tilde I_{h,\beta\beta}$ because $\int\Lambda_0^2>0$; for $a$ and $\tau$ see Example~\ref{ex:matern}. \emph{Nondegeneracy.} Near $w=0$, $\sigma(w)=|w|^{-2}+O(|w|^{2\beta_0-2})$ and
+$\Lambda_0(w)=-2\log|w|+O(|w|^{2\beta_0}\log|w|)$, the terms $q\ne0$ being smooth there. If $c_1+c_2\sigma+c_3\Lambda_0=0$ a.e., letting $w\to0$ gives successively $c_2=0$, $c_3=0$, $c_1=0$. So the Gram
+matrix is positive definite for $d\ge5$; for $d=4$ it suffices that $|\rho_0|<1$, which holds as $\Lambda_0$ is not constant.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:boundsS}]
+The bound is Theorem~\ref{thm:lk-main}(a) with $\Gamma_n\to\Gamma$. (a) In $d=4$ the coordinate $a$ is decoupled with unit diagonal, so its bound is $\tilde I_{h,aa}^{-1}\{1+o(1)\}$. The
+spectral moment estimator's limit with $\nu$ unknown on a grid is that of Corollary~4 of \citet{Castruccio2026} (the limit of their Corollary~2) with $\log N$ replaced by $\log(1/h)$ (their Theorem~5, last
+paragraph), namely $16\pi^2\int\chi^4/\{\beta^2(\int\chi^2)^2\log(1/h)\}=16\pi^2/\{|D|\beta^2\eff(\chi)\log(1/h)\}$.
+(b) $\Delta_{\tau\tau},\Delta_{\beta\beta}\asymp h^{d/2}$, so the raw error of $\tau$ is $O_P(h^{d/2})+2\log(1/h)\,O_P(h^{d/2})$, with leading part a multiple of the
+$\beta$ error. With $\beta$ known, delete the $\beta$ row: $\tilde I_{h,\tau\tau}^{-1}=2(2\pi)^d/(|D||C_h|)=2h^d/|D|=2/n\,\{1+o(1)\}$. With the raw $\tau$ fixed, $\tau^{\mathrm c}=\tau_0-2(\beta-\beta_0)\Lsc $, $\Lsc =\log(1/h)$, so
+the submodel is the line through $\tjetcz$ in the direction $e=(-2\Lsc ,1)$ in the $(\tau^{\mathrm c},\beta)$ coordinates. In the two-parameter case its Whittle
+information is $e^\top \tilde I_he=4\Lsc ^2\tilde I_{h,\tau\tau}-4\Lsc \tilde I_{h,\tau\beta}+\tilde I_{h,\beta\beta}=4\Lsc ^2\tilde I_{h,\tau\tau}\{1+O(1/\Lsc )\}$, because $\tilde I_{h,\tau\tau}\asymp \tilde I_{h,\beta\beta}\asymp h^{-d}$ and
+$|\tilde I_{h,\tau\beta}|\le(\tilde I_{h,\tau\tau}\tilde I_{h,\beta\beta})^{1/2}$. A local parameter $t=(\beta-\beta_0)(e^\top \tilde I_he)^{1/2}$ corresponds to $u=\Delta_h^{-1}e(\beta-\beta_0)$ with $|u|\le C|t|$, so Theorem~\ref{thm:lanS} applies
+along the submodel and the bound for $\beta$ is $(e^\top \tilde I_he)^{-1}\{1+o(1)\}=(2/n)/\{4\Lsc ^2\}\cdot\{1+O(1/\Lsc )\}$. With further coordinates, the information along $e$ after projecting them out lies
+between $c|\Delta_h^{-1}e|^2$ and $e^\top \tilde I_he\le C|\Delta_h^{-1}e|^2$, and $|\Delta_h^{-1}e|^2\asymp L^2h^{-d}$, so the rate is the same.
+\end{proof}
+
+\subsection{Nuisance parameters}\label{sec:nuisance}
+Parameters that change the spectral density only beyond the $d$-jet, such as the Mat\'ern range in $d\le3$, cannot be learned from the data. This subsection shows that they affect neither what can be
+learned about the jet nor how well: the information, $\Gamma$ and the efficiency bound are the same for every nuisance value, an estimator efficient with the nuisance held at a fixed, possibly wrong, value is
+efficient whatever its true value, and the jet score is asymptotically independent of every fixed functional of the field. The proofs verify on grids the hypotheses of
+Theorem~\ref{thm:lk-main}(c)--(d) and apply Theorem~\ref{thm:lk-field}.
+
+The parameter is $(\tjet,\trem)$, with $\tjet$ the jet coordinates of Section~\ref{sec:known} (smoothness known) or of Section~\ref{sec:unknown} (smoothness unknown, centred coordinates), and the
+nuisance $\trem$ in an open convex set $H'\subset\R^r$ containing a compact set $H\ni\tremz$. $P_{\tjet,\trem}$ is the law of the grid data, $P_0=P_{\tjetz,\tremz}$, and
+$w_a=w_{\gamma_j}$ for $a=\theta_j$, $w_a=1$ for $a\in\{\tau,\beta\}$.
+
+\begin{assumption}[Nuisance]\label{ass:H}
+There is $\gamma'>d/2$ such that, on $U\times H'$ ($U=\Theta'$ when the smoothness is known) and for all $\omega$:
+\begin{enumerate}[label=(\roman*)]
+\item $\log f_{\tjet,\trem}(\omega)$ is $C^2$ in $(\tjet,\trem)$, with $|\partial_{\trem}\log f_{\tjet,\trem}|\le Cw_{\gamma'}$ and $|\partial_{\trem}\partial_{\tjets{a}}\log f_{\tjet,\trem}|\le Cw_{\gamma'}w_a$ for every jet coordinate $a$;
+\item for every $\trem\in H$, the model $\tjet\mapsto f_{\tjet,\trem}$ satisfies Assumptions~\ref{ass:A}--\ref{ass:B} (smoothness known) or Assumptions~\ref{ass:E}--\ref{ass:F} (smoothness unknown), with
+constants that do not depend on $\trem$; and at $\tremz$ it also satisfies Assumption~\ref{ass:C}, resp.\ \ref{ass:G}, with norming $\Delta_h=\Delta_h(\tremz)$ and limit $\Gamma$.
+\end{enumerate}
+\end{assumption}
+\noindent Part~(i) says that $\trem$ changes $f$ only at relative order $|\omega|^{-\gamma'}$, beyond the jet. Under Assumption~2 of \citet{Castruccio2026}, coordinates with $\partial_{\trem} M_d\equiv0$ typically satisfy
+it with $\gamma'=\gamma_{J+1}$, the order of the remainder. Assumption~\ref{ass:C} (resp.\ \ref{ass:G}) is required only at $\tremz$: by Theorem~\ref{thm:nuislan}(a) it then holds at every $\trem\in H$, with the
+same norming and $\Gamma$.
+
+The first result needs neither a grid nor a jet structure. Let $\mathcal I_\infty(\theta)[v]$ be the Fisher information of the field observed on $D$ in the direction $v$, defined through the operator
+$\mathcal C_\theta^{-1/2}(\partial_v\mathcal C_\theta)\mathcal C_\theta^{-1/2}$ as in Theorem~2 of \citet{Castruccio2026}.
+
+\begin{proposition}[Information of finite designs]\label{prop:infolimit}
+Let $f_\theta$ satisfy Assumption~\ref{ass:A} near $\theta$, with $\theta\mapsto f_\theta(\omega)$ differentiable and $|\partial_vf_\theta|\le Cf_\theta$. Let $I_h(\theta)[v]$ be the Fisher information in direction $v$ of
+$(Y(t))_{t\in T_h}$, where $T_h\subset D$ are finite sets such that every $t\in D$ is a limit of points $t_h\in T_h$ (for example the grids $G_h$). Then $I_h(\theta)[v]\to\mathcal I_\infty(\theta)[v]\in[0,\infty]$ as
+$h\to0$. Consequently, under the hypotheses of Theorem~2 of \citet{Castruccio2026}, the information of finite designs tends to infinity exactly along directions that move the $d$-jet, and to the finite limit
+$\mathcal I_\infty(\theta)[v]$ along the others.
+\end{proposition}
+\noindent This settles the point left open at the end of Section~2.3 of \citet{Castruccio2026}. The \emph{rate} of growth along jet directions is given by Theorems~\ref{thm:info} and~\ref{thm:infoS} for grids,
+and by Theorem~\ref{M-thm:designs} for general designs.
+
+Let $Z_h(\trem)$ be the normalised score for $\tjet$ at $(\tjetz,\trem)$, with the common norming $\Delta_h$, and $L_h(\trem)=\log\{dP_{\tjetz,\trem}/dP_0\}((Y(t))_{t\in G_h})$.
+
+\begin{theorem}[Local asymptotic normality at every nuisance value]\label{thm:nuislan}
+Under Assumption~\ref{ass:H}, for every $\trem\in H$:
+\begin{enumerate}[label=(\alph*)]
+\item $\Delta_h\{\tilde I_h(\trem)-\tilde I_h(\tremz)\}\Delta_h\to0$ and $\Delta_h\{I_h(\trem)-\tilde I_h(\tremz)\}\Delta_h\to0$, where $I_h(\trem)$ and $\tilde I_h(\trem)$ are the exact and Whittle information for $\tjet$ at $(\tjetz,\trem)$;
+\item $\log\frac{dP_{\tjetz+\Delta_hu,\trem}}{dP_{\tjetz,\trem}}=u^\top Z_h(\trem)-\frac12u^\top\Gamma u+o_{P_{\tjetz,\trem}}(1)$ and $Z_h(\trem)\Rightarrow\mathcal N(0,\Gamma)$ under $P_{\tjetz,\trem}$, with the same
+$\Gamma$ for every $\trem$;
+\item $Z_h(\trem)-Z_h(\tremz)\to0$ in $P_0$-probability.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Asymptotic independence and the limit experiment]\label{thm:indep}
+Under Assumption~\ref{ass:H}:
+\begin{enumerate}[label=(\alph*)]
+\item For $\trem\in H$ the laws of the field on $D$ at $(\tjetz,\trem)$ and $(\tjetz,\tremz)$ are equivalent, and $L_h(\trem)\to L(\trem)$ in $P_0$-probability, where $L(\trem)$ is the log-likelihood ratio of
+the whole field on $D$. In particular $P_{\tjetz,\trem}$ and $P_0$ are mutually contiguous.
+\item For $\trems{1},\dots,\trems{k}\in H$, under $P_0$, $\big(Z_h(\tremz),L_h(\trems{1}),\dots,L_h(\trems{k})\big)\Rightarrow\big(Z,L(\trems{1}),\dots,L(\trems{k})\big)$, where $Z\sim\mathcal N(0,\Gamma)$ is independent of the field on
+$D$, and hence of $(L(\trems{1}),\dots,L(\trems{k}))$.
+\item The experiments $\big(P_{\tjetz+\Delta_hu,\trem}:u\in\R^q,\trem\in H\big)$ converge to the product experiment $\big(\mathcal N(u,\Gamma^{-1})\otimes P_{\tjetz,\trem}|_D:u\in\R^q,\trem\in H\big)$.
+\end{enumerate}
+\end{theorem}
+\noindent In the limit experiment the local jet parameter is observed through a Gaussian variable independent of a copy of the whole field, whose law depends on the nuisance but not on the jet: the
+nuisance is no better known than from the whole path, and knowing it would not help with the jet.
+
+\begin{corollary}[Adaptive estimation of the jet]\label{cor:adaptive}
+Under Assumption~\ref{ass:H}:
+\begin{enumerate}[label=(\alph*)]
+\item For every $\trem\in H$, the convolution and local asymptotic minimax bounds for estimating $\tjet$ at $(\tjetz,\trem)$ are given by $\mathcal N(0,\Gamma^{-1})$ on the scale $\Delta_h$, whatever $\trem$.
+\item Let $\tremu{*}\in H$. If $\Delta_h^{-1}(T_h-\tjetz)=\Gamma^{-1}Z_h(\tremu{*})+o_{P_{\tjetz,\tremu{*}}}(1)$ ($T_h$ is efficient in the model with the nuisance fixed at $\tremu{*}$), then
+$\Delta_h^{-1}(T_h-\tjetz)=\Gamma^{-1}Z_h(\trem)+o_{P_{\tjetz,\trem}}(1)$ for every $\trem\in H$; in particular $T_h$ is regular and efficient at every $(\tjetz,\trem)$, $\trem\in H$.
+\item With the smoothness known, under Assumption~\ref{ass:J}, the maximum likelihood estimator of $\tjet$ with the nuisance fixed at any $\tremu{*}\in H$ has the conclusion of~(b): it is regular and
+efficient at every $(\tjetz,\trem)$, $\trem\in H$.
+\end{enumerate}
+\end{corollary}
+
+\begin{example}[Mat\'ern, $d\le3$]\label{ex:materndle3}
+Let $f=e^\tau(a+|\omega|^2)^{-\beta}$, $\tau=\log(C_\nu\sigma^2\alpha^{2\nu})$, $a=\alpha^2$, $d\le3$. The range is a nuisance: $\partial_a\log f=-\beta/(a+|\omega|^2)$ satisfies Assumption~\ref{ass:H}(i) with
+$\gamma'=2>d/2$, and $\partial_a\partial_\tau\log f=0$, $\partial_a\partial_\beta\log f=-1/(a+|\omega|^2)$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{$\nu$ known} ($\tjet=\tau$). For every true range the bound for $\tau$ is $\mathcal N(0,(2/n)\{1+o(1)\})$, attained by the maximum likelihood estimator with the range fixed at any value.
+Its asymptotic normality was shown by \citet{DuZhangMandrekar2009}, \citet{WangLoh2011} and \citet{KaufmanShaby2013}; Corollary~\ref{cor:adaptive} adds that it is efficient at every true
+range $\trem\in H$ (pointwise in $\trem$; we do not prove uniformity), and extends this to every jet coefficient of every family satisfying Assumption~\ref{ass:H} with the smoothness known,
+under Assumption~\ref{ass:J} (Corollary~\ref{cor:adaptive}(c)), or under Assumptions~\ref{ass:A}--\ref{ass:D} for the model at $\tremu{*}$ (Theorem~\ref{thm:mle}, Lemma~\ref{lem:pc-norm}
+and Corollary~\ref{cor:adaptive}(b)).
+\item \emph{$\nu$ unknown} ($\tjet=(\tau^{\mathrm c},\beta)$). Assumptions~\ref{ass:E}--\ref{ass:G} hold at each range (the computation of Theorem~\ref{thm:gammaS}(b) without the coordinate $a$), with $\Gamma$ the
+normalised Gram matrix of $(1,\Lambda_0)$: the bound for the smoothness and the centred leading coefficient is the same for every range. This is the setting of \citet{SimasWallin2026}, whose robustness of
+the maximum likelihood estimator to a misspecified range is consistent with Corollary~\ref{cor:adaptive}(b).
+\end{enumerate}
+\end{example}
+
+\begin{proposition}[The score at a wrong nuisance]\label{prop:nuisbias}
+Under Assumption~\ref{ass:H} with the smoothness known, let $\tremu{*}\in H$, and let $r^*_h=f_{\tjetz,\tremz,h}/f_{\tjetz,\tremu{*},h}-1$. Under $P_{\tjetz,\tremz}$:
+\begin{enumerate}[label=(\alph*)]
+\item $\E\,u^\top Z_h(\tremu{*})=\frac12\tr(S^*_v\Pi^*R^*\Pi^*)$ exactly, with $v=\Delta_hu$ and $S^*_v$, $\Pi^*$ the operators of Section~\ref{sec:operator} at $(\tjetz,\tremu{*})$, and $R^*$ multiplication by $r^*_h$;
+\item for the leading coefficient, if $f_{\tjet,\trem}=e^\tau g_{\theta,\trem}$ with $\tau$ a coordinate of $\tjet$ (a free log-scale, so that $\partial_\tau\log f\equiv1$),
+\[
+\E\,Z_{h,\tau}(\tremu{*})=\tfrac12\Delta_{h,\tau\tau}\Big\{\frac{|D|}{(2\pi)^d}\int_{C_h}r^*_h\,d\omega+o\Big(\int_{C_h}m_{\gamma'}\Big)+O(1)\Big\};
+\]
+\item $\E\,Z_h(\tremu{*})\to0$ for every jet coordinate.
+\end{enumerate}
+\end{proposition}
+\noindent If $r^*=f_{\tjetz,\tremz}/f_{\tjetz,\tremu{*}}-1$ has a constant sign and $|r^*|\asymp w_{\gamma'}$ at high frequencies, as for the Mat\'ern range, then $\int_{C_h}r^*_h\asymp\int_{C_h}m_{\gamma'}$, and the mean
+of the normalised score of $\tau$ is of exact order $h^{\gamma'-d/2}$ if $\gamma'<d$ and $h^{d/2}\log(1/h)$ if $\gamma'=d$, and is $O(h^{d/2})$ if $\gamma'>d$. For the Mat\'ern range in $d=2$ ($\gamma'=2=d$,
+$\beta=\nu+1$), $r^*\sim\beta(\alpha_*^2-\alpha_0^2)|\omega|^{-2}$, so the mean is $\frac{(2|D|)^{1/2}}{4\pi}\beta(\alpha_*^2-\alpha_0^2)\,h\log(1/h)\{1+o(1)\}$.
+
+\begin{remark}[Finite samples]\label{rem:nuisfinite}
+We have not proved rates for Theorems~\ref{thm:nuislan}(c) and~\ref{thm:indep}(b). In the $d=1$ check of Section~\ref{sec:numerics:nuisance}, the correlation between the centred smoothness score and
+$L_h(\trem)$ decreases from $-0.35$ at $n=250$ to $-0.14$ at $n=4000$, roughly like $n^{-1/2}\log n$. Proposition~\ref{prop:nuisbias}(b) bounds the rate in Theorem~\ref{thm:nuislan}(c) from below. When $\tau$ is the
+only jet coordinate, the maximum likelihood estimator with the nuisance fixed at $\tremu{*}$ satisfies $\hat\tau-\tau_0=\log\{1+(2/n)^{1/2}\bar Z_{h,\tau}(\tremu{*})\}$ exactly, $\bar Z_{h,\tau}$ being the score of $\tau$
+normalised by $(2/n)^{1/2}$ ($=\Delta_{h,\tau\tau}\{1+o(1)\}$), so the mean of (b) is its bias in standard deviations up to $O(n^{-1/2})$. In the simulation of Section~\ref{sec:numerics} ($d=2$, $|D|=1$,
+$\alpha_*^2-\alpha_0^2=20$, $\beta=3/2$, $m=40$) the leading term is $0.31$, the exact mean $(\tr(\Sigma^{*-1}\Sigma_0)-n)/(2n)^{1/2}$ is $0.37$, and the observed bias $0.4$ standard deviations. For a boundary
+coordinate we expect order $(\log(1/h))^{-1/2}$, since $\int s_Jr^*<\infty$, but have not proved it. Fixing the nuisance at a reasonable value thus matters in practice.
+\end{remark}
+
+\subsubsection{Proofs for nuisance parameters}\label{app:nuisance}
+\begin{lemma}[Nuisance hypotheses on grids]\label{lem:pc-nuis}
+Assume Assumption~\ref{ass:H}. Let $\mathcal U$ be a set of local parameters on which Lemma~\ref{lem:pc-symb}(a) (resp.\ (b)) applies to the model at $\tremz$ and $1+r_{u,\tremz}\in[c,C]$ (as for
+$\mathcal U_h$ of Lemma~\ref{lem:pc-local}, $\Delta_h^{-1}(\Theta'-\theta_0)$ in the proof of Theorem~\ref{thm:mle}, and $\mathcal U_n$ of Lemma~\ref{lem:pc-near}), $M_a=C_1\Delta_{aa}M^h_a$, $w'=m_{\gamma'}$, and
+$K\subset H'$ compact and convex with $\tremz\in K$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item on $\mathcal U\times K$: $1+r_{u,\trem}\in[c,C]$, hence (F1); $|\partial_{u_a}r_{u,\trem}|\le M_a$, hence (F2); and the first-order bounds of (N);
+\item (B) holds at every $\trem\in H$, with constants uniform in $\trem$;
+\item if $K\subset H$ and $|\partial^2_{\trem}\log f_{\tjet,\trem}|\le Cw_{\gamma'}$ on $U\times H'$, then (E) and (N) hold on $\mathcal U\times K$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:pc-symb}(c) and (a) (resp.\ (b)), divided by $f_{0,h}$, on $\mathcal U\times K$: $1+r_{u,\trem}=(f_{u,\trem,h}/f_{u,\tremz,h})(1+r_{u,\tremz})\in[c,C]$, $|\partial_{u_a}r|\le M_a$ for $C_1$ large, and the
+first-order bounds of (N) hold; if $|\partial^2_{\trem}\log f|\le Cw_{\gamma'}$, also $|\partial_{\trem}^2r|\le Cw'$, and the second-order bounds of (E) follow from Lemma~\ref{lem:pc-symb}(a), resp.\ (b), for the model at
+$\tremp\in K\subset H$ and $f_{u,\tremp,h}\le Cf_{0,h}$. For~(i) only the first-order parts of the proof of Theorem~\ref{thm:lk-verify} (bounded case) are used, which need neither $|\partial_{\trem}^2r|\le Cw'$ nor the second-order bounds of (V2): (F1) from
+$1+r\in[c,C]$, (F2) from $|\partial_{u_a}r|\le M_a$ and (V3), and the first-order bounds of (N) as stated. For~(iii) these are the bounds (V2) in full (bounded case), and the proof of
+Theorem~\ref{thm:lk-verify} gives (E) and (N). (ii) $F=f_{\tjetz,\trem,h}$
+satisfies the hypotheses of Lemma~\ref{lem:pc-facts} with constants independent of $\trem$, by Assumption~\ref{ass:H}(ii) and Lemma~\ref{lem:fold} (resp.\ the single-density version for $f_{\tjetz,\trem}$,
+Assumptions~\ref{ass:E}--\ref{ass:F}), and $f_{\tjetz,\trem,h}/f_{0,h}\in[c,C]$; Theorem~\ref{thm:lk-verify} at the base point $(\tjetz,\trem)$, with the model at $\trem$ (Assumption~\ref{ass:H}(ii)), the same
+$\Delta_h$ and envelopes, gives (B).
+\end{proof}
+
+\begin{lemma}[Change of norming]\label{lem:pc-norm}
+Under Assumption~\ref{ass:H}, let $\tremu{*}\in H$, and let $\Delta_h(\tremu{*})$, $\Gamma(\tremu{*})$ and $Z^*_h$ be the norming, the limit matrix and the normalised score of the model $\tjet\mapsto f_{\tjet,\tremu{*}}$
+at $(\tjetz,\tremu{*})$. Then $\Delta_h(\tremu{*})\Delta_h^{-1}\to I$, $\Gamma(\tremu{*})=\Gamma$, and any expansion $\Delta_h(\tremu{*})^{-1}(T_h-\tjetz)=\Gamma_n(\tremu{*})^{-1}Z^*_h+o_P(1)$ under $P_{\tjetz,\tremu{*}}$, with
+$\Gamma_n(\tremu{*})\to\Gamma(\tremu{*})$, is equivalent to $\Delta_h^{-1}(T_h-\tjetz)=\Gamma^{-1}Z_h(\tremu{*})+o_P(1)$.
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{thm:nuislan}(a), $\Delta_h\{\tilde I_h(\tremu{*})-\tilde I_h(\tremz)\}\Delta_h\to0$; its diagonal gives $\Delta_h(\tremu{*})\Delta_h^{-1}\to I$, and then $\Gamma(\tremu{*})=\lim\Delta_h(\tremu{*})\tilde I_h(\tremu{*})\Delta_h(\tremu{*})=\Gamma$. Since
+$Z_h(\tremu{*})=\Delta_h\Delta_h(\tremu{*})^{-1}Z^*_h$ and $Z^*_h$ is tight (its covariance converges), $Z^*_h=Z_h(\tremu{*})+o_P(1)$.
+\end{proof}
+
+\noindent\emph{The hypotheses of Theorem~\ref{thm:lk-main}(c) on grids.} Fix $\trem\in H$ (and $\tremu{*}\in H$ for (c5)). The local hypotheses and (F5) hold at $\tremz$ by Lemma~\ref{lem:pc-local}, which uses
+Assumption~\ref{ass:H}(ii) only at $\tremz$. By Lemma~\ref{lem:pc-nuis}(i) with $K=[\tremz,\trem]$ (resp.\ $[\tremz,\tremu{*}]$) and $\mathcal U=\mathcal U_h$, $1+r_{0,\trem}\in[c,C]$, so the spectrum of $I+E_{0,\trem}$ lies in
+$[c_1,C_1]$ (Lemma~\ref{lem:pc-facts}(iii)), and the first-order bounds of (N) hold on the segment; (B) holds at $\trem$ (and $\tremu{*}$) by Lemma~\ref{lem:pc-nuis}(ii). So Theorem~\ref{thm:lk-main}(c) applies at $\trem$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:infolimit}]
+Let $\mathcal A$ be the bounded self-adjoint operator on $H_D$ (the closed span of $\{Y(t):t\in D\}$ in $L^2(P_\theta)$) defined by $\langle\mathcal A\xi,\zeta\rangle=\partial_v\Cov_\theta(\xi,\zeta)$. It exists because,
+for $\xi=Y(\psi)$, $\zeta=Y(\psi')$ with $\psi,\psi'\in L^2(D)$, $\partial_v\Cov(\xi,\zeta)=\int\partial_vf_\theta\,\hat\psi\,\overline{\hat\psi'}$ is bounded by $C\|\xi\|\|\zeta\|$ since $|\partial_vf_\theta|\le Cf_\theta$; it is
+the operator $\mathcal C_\theta^{-1/2}(\partial_v\mathcal C_\theta)\mathcal C_\theta^{-1/2}$ of \citet[Section~2.3]{Castruccio2026} transported to $H_D$, so $\mathcal I_\infty(\theta)[v]=\frac12\|\mathcal A\|_\HS^2$. The transport is
+legitimate because the two Gaussian spaces coincide: $\psi\mapsto Y(\psi)$ is an isometry from the closure of $\{\hat\psi:\psi\in L^2(D)\}$ in $L^2(f_\theta)$ onto the closure of $\{Y(\psi)\}$ in $L^2(P_\theta)$, and this
+closure is $H_D$, since each $Y(\psi)$ is an $L^2$ limit of Riemann sums of point values when $\psi$ is continuous on $D$, hence for every $\psi\in L^2(D)$ ($\psi\mapsto Y(\psi)$ is bounded from $L^2(D)$ to
+$L^2(P_\theta)$, as $f_\theta$ is bounded, and continuous functions are dense), and each $Y(t)$, $t\in D$, is an $L^2$ limit of $Y(\psi_k)$ with $\psi_k$ approximate identities supported in $D$ ($D$ lies in the closure of
+its interior). Let $P=P_{T_h}$ be the projection onto the span of the observations, to which Lemma~\ref{lem:proj} applies (see the remark after it), and $\phi_1,\dots,\phi_m$ an
+orthonormal basis of its range. $(\phi_i)$ is $\mathcal N(0,I_m)$ under $P_\theta$, the derivative of its covariance matrix in direction $v$ is $(\langle\mathcal A\phi_i,\phi_k\rangle)_{ik}$, and the Fisher
+information of $(Y(t))_{t\in T_h}$, a linear bijection of $(\phi_i)$, is $I_h[v]=\frac12\sum_{i,k}\langle\mathcal A\phi_i,\phi_k\rangle^2=\frac12\|P\mathcal AP\|_\HS^2\le\frac12\|\mathcal A\|_\HS^2$. Conversely, for an orthonormal basis
+$(e_i)$ of $H_D$, $\langle P\mathcal APe_i,e_k\rangle=\langle\mathcal APe_i,Pe_k\rangle\to\langle\mathcal Ae_i,e_k\rangle$ by Lemma~\ref{lem:proj}, as $\mathcal A$ is bounded, and Fatou's lemma for the double series gives
+$\|\mathcal A\|_\HS^2\le\liminf_h\|P\mathcal AP\|_\HS^2$, finite or not. The last statement follows from Theorem~2 of \citet{Castruccio2026}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nuislan}]
+(a) Let $s^{\trem}_a=(\partial_af_{\trem})_h/f_{\trem,h}$ be the folded score symbol at $(\tjetz,\trem)$. Lemma~\ref{lem:pc-symb}(c) and the quotient rule give $|s^{\trem}_a-s_a|\le CM^h_am_{\gamma'}$ and
+$|s^{\trem}_a|\le CM^h_a$, so by Cauchy--Schwarz and (e2)
+\[
+\Delta_{aa}\Delta_{bb}\int_{C_h}|s^{\trem}_as^{\trem}_b-s_as_b|\le C\Big(\Delta_{aa}^2\int_{C_h}(M^h_a)^2m_{\gamma'}^2\Big)^{1/2}+C\Big(\Delta_{bb}^2\int_{C_h}(M^h_b)^2m_{\gamma'}^2\Big)^{1/2}.
+\]
+Splitting at $|\omega|=A$, each term is at most $CA^d\Delta_{aa}^2\sup(M^h_a)^2+C(1+A)^{-2\gamma'}$, which tends to $0$ by (e3), $A\to\infty$ after $h\to0$. Hence
+$\Delta_h\{\tilde I_h(\trem)-\tilde I_h(\tremz)\}\Delta_h\to0$. Theorem~\ref{thm:lk-main}(c1) gives $\Delta_h\{I_h(\trem)-I_h(\tremz)\}\Delta_h\to0$, and Theorem~\ref{thm:info} (resp.~\ref{thm:infoS}) at $\tremz$ gives
+$\Delta_h\{I_h(\tremz)-\tilde I_h(\tremz)\}\Delta_h\to0$. (b) is Theorem~\ref{thm:lk-main}(c4), with $\Gamma_n(\trem)\to\Gamma$ by (a) and Assumption~\ref{ass:C} (resp.~\ref{ass:G}); the central limit theorem at the base point
+$\trem$ is Theorem~\ref{thm:lk-main}(a) there. (c) is Theorem~\ref{thm:lk-main}(c2).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:indep}]
+Grids satisfy the hypothesis of Lemma~\ref{lem:proj} (the remark after it). Integrating Assumption~\ref{ass:H}(i) in $\trem$ gives $|\log(f_{\tjetz,\trem}/f_{\tjetz,\tremz})|\le Cw_{\gamma'}$, and $f_{\tjetz,\tremz}$ satisfies
+Assumption~\ref{ass:ellip} by Assumption~\ref{ass:A} (resp.~\ref{ass:E}); so the laws of the field on $D$ are equivalent (Theorem~\ref{thm:lk-field} and Remark~\ref{rem:lk-field}). The hypotheses of
+Theorem~\ref{thm:lk-main}(a) hold by Lemma~\ref{lem:pc-local}, those of~(c) at each $\trem$ as verified above, and $\Gamma_n\to\Gamma$ along the whole sequence. Theorem~\ref{thm:lk-field}(i)--(iii) gives
+(a)--(c); the proof of (iii) uses Theorem~\ref{thm:lk-main}(c) at each $\trem$ separately.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:adaptive}]
+(a) Theorem~\ref{thm:nuislan}(b) is local asymptotic normality at $(\tjetz,\trem)$ with norming $\Delta_h$ and limit $\Gamma$; Theorem~\ref{thm:lk-main}(a) at that base point gives the bounds. (b) is
+Theorem~\ref{thm:lk-main}(c5). (c) Theorem~\ref{thm:jointmle}(a) with $H_1=\{\tremu{*}\}$ gives $\Delta_h^{-1}(\htjet-\tjetz)=\Gamma^{-1}Z_h(\tremz)+o_P(1)$ under $P_{\tjetz,\tremz}$; it uses (K) only at $\tremz$, so no
+identifiability at $\tremu{*}$ is needed (the route through Theorem~\ref{thm:mle} for the model $\tjet\mapsto f_{\tjet,\tremu{*}}$ would need Assumption~\ref{ass:D} at $\tremu{*}$). Theorem~\ref{thm:lk-main}(c5)
+with base point $\tremz$ transfers the expansion to every $\trem\in H$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:nuisbias}]
+(a) With $\Sigma^*=\Sigma_{\tjetz,\tremu{*}}$ and $\Sigma_0=\Sigma_{\tjetz,\tremz}$, $\E_0\partial_v\ell_h(\tjetz,\tremu{*})=\frac12\tr(\Sigma^{*-1}\partial_v\Sigma^*\Sigma^{*-1}(\Sigma_0-\Sigma^*))$. In the representation at
+$(\tjetz,\tremu{*})$, $\Sigma^{*-1/2}\partial_v\Sigma^*\Sigma^{*-1/2}=Q^{*\ast}S^*_vQ^*$, $\Sigma^{*-1/2}(\Sigma_0-\Sigma^*)\Sigma^{*-1/2}=Q^{*\ast}R^*Q^*$ and $Q^*Q^{*\ast}=\Pi^*$, which gives (a).
+(b) Since $\partial_\tau f_{\tjet,\tremu{*}}=f_{\tjet,\tremu{*}}$, $s^*_\tau\equiv1$, and $\tr(\Pi^*R^*\Pi^*)=\int_{C_h}r^*_h\Pi^*(\omega,\omega)\,d\omega$. By Lemma~\ref{lem:pc-facts}(ii), $\Pi^*(\omega,\omega)\le(1+\varepsilon)|D|/(2\pi)^d$ for
+$|\omega|\ge\rho_0(\varepsilon)$ and $\le C_0$ everywhere. Conversely, testing~\eqref{eq:christoffel} against the taper $a_t=h^d\chi(t)e^{i\omega\cdot t}$ of Section~\ref{sec:taper} at the frequency $\omega$ itself,
+with $\hat a(\omega)=\int\chi+O(h^M)$ and Lemma~\ref{lem:taper}(1) (whose proof does not use $k\in\Lambda$, so it holds uniformly over $k\in C_h^\delta$ with $|k|\ge\rho$), gives
+$f_h(\omega)|\hat a(\omega)|^2/\|\Phi a\|^2=(\int\chi)^2/\{(2\pi)^d\int\chi^2\}\{1+o(1)\}$, hence $\Pi^*(\omega,\omega)\ge(\int\chi)^2/\{(2\pi)^d\int\chi^2\}-\varepsilon$ for $\omega\in C_h^\delta$, $|\omega|\ge\rho(\varepsilon)$, and
+$(\int\chi)^2/\int\chi^2\ge|D|-\varepsilon$ for a suitable $\chi$. Since $|r^*_h|\le Cm_{\gamma'}$ (Lemma~\ref{lem:pc-symb}(c)), the shell $C_h\setminus C_h^\delta$ contributes at most $C\delta\int_{C_h}m_{\gamma'}$
+($m_{\gamma'}\le Ch^{\gamma'}$ there, the volume is $O(\delta h^{-d})$, and $\int_{C_h}m_{\gamma'}\ge ch^{\gamma'-d}$), and $|\omega|<\rho$ contributes $O(1)$. Letting $\varepsilon,\delta\to0$ gives (b).
+(c) In the proof of Theorem~\ref{thm:lk-main}(c2), $u^\top\{Z_h(\tremu{*})-Z_h(\tremz)\}$ is a centred quadratic form plus the deterministic term $-\frac12\tr(WE)\to0$; since $\E Z_h(\tremz)=0$, its mean tends to zero.
+\end{proof}
+
+\subsubsection{Joint maximum likelihood}\label{sec:jointmle}
+Corollary~\ref{cor:adaptive}(c) holds the nuisance fixed; in practice the likelihood is maximised over all parameters, including those that cannot be estimated consistently. The next result, from
+Theorem~\ref{thm:lk-main}(d) with $H_1=H$ and Theorem~\ref{thm:lk-field}(iv), shows that this is harmless when the smoothness is known: the jet coordinates of every maximiser have the efficient limit,
+while the nuisance coordinates converge to the set of maximisers of the likelihood of the whole field on $D$.
+
+\begin{assumption}[Joint maximisation]\label{ass:J}
+The smoothness is known. $\Theta$ is a compact box containing $\tjetz$ in its interior, $\Theta'$ an open convex neighbourhood of $\Theta$, and $H\subset H'$ are as in Assumption~\ref{ass:H}, with $H$ convex
+with nonempty interior. Moreover:
+\begin{enumerate}[label=(\roman*)]
+\item $c(1+|\omega|)^{-2\beta}\le f_{\tjet,\trem}(\omega)\le C(1+|\omega|)^{-2\beta}$ for $(\tjet,\trem)\in\Theta'\times H'$;
+\item Assumption~\ref{ass:H} holds with $U$ replaced by $\Theta'$, and $|\partial_{\trem}^2\log f_{\tjet,\trem}|\le Cw_{\gamma'}$ on $\Theta'\times H'$;
+\item Assumption~\ref{ass:D} holds for the model $\tjet\mapsto f_{\tjet,\tremz}$.
+\end{enumerate}
+\end{assumption}
+\noindent Global identifiability is assumed only at $\tremz$: a change of the nuisance changes the spectral density by a square integrable relative amount, so it then holds jointly, with a larger constant
+(Step~1 of the proof of Theorem~\ref{thm:lk-main}(d)). $L(\trem)$ is the log-likelihood ratio of the whole field on $D$ between $(\tjetz,\trem)$ and $(\tjetz,\tremz)$, as in Theorem~\ref{thm:indep}(a), in its
+version continuous in $\trem$ (Theorem~\ref{thm:lk-field}(iv)).
+
+\begin{theorem}[Joint maximum likelihood]\label{thm:jointmle}
+Under Assumption~\ref{ass:J}, let $H_1=H$ or any closed nonempty $H_1\subseteq H$ (possibly not containing $\tremz$), and let $(\htjet,\htrem)$ be any maximiser of the likelihood of the grid data over $\Theta\times H_1$. Under $P_0$:
+\begin{enumerate}[label=(\alph*)]
+\item $\Delta_h^{-1}(\htjet-\tjetz)=\Gamma^{-1}Z_h(\tremz)+o_P(1)\Rightarrow\mathcal N(0,\Gamma^{-1})$, and the limit is independent of the field on $D$;
+\item $\sup_{\trem\in H}|L_h(\trem)-L(\trem)|\to0$ in probability, and $L(\htrem)\ge\sup_{\trem\in H_1}L(\trem)-o_P(1)$. Consequently, with $M=\{\trem\in H_1:L(\trem)=\sup_{H_1}L\}$ the (random, nonempty, compact) set of
+maximisers of $L$ on $H_1$, $\mathrm{dist}(\htrem,M)\to0$ in probability; in particular, if $L$ has almost surely a unique maximiser $\htrems{\infty}$ on $H_1$, then $\htrem\to\htrems{\infty}$ in probability.
+\end{enumerate}
+\end{theorem}
+\noindent When unique, $\htrems{\infty}$ is the maximum likelihood estimator of the nuisance from the whole field with the jet known (the jet is known exactly from the field, Theorem~1
+of \citealp{Castruccio2026}): the grid data eventually carry the same information about the nuisance as the whole field, and no more. For Mat\'ern in $d\le3$ with $\nu$ known and $(\tau,a)$ in a box
+(in Section~\ref{sec:numerics}, $\alpha\in[1,30]$), the first coordinate has the efficient limit, with variance $2/n$ for $\tau=\log\phi$, that is $2\phi^2/n$ for $\phi=\sigma^2\alpha^{2\nu}$, independent of the field, and the range converges to the set
+of maximum likelihood estimates from the whole field. \citet{QaqishBanerjeeLi2026b} prove the corresponding efficiency result with measurement error.
+
+\begin{remark}[Unknown smoothness]\label{rem:jointunknown}
+With unknown smoothness, Theorems~\ref{thm:globalmle} and~\ref{thm:jointbeta} of Section~\ref{sec:globalmle} give the same conclusions, with the nuisance held fixed or maximised jointly.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:jointmle}]
+We verify the hypotheses of Section~\ref{sec:lk-hyp} with $U_n=\Delta_h^{-1}(\Theta-\tjetz)$, $\mathcal U_n=\Delta_h^{-1}(\Theta'-\tjetz)$ and the given $H_1$. (P) is as in the proof of Theorem~\ref{thm:mle}.
+On $\Theta'$, Lemma~\ref{lem:pc-symb}(a) applies at $\tremz$ and gives $1+r_{u,\tremz}\in[c,C]$ (Assumption~\ref{ass:J}(i)--(ii)), so Lemma~\ref{lem:pc-nuis}(i)--(iii) with $K=H$ gives (F1), (F2), (E) and (N) on
+$\mathcal U_n\times H$ and (B) at every $\trem\in H$; (F3)--(F5) hold by Lemma~\ref{lem:pc-local}; and (K) at $\tremz$ holds as in the proof of Theorem~\ref{thm:mle}, by Assumption~\ref{ass:J}(iii).
+Theorem~\ref{thm:lk-main}(d1) with $D_n=0$ gives $\hat u=\Gamma_n^{-1}Z_h(\tremz)+o_P(1)$, and $\Gamma_n\to\Gamma$. With the equivalence of the laws of the field checked in the proof of
+Theorem~\ref{thm:indep}, Theorem~\ref{thm:lk-field}(iv) gives the independence of the limit from the field on $D$ and part~(b), without subsequences since $\Gamma_n\to\Gamma$ (Remark~\ref{rem:lk-field}).
+\end{proof}
+
+\subsection{Maximum likelihood with unknown smoothness}\label{sec:globalmle}
+Theorems~\ref{thm:mle} and~\ref{thm:jointmle} need $f_{\tjet}/f_{\tjetz}$ bounded on the whole parameter set; with unknown smoothness it behaves like $|h\omega|^{-2(\beta-\beta_0)}$ on the frequency cell.
+The parameter set is therefore split by the distance of the smoothness from the truth: far from it, Corollary~\ref{cor:far}(a) shows that the likelihood is exponentially smaller than at the truth; within
+$O(1/\log(1/h))$ of it the spectral ratio is bounded on the cell, and Corollary~\ref{cor:lk-near} applies in centred coordinates.
+
+A nuisance, if any, is held fixed and suppressed from the notation; $\tjet=(\tau,\theta,\beta)$, with centred version $\tjetc$ as in Section~\ref{sec:unknown}. Let $\Lsc =\log(1/h)$ and
+$B_h=\{\omega:\pi/(4h)\le|\omega|\le\pi/(2h)\}$, an annulus well inside $C_h$.
+
+\begin{assumption}[Global conditions with unknown smoothness]\label{ass:K}
+$\Theta$ is a compact box containing $\tjetz$ in its interior, $\Theta'$ an open convex neighbourhood of $\Theta$, and the smoothness coordinate ranges over $[\beta_-,\beta_+]$ with $\beta_->d/2$ on $\Theta'$.
+Assumptions~\ref{ass:E}--\ref{ass:G} hold at $\tjetz$, and:
+\begin{enumerate}[label=(\roman*)]
+\item for $\tjet\in\Theta'$, $f_{\tjet}$ is even and continuous and $c(1+|\omega|)^{-2\beta}\le f_{\tjet}(\omega)\le C(1+|\omega|)^{-2\beta}$, with $\beta$ the smoothness coordinate of $\tjet$; and Assumption~\ref{ass:F} holds on $\Theta'$, part~(iii)
+at every $\tjet\in\Theta'$ with constants not depending on $\tjet$;
+\item (separation on the band) there are $c>0$ and $h_0>0$ such that, for all $h\le h_0$ and all $\tjet\in\Theta$ with $|\beta-\beta_0|\ge1/\Lsc $,
+\[
+\mathcal D_h(\tjet):=\inf_{a\in\R}h^d\int_{B_h}\min\Big\{\Big(\log\frac{f_{\tjet,h}}{f_{\tjetz,h}}-a\Big)^2,1\Big\}\,d\omega\ \ge\ c\min\{(\beta-\beta_0)^2,1\};
+\]
+\item (identifiability near the truth) for every $C_0$ there are $c,C_1>0$ such that $\int_{C_h}(f_{\tjet,h}/f_{\tjetz,h}-1)^2\ge c|\Delta_h^{-1}(\tjetc-\tjetcz)|^2-C_1$ for $\tjet\in\Theta$ with
+$|\beta-\beta_0|\le C_0/\Lsc $.
+\end{enumerate}
+\end{assumption}
+\noindent Part~(ii) says that at frequencies of order $1/h$ a change of the smoothness changes the shape of the spectral density, not only its level (the infimum over $a$ removes the level). Part~(iii) is
+Assumption~\ref{ass:D} in centred coordinates, required only where the spectral ratio is bounded.
+
+\begin{theorem}[Maximum likelihood with unknown smoothness]\label{thm:globalmle}
+Under Assumption~\ref{ass:K}, every maximiser $\htjet$ of the likelihood of the grid data over $\Theta$ satisfies $\Delta_h^{-1}(\htjetc-\tjetcz)=\Gamma^{-1}Z_h+o_P(1)\Rightarrow\mathcal N(0,\Gamma^{-1})$.
+If a nuisance is held at $\tremu{*}\in H$, Assumption~\ref{ass:H} holds, and Assumption~\ref{ass:K} holds for the model $\tjet\mapsto f_{\tjet,\tremu{*}}$ (with $\tjetz$ as the reference point, at which
+Assumptions~\ref{ass:E}--\ref{ass:G} are then required for $f_{\tjetz,\tremu{*}}$), the same expansion, with the norming $\Delta_h=\Delta_h(\tremz)$ and the matrix $\Gamma$ of the truth, holds under
+$P_{\tjetz,\trem}$ for every $\trem\in H$, with $Z_h(\trem)$ in place of $Z_h$.
+\end{theorem}
+
+\begin{lemma}[Band condition for the Mat\'ern family]\label{lem:bandmatern}
+Let $d\ge1$, $[\beta_-,\beta_+]\subset(d/2,\infty)$, $\beta_0\in[\beta_-,\beta_+]$, $A=\{w\in\R^d:\pi/4\le|w|\le\pi/2\}$, $\Psi_b(w)=\sum_{q\in\Z^d}|w+2\pi q|^{-2b}$ and $\phi_\beta=\log(\Psi_\beta/\Psi_{\beta_0})$. There is $c>0$ such that
+\[
+G(\beta):=\inf_{a\in\R}\int_A\min\{(\phi_\beta(w)-a)^2,1\}\,dw\ \ge\ c\min\{(\beta-\beta_0)^2,1\}\qquad\text{for all }\beta\in[\beta_-,\beta_+].
+\]
+\end{lemma}
+\begin{proof}
+\emph{Step 1: analyticity.} Let $U=\R^d\setminus2\pi\Z^d$. For $z$ in a small complex neighbourhood of a compact subset of $U$, $\mathrm{Re}\,(z+2\pi q)\cdot(z+2\pi q)\ge c(1+|q|)^2$, so the series $\sum_q\{(z+2\pi q)\cdot(z+2\pi q)\}^{-b}$ and its $b$-derivative converge uniformly for $b\ge\beta_->d/2$. Hence $\Psi_b$ and $\partial_b\Psi_b$ are real-analytic and positive (respectively, finite) on $U$, jointly continuous in $(b,w)$, and $\phi_\beta$ and $\psi:=\partial_b\log\Psi_b|_{b=\beta_0}$ are real-analytic on $U$.
+
+\emph{Step 2: no constancy.} Near $w=0$, $\Psi_b(w)=|w|^{-2b}\{1+|w|^{2b}R_b(w)\}$ with $R_b$ bounded, so $\phi_\beta(w)=-2(\beta-\beta_0)\log|w|+o(1)$ and $\psi(w)=-2\log|w|+o(1)$ as $w\to0$. For $\beta\ne\beta_0$ both are unbounded near $0$. Each connected piece of the interior of $A$ lies in a connected component of $U$ whose closure contains $0$ (all of $U$ if $d\ge2$; $(0,2\pi)$ or $(-2\pi,0)$ if $d=1$), so by the identity theorem for real-analytic functions neither $\phi_\beta$ ($\beta\ne\beta_0$) nor $\psi$ is constant on the interior of $A$.
+
+\emph{Step 3: away from $\beta_0$.} The infimum defining $G$ may be taken over $|a|\le M:=1+\sup_{\beta,A}|\phi_\beta|<\infty$, and the integrand is jointly continuous, so $G$ is continuous on $[\beta_-,\beta_+]$. If $G(\beta)=0$, the infimum is attained at some $a$ and $\phi_\beta=a$ on $A$, which Step~2 excludes for $\beta\ne\beta_0$. Hence for every $\delta>0$, $\min\{G(\beta):|\beta-\beta_0|\ge\delta\}>0$.
+
+\emph{Step 4: near $\beta_0$.} Write $\phi_\beta=(\beta-\beta_0)(\psi+\varepsilon_\beta)$ with $\varepsilon_\beta=\int_0^1(\partial_b\log\Psi_b|_{b=\beta_0+t(\beta-\beta_0)}-\psi)\,dt\to0$ uniformly on $A$ as $\beta\to\beta_0$, by joint continuity. Let $C=\sup_A|\psi|+1$ and $V=\int_A(\psi-\bar\psi)^2>0$ (Step~2), $\bar\psi$ the mean of $\psi$ over $A$. For $|\beta-\beta_0|$ small, $|\phi_\beta|\le C|\beta-\beta_0|\le1/4$ and $\int_A(\phi_\beta-\bar\phi_\beta)^2\ge(\beta-\beta_0)^2V/2$. If $|a|\le2C|\beta-\beta_0|$, then $(\phi_\beta-a)^2<1$ and $\int_A(\phi_\beta-a)^2\ge\int_A(\phi_\beta-\bar\phi_\beta)^2\ge(\beta-\beta_0)^2V/2$; if $|a|>2C|\beta-\beta_0|$, then $|\phi_\beta-a|\ge C|\beta-\beta_0|$ and the integral is at least $|A|C^2(\beta-\beta_0)^2$. So $G(\beta)\ge c(\beta-\beta_0)^2$ for $|\beta-\beta_0|\le\delta$, some $\delta>0$, and with Step~3 the lemma follows.
+\end{proof}
+
+\begin{example}[Mat\'ern]\label{ex:globalmatern}
+Let $f_{\tjet}=e^\tau(a^*+|\omega|^2)^{-\beta}$ with $a^*>0$ fixed and $\tjet=(\tau,\beta)$; for $d\le3$ this is the model of Example~\ref{ex:materndle3}(b) with the range held fixed. Part~(i) of
+Assumption~\ref{ass:K} is immediate. For~(ii), with $w=h\omega$ and $\Psi_b(w)=\sum_{q\in\Z^d}|w+2\pi q|^{-2b}$,
+\[
+\log\frac{f_{\tjet,h}}{f_{\tjetz,h}}(w/h)=(\tau-\tau_0)-2(\beta-\beta_0)\Lsc +\phi_\beta(w)+O(h^2),\qquad\phi_\beta=\log\frac{\Psi_\beta}{\Psi_{\beta_0}},
+\]
+uniformly for $\pi/4\le|w|\le\pi/2$. By Lemma~\ref{lem:bandmatern}, $\inf_a\int_{A}\min\{(\phi_\beta-a)^2,1\}\,dw\ge c\min\{(\beta-\beta_0)^2,1\}$ on the annulus $A$, for every $d$ and every $[\beta_-,\beta_+]\subset(d/2,\infty)$. Since $|\min\{(x+e)^2,1\}-\min\{x^2,1\}|\le2|e|+e^2$, the $O(h^2)$ remainder changes the left-hand side of~(ii) by $O(h^2)$, which is negligible against $(\beta-\beta_0)^2\ge1/\Lsc^2$; this gives~(ii) for small $h$. For~(iii), on the near region $\ell=\log(f_{\tjet,h}/f_{\tjetz,h})$ is bounded, so $(e^\ell-1)^2\ge c\ell^2$; and for $|\omega|\ge1$,
+$\ell(w/h)=(\tau^{\mathrm c}-\tau^{\mathrm c}_0)+(\beta-\beta_0)\{\bar\Lambda(w)+O(\min\{1,h^2/|w|^2\})\}$, the error coming from $a^*h^2$ in $a^*h^2+|w+2\pi q|^2$, where
+$\bar\Lambda=\int_0^1\partial_b\log\Psi_b|_{b=\beta_0+t(\beta-\beta_0)}dt\to\Lambda_0$ (Theorem~\ref{thm:gammaS}) in $L^2([-\pi,\pi)^d)$ as $\beta\to\beta_0$. For $d\le3$, the only case in which this fixed-range computation is used, the error term contributes
+$O((\beta-\beta_0)^2)$ to $\int_{C_h}\ell^2\,d\omega$ and $|\omega|<1$ contributes $O(1)$; as $1$ and $\Lambda_0$ are linearly independent in $L^2([-\pi,\pi)^d)$,
+$\int_{C_h}\ell^2\ge ch^{-d}\{(\tau^{\mathrm c}-\tau^{\mathrm c}_0)^2+(\beta-\beta_0)^2\}-C\ge c|\Delta_h^{-1}(\tjetc-\tjetcz)|^2-C$. Finally, Assumptions~\ref{ass:E}--\ref{ass:F} at $\tjetz$ were checked
+in Section~\ref{sec:unknown} (with $a=a^*$ fixed, $p=0$), and Assumption~\ref{ass:G} holds by the computation of Theorem~\ref{thm:gammaS}(b) without the coordinate $a$ (Example~\ref{ex:materndle3}(b)),
+which does not use $d\ge4$: $s_\beta(w/h)\to\Lambda_0(w)$ with the domination $|s_\beta(w/h)|\le C(1+|\log|w||)$, square integrable in every $d$, so $\tilde I_{h,\beta\beta}=\frac{|D|}{2(2\pi)^d}h^{-d}\{\int\Lambda_0^2+o(1)\}$,
+$\tilde I_{h,\tau\tau}=\frac{|D|}{2(2\pi)^d}|C_h|$ and $\int_{C_h}\Lh^2\asymp h^{-d}$ (Lemma~\ref{lem:intS}), which gives the first part; and $\Delta_h\tilde I_h\Delta_h$ converges to the normalised Gram matrix $\Gamma$ of
+$(1,\Lambda_0)$, positive definite since $\Lambda_0(w)=-2\log|w|+O(1)$ as $w\to0$.
+
+\emph{The range as a jet coordinate ($d\ge4$).} Let $\tjet=(\tau,a,\beta)$ with $a=\alpha^2$ in a compact subset of $(0,\infty)$, and $S_{\beta,a}(w)=\sum_q(ah^2+|w+2\pi q|^2)^{-\beta}$, so that
+$f_{\tjet,h}(w/h)=e^\tau h^{2\beta}S_{\beta,a}(w)$ and $\ell(w/h)=(\tau^{\mathrm c}-\tau^{\mathrm c}_0)+\log S_{\beta,a}(w)-\log S_{\beta_0,a_0}(w)$ exactly, the term $2(\beta-\beta_0)(\Lsc +\log h)$ vanishing.
+Part~(ii) follows as above, since $\log S_{\beta,a}=\log\Psi_\beta+O(h^2)$ on the annulus. For~(iii), by the mean value theorem along the segment from $(\beta_0,a_0)$ to $(\beta,a)$,
+$\log S_{\beta,a}-\log S_{\beta_0,a_0}=(\beta-\beta_0)\bar\Lambda(w)-(a-a_0)h^2\bar B(w)$, with $\bar\Lambda=\int_0^1\partial_\beta\log S\,dt$
+and $\bar B=\int_0^1\beta_t\sum_qp_q(a_th^2+|w+2\pi q|^2)^{-1}dt$, $p_q=(a_th^2+|w+2\pi q|^2)^{-\beta_t}/S_{\beta_t,a_t}$. Uniformly over the near region and over $a$ in its compact set,
+$\bar B\asymp(h^2+|w|^2)^{-1}$, $\bar\Lambda-\Lambda_0\to0$ in $L^2([-\pi,\pi)^d)$, and $h^2\bar B$ normalised in $L^2(C_h)$ has the same limit as the normalised folded score of $a$ in
+Theorem~\ref{thm:gammaS}(b), since in both cases the norm comes from $|w|\gg h$, where the dependence on $a$ is of relative order $h^2/|w|^2$. Hence the normalised Gram matrix of $1$, $\bar\Lambda$ and
+$h^2\bar B$ in $L^2(C_h)$ converges uniformly to the positive definite $\Gamma$ of Theorem~\ref{thm:gammaS}(b), and
+$\int_{C_h}\ell^2\ge c\{(\tau^{\mathrm c}-\tau^{\mathrm c}_0)^2\|1\|^2+(\beta-\beta_0)^2\|\bar\Lambda\|^2+(a-a_0)^2\|h^2\bar B\|^2\}\ge c|\Delta_h^{-1}(\tjetc-\tjetcz)|^2$ for small $h$ (norms in
+$L^2(C_h)$); as $\ell$ is bounded on the near region, $(e^\ell-1)^2\ge c\ell^2$ gives~(iii). Assumptions~\ref{ass:E}--\ref{ass:G} at $\tjetz$ hold by Theorem~\ref{thm:gammaS}(b). So Assumption~\ref{ass:K}
+holds for the Mat\'ern family in every dimension $d$ with $\nu$ unknown in any compact subset of $(0,\infty)$, the range held fixed when $d\le3$ and estimated when $d\ge4$.
+\end{example}
+
+\subsubsection{Joint maximisation with unknown smoothness}\label{sec:jointbeta}
+\begin{theorem}[Joint maximum likelihood with unknown smoothness]\label{thm:jointbeta}
+Let Assumption~\ref{ass:K} hold for the model $\tjet\mapsto f_{\tjet,\tremz}$, let Assumption~\ref{ass:H} hold with $U$ replaced by $\Theta'$ and with $|\partial^2_{\trem}\log f_{\tjet,\trem}|\le Cw_{\gamma'}$ on
+$\Theta'\times H'$, where $H$ is convex with nonempty interior and contained in the interior of $H'$, and let each $f_{\tjet,\trem}$, $(\tjet,\trem)\in\Theta'\times H'$, satisfy Assumption~\ref{ass:K}(i). Then, for $H_1=H$ or any closed nonempty $H_1\subset H$ (in particular $H_1=\{\tremu{*}\}$), every
+maximiser $(\htjet,\htrem)$ of the likelihood over $\Theta\times H_1$ satisfies, under $P_0$, $\Delta_h^{-1}(\htjetc-\tjetcz)=\Gamma^{-1}Z_h(\tremz)+o_P(1)$, and, for $H_1=H$, the conclusion of
+Theorem~\ref{thm:jointmle}(b) holds for $\htrem$. (Corollary~\ref{cor:lk-near} allows any closed $H_1$, and Corollary~\ref{cor:far}(a) bounds the far region over all of $\Theta\times H$; when $\tremz\notin H_1$ the comparison point is $(\tjetz,\tremu{*})$, with $L_h(\tjetz,\tremu{*})=O_P(1)$ by Theorem~\ref{thm:lk-main}(c3).)
+\end{theorem}
+\noindent For the Mat\'ern family in $d\le3$ with $\nu$ unknown and the range estimated jointly, the hypotheses hold by Examples~\ref{ex:globalmatern} and~\ref{ex:materndle3}, with $\trem=\alpha^2$ and $\gamma'=2$.
+
+\subsubsection{Proofs}\label{sec:pc-globalproofs}
+Fix $C_0\ge1$ and split $\Theta$ into the far region $\{|\beta-\beta_0|\ge C_0/\Lsc \}$ and the near region $\Theta_{\mathrm{near}}=\{\tjet\in\Theta:|\beta-\beta_0|<C_0/\Lsc \}$; let
+$\Theta'_{\mathrm{near}}=\{\tjet\in\Theta':|\beta-\beta_0|<2C_0/\Lsc \}$, a convex set.
+
+\begin{lemma}[The near region]\label{lem:pc-near}
+Under Assumption~\ref{ass:K}, in centred local coordinates $u=\Delta_h^{-1}(\tjetc-\tjetcz)$, with $U_n$ and $\mathcal U_n$ the images of $\Theta_{\mathrm{near}}$ and $\Theta'_{\mathrm{near}}$,
+(P), (F1)--(F5), (E) and (K) of Section~\ref{sec:lk-hyp} hold, with the envelope system of Section~\ref{app:unknown} and constants depending on $C_0$.
+\end{lemma}
+\begin{proof}
+\emph{(P).} $\tjet\mapsto\tjetc$ is affine, so $\mathcal U_n$ is convex. $U_n\supset\{|u|\le T\}$ for small $h$, as $\tjetz$ is interior to $\Theta$ and $\Delta_{h,\beta\beta}\le Ch^{d/2}=o(1/\Lsc )$; a
+unit cube in $u$ moves $\beta$ by at most $Ch^{d/2}$ and the raw coordinates by $O(\max_a\Delta_{aa}+h^{d/2}\Lsc )\to0$, so $U_n^+\subset\mathcal U_n$ for small $h$.
+\emph{Folding hypothesis.} Integrating Assumption~\ref{ass:F}(i) on the convex $\Theta'$ from $\tjetz$ to $\tjet\in\Theta'_{\mathrm{near}}$, uniformly in $\omega$,
+$\log f_{\tjet}-\log f_{\tjetz}=(\tau-\tau_0)-(\beta-\beta_0)\log(1+|\omega|^2)+O(1)=(\tau^{\mathrm c}-\tau^{\mathrm c}_0)-(\beta-\beta_0)\log\{h^2(1+|\omega|^2)\}+O(1)$, where $|\tau^{\mathrm c}-\tau^{\mathrm c}_0|\le|\tau-\tau_0|+2|\beta-\beta_0|\Lsc \le C+4C_0$
+and $|\log\{h^2(1+|\omega|^2)\}|\le2\Lambda_h+\log2$. So $\Theta'_{\mathrm{near}}$, in centred coordinates, is a set $N_h$ as in Lemma~\ref{lem:foldS} (with $U=\Theta'$) with $\varepsilon_h=2C_0/\Lsc $.
+\emph{(F1)--(F5), (E)}: Theorem~\ref{thm:lk-verify} as in the proof of Lemma~\ref{lem:pc-local}, Lemma~\ref{lem:pc-symb}(b) holding on $\mathcal U_n$. \emph{(K).} We apply Lemma~\ref{lem:pc-K} on $U_n$. Integrating from $0$ to $u$ in $\mathcal U_n$, $|r_u|\le\sum_a|u_a|M_a=C\bar m_u$; by
+Lemma~\ref{lem:pc-symb}(b) with Assumption~\ref{ass:F}(iii) at every point (Assumption~\ref{ass:K}(i)) and the quotient rule, $|\nabla\partial_{u_a}r|\le CM_am_1$, so $|\nabla r_u|\le C\bar m_um_1$. On $C_h\cap B(0,A)$,
+$\bar m_u\le C\sum_a|\tjetus{\mathrm c}{a}-\tjetus{\mathrm c}{0a}|M^h_a\le C+CC_0\Lsc ^{-1}\Lh\le C$, since $\Lh\le C\Lsc $, and $|r_u|\le C$; so $\int_{C_h\cap B(0,A)}(r_u^2+\bar m_u^2)\le CA^d$. Assumption~\ref{ass:K}(iii) is
+$\int_{C_h}r_u^2\ge c|u|^2-C_1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:globalmle}]
+We apply Theorem~\ref{thm:far-U} in setting~(a) with $H=H_1=\{\tremz\}$. (U1) is Lemma~\ref{lem:pc-near}. (U2): the bounds of Section~\ref{sec:far-brackets} hold on $\mathcal P'=\Theta'$ by Assumption~\ref{ass:K}(i)
+(Section~\ref{sec:far-settings}), and~\eqref{eq:far-bandgrid} is Assumption~\ref{ass:K}(ii). Theorem~\ref{thm:far-U}(b) gives $\hat u=\Gamma_n^{-1}Z_h+o_P(1)$ for every maximiser over $\Theta$, and $\Gamma_n\to\Gamma$ by
+Theorem~\ref{thm:infoS}.
+\emph{Nuisance held at $\tremu{*}$.} The argument above for the model $\tjet\mapsto f_{\tjet,\tremu{*}}$ under $P_{\tjetz,\tremu{*}}$ gives
+$\Delta_h(\tremu{*})^{-1}(\htjetc-\tjetcz)=\Gamma_n(\tremu{*})^{-1}Z^*_h+o_P(1)$, Lemma~\ref{lem:pc-norm} turns it into $\Delta_h^{-1}(\htjetc-\tjetcz)=\Gamma^{-1}Z_h(\tremu{*})+o_{P_{\tjetz,\tremu{*}}}(1)$,
+and Corollary~\ref{cor:adaptive}(b) transfers this to $P_{\tjetz,\trem}$ for every $\trem\in H$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:jointbeta}]
+We apply Theorem~\ref{thm:far-U} in setting~(a). \emph{(U2).} Take $\mathcal P'=\Theta'\times H''$, $H''$ an open convex neighbourhood of $H$ with compact closure in $H'$, the nuisance being further
+coordinates of $p$. The bounds of Section~\ref{sec:far-brackets} hold: each $f_{\tjet,\trem}$ satisfies Assumption~\ref{ass:K}(i), and $|\partial_{\trem}\log f|\le Cw_{\gamma'}\le C$. For
+the band condition at $(\tjet,\trem)$: integrating Assumption~\ref{ass:H}(i), $|f_{\tjet,\trem}-f_{\tjet,\tremz}|\le Cw_{\gamma'}f_{\tjet,\tremz}$, and Lemma~\ref{lem:foldgen} with $f=f_{\tjet,\tremz}$ and $W=Cw_{\gamma'}$ (power-law decay by
+Assumption~\ref{ass:K}(i), with constants uniform for smoothness in $[\beta_-,\beta_+]$) gives $|\log f_{\tjet,\trem,h}-\log f_{\tjet,\tremz,h}|\le Cm_{\gamma'}\le Ch^{\gamma'}$ on $B_h$. By the remark after
+Corollary~\ref{cor:far}, $\mathcal D_h$ at $(\tjet,\trem)$ is at least $\mathcal D_h(\tjet)-Ch^{\gamma'}\ge\frac c2\min\{(\beta-\beta_0)^2,1\}$ for $|\beta-\beta_0|\ge1/\Lsc $ and small $h$.
+\emph{(U1).} (P), (F1)--(F5), (E) and (K) at $\tremz$ hold by Lemma~\ref{lem:pc-near}, and Lemma~\ref{lem:pc-nuis}, with $\mathcal U=\mathcal U_n$ and $K=H$ (Lemma~\ref{lem:pc-symb}(b) applying at every
+$\trem$ as each $f_{\tjet,\trem}$ satisfies Assumption~\ref{ass:K}(i), and $f_{\tjetz,\trem}$ satisfying Assumptions~\ref{ass:E}--\ref{ass:F} with constants independent of $\trem$), gives (F1), (F2), (E) and (N)
+on $\mathcal U_n\times H$ and (B). Theorem~\ref{thm:far-U}(b) gives $\hat u=\Gamma_n^{-1}Z_h(\tremz)+o_P(1)$ for every closed $H_1$. For $\htrem$ ($H_1=H$), Theorem~\ref{thm:lk-field}(iv) applies with (d1) and (d3)
+supplied at the maximisers by Corollary~\ref{cor:lk-near} on the near region, where every maximiser lies with probability tending to one (Theorem~\ref{thm:far-U}(a)); the laws of the field are equivalent by Assumption~\ref{ass:E} and
+$|\log(f_{\tjetz,\trem}/f_{\tjetz,\tremz})|\le Cw_{\gamma'}$ (Remark~\ref{rem:lk-field}). This gives the conclusion of Theorem~\ref{thm:jointmle}(b).
+\end{proof}
+
+\subsection{One-step estimation}\label{sec:onestep}
+A single Fisher-scoring step from the spectral moment estimator of \citet{Castruccio2026}, which has the rate of the bound but loses a constant factor (Remark~\ref{rem:ls}), attains the efficiency bound in
+all three settings above, without a search over the parameter set. The proof is Theorem~\ref{thm:lk-main}(b); the one grid-specific ingredient is the uniformity of the Whittle information near the truth
+(Proposition~\ref{prop:uniform}).
+
+Let $\ttjet$ be an initial estimator of the jet coordinates (the pilot), and $\tremu{*}\in H$ a fixed nuisance value (ignore $\tremu{*}$ if there is no nuisance). With $\ell_h$ the log-likelihood of
+the grid data, let
+\[
+\htjet=\ttjet+\hat I^{-1}\,\nabla_{\tjet}\ell_h(\ttjet,\tremu{*}),\qquad\hat I\in\{I_h(\ttjet,\tremu{*}),\,\tilde I_h(\ttjet,\tremu{*})\},
+\]
+with $I_h$, $\tilde I_h$ the exact and Whittle information for $\tjet$ at the pilot, and $\htjet=\ttjet$ if $\ttjet\notin\Theta'$ (known smoothness; resp.\ $U$ of Assumption~\ref{ass:F} with the smoothness unknown), if $\ell_h$, $I_h$ or $\tilde I_h$ is undefined at the pilot, or if
+$\hat I$ is singular; under the pilot condition below this has probability tending to zero. With unknown smoothness the step is written in the centred coordinates of Section~\ref{sec:unknown}; as a
+Fisher-scoring step is invariant under affine reparametrisations, it may be computed in the raw coordinates $(\tau,\theta,\beta)$, and the centring, which involves the unknown $\beta_0$, enters only the analysis.
+
+\begin{theorem}[One-step estimator]\label{thm:onestep}
+Assume Assumptions~\ref{ass:A}--\ref{ass:C} (smoothness known) or Assumptions~\ref{ass:E}--\ref{ass:G} (smoothness unknown) for the model $\tjet\mapsto f_{\tjet,\tremu{*}}$, and, if there is a nuisance,
+Assumption~\ref{ass:H}. If $\Delta_h^{-1}(\ttjet-\tjetz)=O_P(1)$ under $P_0$, then for every $\trem\in H$, under $P_{\tjetz,\trem}$,
+\[
+\Delta_h^{-1}(\htjet-\tjetz)=\Gamma^{-1}Z_h(\trem)+o_P(1)\Rightarrow\mathcal N(0,\Gamma^{-1}),
+\]
+for either choice of $\hat I$. In particular $\htjet$ is regular and efficient at every $(\tjetz,\trem)$, $\trem\in H$.
+\end{theorem}
+\noindent Here $\Delta_h$ and $\Gamma$ are computed at $\tremu{*}$, while Assumption~\ref{ass:H} uses $\Delta_h(\tremz)$; the two are asymptotically equivalent (Lemma~\ref{lem:pc-norm}).
+
+\begin{proposition}[Uniform local expansion]\label{prop:uniform}
+Under the assumptions of Theorem~\ref{thm:onestep}, let $\theta_u=(\tjetz+\Delta_hu,\tremu{*})$. For every $T>0$, under $P_{\tjetz,\tremu{*}}$,
+\begin{gather*}
+\sup_{|u|\le T}\big|\Delta_h\nabla_{\tjet}\ell_h(\theta_u)-Z_h(\tremu{*})+\Gamma u\big|\to0\ \text{in probability},\\ \sup_{|u|\le T}\big\{\|\Delta_hI_h(\theta_u)\Delta_h-\Gamma\|+\|\Delta_h\tilde I_h(\theta_u)\Delta_h-\Gamma\|\big\}\to0 .
+\end{gather*}
+\end{proposition}
+
+\paragraph{The pilot} For the linear jet model of Example~\ref{ex:linear} with basis functions satisfying Assumption~C of \citet{Castruccio2026} (remainders of relative order larger than $d/2$, two
+derivatives), the spectral moment estimator of \citet[Theorem~5(a)]{Castruccio2026} is a pilot, its normalisation $D_N^{1/2}$ being of order $\Delta_h^{-1}$ coordinatewise. Otherwise the pilot is
+obtained from the spectral moment estimate $\tilde\mu$ of the basis coordinates $\mu$ by the delta method, which preserves the coordinatewise rates if $\tjet$ is a $C^1$ function of $\mu$ on a
+convex neighbourhood $\mathcal O$ of the truth and
+$\sup_{\mu'\in\mathcal O}\sum_k|\partial\tjets{a}/\partial\mu_k(\mu')|\,D_{N,kk}^{-1/2}=O(\Delta_{h,aa})$ for every jet coordinate $a$ (no coordinate learned at a fast rate depends on a basis coefficient learned at a slower one):
+on the event $\tilde\mu\in\mathcal O$, of probability tending to one, the mean value theorem gives $|\ttjets{a}-\tjets{a}|\le\sup_{\mu'\in\mathcal O}\sum_k|\partial\tjets{a}/\partial\mu_k(\mu')|\,|\tilde\mu_k-\mu_k|=O_P(\Delta_{h,aa})$,
+as $\tilde\mu_k-\mu_k=O_P(D_{N,kk}^{-1/2})$.
+This holds for Mat\'ern, where $\tilde\alpha^2=\alpha_b^2-\tilde\mu_1/(\tilde\beta\tilde\mu_0)$, with $\tilde\beta=\beta$ when the smoothness is known. With unknown smoothness, under the conditions of
+\citet[Theorem~5(b)]{Castruccio2026} (a rate condition on the gridded ratio pilot of the smoothness, which requires $d/(8\beta_0)<\min\{1/2,1-d/(4\min(\gamma_1,2))\}$, and three derivatives in $\beta$),
+$\tilde\beta-\beta_0=O_P(h^{d/2})$ and $\tilde\mu_0^{\mathrm c}-\mu_0=O_P(h^{d/2})$ for the leading coefficient re-centred at the frequency $N\asymp1/h$; as $\log N-\log(1/h)$ is bounded, the two
+centrings differ by $O_P(h^{d/2})$, and the pilot condition holds for $(\tau^{\mathrm c},\beta)$. For Mat\'ern with $\nu$ unknown and $d\ge4$, the range $a=\alpha^2$ is also a jet coordinate, and
+$\tilde\alpha^2=\alpha_b^2-\tilde\mu_1/(\tilde\beta\tilde\mu_0)$ involves $\tilde\beta$ through the formula and through the basis used for $\tilde\mu_1$. On
+the event, of probability tending to one, that $\tilde\beta$ and the raw leading coefficient $\tilde\mu_0$ lie in a compact neighbourhood of $(\beta_0,\mu_0)$ with $\mu_0>0$, the mean value theorem gives
+$|\tilde\alpha^2-\alpha^2|\le C\{|\tilde\mu_1-\mu_1|+|\bar\mu_1|(|\tilde\mu_0-\mu_0|+|\tilde\beta-\beta_0|)\}$ with $\bar\mu_1$ between $\tilde\mu_1$ and $\mu_1$ (so $|\bar\mu_1|\le|\mu_1|+|\tilde\mu_1-\mu_1|$). Here
+$\tilde\beta-\beta_0=O_P(h^{d/2})$, and the raw leading coefficient, which differs from the re-centred one by a factor $\exp\{O(|\tilde\beta-\beta_0|\log N)\}$, has error $O_P(h^{d/2}\log(1/h))$; both are
+$o(\Delta_{h,aa})$, since $\Delta_{h,aa}\asymp(\log(1/h))^{-1/2}$ for $d=4$ and $\asymp h^{d/2-2}$ for $d\ge5$ (Theorem~\ref{thm:gammaS}(b)). It therefore suffices that $\tilde\mu_1-\mu_1=O_P(\Delta_{h,aa})$,
+i.e.\ $O_P(D_{N,11}^{-1/2})$ for the coefficient computed with the plug-in basis at $\tilde\beta$; we take this rate from \citet[Theorem~5(b)]{Castruccio2026} (for $d=4$ it is the rate of the spectral moment estimate of the range
+estimator used in Corollary~\ref{cor:boundsS}(a)), and under it the pilot condition holds for $(\tau^{\mathrm c},a,\beta)$. For Mat\'ern ($\gamma_1=2$, $\beta_0=\nu+d/2$) the conditions hold for $d\le6$, and for
+$d=7$ if $\nu>7/2$; outside this range, and for jets with $\gamma_1\le d/4$, the spectral moment estimator with unknown smoothness is not known to be a valid pilot.
+
+\begin{corollary}[Mat\'ern range in $d=4$]\label{cor:onestepmatern}
+Let $d=4$ and let $\hat\alpha^2$ be the one-step estimator from the spectral moment estimator, with $\nu$ known, or with $\nu$ unknown and the gridded ratio pilot of \citet[Theorem~5(b)]{Castruccio2026}. Then
+$\sqrt{\log(1/h)}\,(\hat\alpha^2-\alpha^2)\Rightarrow\mathcal N(0,16\pi^2/(|D|\beta^2))$. The asymptotic variance of the spectral moment estimator is larger by the factor $1/\eff(\chi)$.
+\end{corollary}
+
+\begin{corollary}[Mat\'ern, $d\le3$, fixed range]\label{cor:onestepdle3}
+Let $d\le3$, let the range be held at any value $\alpha_b^2$, and let $\nu$ be unknown. The one-step estimator of $(\tau^{\mathrm c},\beta)$ from the spectral moment estimator, with the gridded ratio pilot of
+\citet[Theorem~5(b)]{Castruccio2026}, is efficient whatever the true range, with limit $\mathcal N(0,\Gamma^{-1})$ and $\Gamma$ the normalised Gram matrix of $(1,\Lambda_0)$ (Example~\ref{ex:materndle3}).
+\end{corollary}
+\noindent Both are Theorem~\ref{thm:onestep} with the pilot of the preceding paragraph; the constants are those of Example~\ref{ex:matern}, Theorem~\ref{thm:gammaS}(b) and
+Corollary~\ref{cor:boundsS}(a), resp.\ Example~\ref{ex:materndle3}.
+
+\begin{remark}[Computation and finite samples]\label{rem:onestepcomp}
+The step needs the exact score and information at a single parameter value. The Whittle information is cheaper, but in the boundary coordinate it is about half the exact information at moderate sample
+sizes (Section~\ref{sec:numerics:known}), so its step is too long; the exact information is preferable. When the pilot is far from the truth, as on small grids, a second step improves the
+estimator markedly (Section~\ref{sec:numerics} and Table~\ref{tab:onestep}), though asymptotically it changes nothing. The observed information $-\nabla^2_{\tjet}\ell_h(\ttjet,\tremu{*})$ should also work, but its
+uniform convergence requires bounds on third derivatives, which we have not assumed.
+\end{remark}
+
+\begin{proof}[Proof of Proposition~\ref{prop:uniform}]
+Apply Lemma~\ref{lem:pc-local} to the model $\tjet\mapsto f_{\tjet,\tremu{*}}$ with base point $(\tjetz,\tremu{*})$ as the truth, norming $\Delta_h=\Delta_h(\tremu{*})$ and envelopes $M_a=C_1\Delta_{aa}M^h_a$; by
+Theorem~\ref{thm:info} (resp.~\ref{thm:infoS}) and Assumption~\ref{ass:C} (resp.~\ref{ass:G}) at $\tremu{*}$, $\Gamma_n(\tremu{*})\to\Gamma(\tremu{*})$, and $\Gamma(\tremu{*})=\Gamma$ by Lemma~\ref{lem:pc-norm} (trivially without
+nuisance). The first part of Theorem~\ref{thm:lk-main}(b) gives the expansion of the score and $\sup_{|u|\le T}\|\Delta_hI_h(\theta_u)\Delta_h-\Gamma_n(\tremu{*})\|\to0$. \emph{Whittle information.} With $r_u$ the
+symbol of $\theta_u$ relative to $f_{\tjetz,\tremu{*},h}$, $\Delta_{aa}s_{\theta_u,a}=\partial_{u_a}r_u/(1+r_u)$, so, by (E), $|r_u|\le\sum_b|u_b|M_b$, $1+r_u\ge c$ and $|\partial_{u_b}\partial_{u_a}r|\le M_aM_b$,
+\[
+|\Delta_{aa}(s_{\theta_u,a}-s_a)|\le C\big(|\partial_{u_a}r_u-\partial_{u_a}r_0|+|\partial_{u_a}r_0||r_u|\big)\le CT\,M_a\sum_bM_b .
+\]
+By Cauchy--Schwarz, $\Delta_{aa}\Delta_{bb}\int_{C_h}|s_{\theta_u,a}s_{\theta_u,b}-s_as_b|\le CT(\sum_c\sup M_c)(\int_{C_h}M_a^2+\int_{C_h}M_b^2)\to0$ uniformly in $|u|\le T$, by
+(e2)--(e3). Hence $\sup_{|u|\le T}\|\Delta_h\{\tilde I_h(\theta_u)-\tilde I_h(\tjetz,\tremu{*})\}\Delta_h\|\to0$, and $\Delta_h\tilde I_h(\tjetz,\tremu{*})\Delta_h\to\Gamma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:onestep}]
+We use $\Delta_h=\Delta_h(\tremz)$, equivalent to $\Delta_h(\tremu{*})$ by Lemma~\ref{lem:pc-norm}. Fix $\trem\in H$. The hypotheses of Theorem~\ref{thm:lk-main}(a)--(b) hold by Lemma~\ref{lem:pc-local}, and those
+of~(c) for $\trem$ and $\tremu{*}$ as verified in Section~\ref{app:nuisance}. By Proposition~\ref{prop:uniform}, on $\{|\tilde u|\le T\}$ both $\Delta_hI_h(\ttjet,\tremu{*})\Delta_h$ and $\Delta_h\tilde I_h(\ttjet,\tremu{*})\Delta_h$
+are $\Gamma+o_P(1)$ under $P_{\tjetz,\tremu{*}}$; as $\tilde u=O_P(1)$ under $P_0$, hence under $P_{\tjetz,\tremu{*}}$ (contiguity, Theorem~\ref{thm:lk-main}(c3)), $\Delta_h\{\tilde I_h(\ttjet,\tremu{*})-I_h(\ttjet,\tremu{*})\}\Delta_h\to0$
+in probability, so both choices of $\hat I$ are admissible in Theorem~\ref{thm:lk-main}(b). It gives $\Delta_h^{-1}(\htjet-\tjetz)=\Gamma_n^{-1}Z_h(\trem)+o_P(1)$ under $P_{\tjetz,\trem}$, and $\Gamma_n\to\Gamma$.
+Regularity and efficiency at every $(\tjetz,\trem)$ are Theorem~\ref{thm:lk-main}(c5), and Theorem~\ref{thm:lk-main}(b) also shows that the step may be computed in raw coordinates.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{M-thm:main2}}\label{sec:proofthm2}
+This subsection assembles Theorem~\ref{M-thm:main2} from the results of this section. It checks that the main-text assumptions give those used here, and cites the result for each part.
+Replace $U$ and $H'$ by bounded open convex subsets containing $\tjetz$ and $H$.
+
+\emph{From the main-text assumptions to Assumptions~\ref{ass:A}--\ref{ass:H}.} \emph{Known smoothness.} Let $\Theta'\subset U$ be a bounded open convex neighbourhood of $\tjetz$. Integrating
+$|\partial_a\log f|\le Cw_a\le C$ (Assumption~\ref{ass:scorebounds}) along segments gives $|\log(f_{\tjet,\trem}/f_{\tjetz,\trem})|\le C$ on $\Theta'$, so Assumption~\ref{ass:ellip} at $(\tjetz,\trem)$, with constants
+not depending on $\trem\in H$, gives Assumption~\ref{ass:A} for each model $\tjet\mapsto f_{\tjet,\trem}$, $\trem\in H$, uniformly. Since $\partial_jf=f\partial_j\log f$ and
+$\partial_j\partial_kf=f(\partial_j\partial_k\log f+\partial_j\log f\,\partial_k\log f)$, Assumption~\ref{ass:scorebounds} gives (B1). Since $\nabla_\omega f=f\nabla_\omega\log f$ and
+$\nabla_\omega\partial_jf=f(\partial_j\log f\,\nabla_\omega\log f+\nabla_\omega\partial_j\log f)$, the $\omega$-gradient bounds of Assumption~\ref{ass:scorebounds} and the bound $|\nabla_\omega\log f|\le Cw_1$ of
+Theorem~\ref{M-thm:main2}, both at $(\tjetz,\trem)$, give (B2) there; by the paragraph after Assumption~\ref{ass:B}, (B2) is needed elsewhere only for (K), that is, in Theorems~\ref{thm:mle}
+and~\ref{thm:jointmle}. The bound of Assumption~\ref{ass:scorebounds} for $\theta_j$ is $Cw_{\gamma_j}$, and $w_{\gamma_j}=m_j$ on $C_h$, so Assumption~\ref{ass:nondeg} is Assumption~\ref{ass:C}.
+\emph{Unknown smoothness.} Assumption~\ref{ass:E} is Assumption~\ref{ass:ellip}; Assumption~\ref{ass:F}(i)--(ii) are the bounds of Assumption~\ref{ass:scorebounds} with $w_\beta=1$, and~(iii) is its
+$\omega$-gradient part at $\tjetz$ with $|\nabla_\omega\log f|\le Cw_1$. In the coordinates centred at $\Lsc=\log(1/h)$ the score of $\beta$ is $\kappa_h$, with $|\kappa_h|\le C\Lh$ on $C_h$ (Section~\ref{sec:unknown}), so the
+bounds of Assumption~\ref{ass:scorebounds} in these coordinates are the envelopes $M^h_a$, and Assumption~\ref{ass:nondeg} is Assumption~\ref{ass:G}. \emph{Nuisance.} Assumption~\ref{ass:H}(i) is the part of
+Assumption~\ref{ass:scorebounds} on $\trem$ ($|\partial_{\trem}\log f|\le Cw_{\gamma'}$, and $|\partial_{\trem}\partial_a\log f|\le Cw_{\gamma'}w_a$ from the bound $Cw_aw_b$ on second derivatives, $w_{\trem}=w_{\gamma'}$); (ii) is the preceding
+paragraph for each $\trem\in H$, with Assumption~\ref{ass:C} (resp.~\ref{ass:G}) at $\tremz$ given by Assumption~\ref{ass:nondeg}. By Theorem~\ref{thm:nuislan}(a), Assumption~\ref{ass:C} (resp.~\ref{ass:G}) then holds at every
+$\tremu{*}\in H$, with the norming $\Delta_h$ and limit $\Gamma$ of the truth.
+
+\emph{(a).} The first statement is Theorem~\ref{thm:info} (smoothness known, no nuisance), Theorem~\ref{thm:infoS} (smoothness unknown, no nuisance) and Theorem~\ref{thm:nuislan}(a) (nuisance). For
+Assumption~\ref{ass:info}: $I_{h,aa}=\tilde I_{h,aa}\{1+o(1)\}$ and $\Delta_hI_h\Delta_h\to\Gamma$, which has unit diagonal and is positive definite, so $\diag(I_h)^{-1/2}=\Delta_h\{1+o(1)\}$, $\Gamma_n\to\Gamma$, and the
+smallest eigenvalue of $\Gamma_n$ is at least $c$ for large $n$. By Assumption~\ref{ass:C} (resp.~\ref{ass:G}), $\tilde I_{h,aa}\ge c\int_{C_h}(M^h_a)^2\ge c\int_{|\omega|\le\pi/h}m_a^2\ge c'\int_{|\omega|\le n^{1/d}}m_a^2$, because
+$n^{1/d}\asymp1/h$, the envelopes are powers of $1+|\omega|$ or, for $\beta$, $1+|\log\{h(1+|\omega|)\}|$, which differs from $m_\beta=1+|\log\{(1+|\omega|)n^{-1/d}\}|$ by a bounded amount, and these envelopes
+change by bounded factors when the radius is multiplied by a constant. With the smoothness unknown, the points of $G_h$ are $h\ge cn^{-1/d}$ apart, so at least $n^{-C}$ apart, and
+$\int m_\beta^4\,d\mu_T\le Cn$ by the step `Mass at high frequencies' of the proof of Proposition~\ref{prop:quorders}: $G_h$ satisfies Assumption~\ref{ass:quasi} (with $K_2$ a closed cube in $D^\circ$), and that step
+uses only the separation, through Lemma~\ref{lem:tr-sigma}(d), and the bounded density of $\mu_T$ (Lemma~\ref{lem:gdhs}(b), whose hypothesis, Assumption~\ref{ass:tr-density}(i), follows from
+Assumption~\ref{ass:A}, resp.~\ref{ass:E}, and Peetre's inequality), not the hypotheses of Proposition~\ref{prop:quorders} on the score symbols.
+
+\emph{Theorems~\ref{M-thm:efficiency} and~\ref{M-thm:main1} apply.} By~(a), Assumption~\ref{ass:info} holds, so Theorem~\ref{M-thm:main1}(b) (with the smoothness unknown, Theorem~\ref{M-thm:main1}(c)) gives the conditions of Theorem~\ref{M-thm:efficiency}(a)--(b), with $\Gamma_n\to\Gamma$; directly, this is Theorems~\ref{thm:lan}, \ref{thm:lanS}, \ref{thm:nuislan}(b)--(c)
+and~\ref{thm:indep}.
+
+\emph{(b).} Theorem~\ref{thm:onestep}, whose assumptions were checked above (at $\tremu{*}$ by Theorem~\ref{thm:nuislan}(a)), with the pilot of the paragraph `The pilot' in Section~\ref{sec:onestep}: under
+Theorem~5(a) of \citet{Castruccio2026} for the linear jet model, and otherwise under the delta-method condition stated there, which holds for the Mat\'ern family in $d\le6$.
+
+\emph{Maximum likelihood, smoothness known (Theorem~\ref{M-thm:main1}(b) on grids).} The uniformity in Assumption~\ref{ass:global} gives, as in the first paragraph, Assumptions~\ref{ass:A}--\ref{ass:B} on a neighbourhood $\Theta'$ of $\Theta$, with (B2) at every point, for the
+model $\tjet\mapsto f_{\tjet,\tremz}$, and the last inequality of Assumption~\ref{ass:global} is Assumption~\ref{ass:D}. Without nuisance ($H=\{\tremz\}$), Theorem~\ref{thm:mle} gives the expansion and the
+limit. With a nuisance, Assumption~\ref{ass:J} holds: (i) is the uniform power-law decay, (ii) the bounds of Assumption~\ref{ass:scorebounds} on $\Theta'\times H'$, including $|\partial_{\trem}^2\log f|\le Cw_{\gamma'}$, (iii) is
+Assumption~\ref{ass:D}, and $H$ is convex with nonempty interior; Theorem~\ref{thm:jointmle} with $H_1=\{\tremu{*}\}$ or $H$ gives the expansion, and, for $H_1=H$, the limit of $\htrem$. In both cases the proofs
+of Theorems~\ref{thm:mle} and~\ref{thm:jointmle} verify (K) at $\tremz$ by Lemma~\ref{lem:pc-K}: both divergences are at least $c|\Delta_h^{-1}(\tjet-\tjetz)|^2-C$ on $\Theta$; as
+$\Delta_n=\Delta_h\{1+o(1)\}$ by~(a), this and the uniformity are Assumption~\ref{ass:ident}, so the conditions of Theorem~\ref{M-thm:efficiency}(c) hold as well (Theorem~\ref{M-thm:main1}(b)).
+
+\emph{(c).} In the coordinates centred at $\Lsc=\log(1/h)$, (a) and the conditions of Theorem~\ref{M-thm:efficiency}(a)--(b) are proved above, and~(b) is Theorem~\ref{thm:onestep} with the pilot of \citet[Theorem~5(b)]{Castruccio2026} (paragraph
+`The pilot').
+
+\emph{Maximum likelihood, smoothness unknown (the paragraph after Theorem~\ref{M-thm:main2}; Theorem~\ref{thm:globalmle}).} Assumption~\ref{ass:globalbeta}, with its band condition and last inequality read at $\tremz$, is Assumption~\ref{ass:K} for the model $\tjet\mapsto f_{\tjet,\tremz}$: $\Theta$, $\Theta'$ and
+$[\beta_-,\beta_+]$ are as there, Assumptions~\ref{ass:E}--\ref{ass:G} at $\tjetz$ were checked above, (i) is the power-law decay of each $f_{\tjet,\trem}$ with its own smoothness together with
+Assumption~\ref{ass:scorebounds}, gradients included, on the neighbourhood, (ii) is the band condition and (iii) the last inequality. Without nuisance, Theorem~\ref{thm:globalmle} gives the expansion. With a
+nuisance, Theorem~\ref{thm:jointbeta} applies with $H_1=\{\tremu{*}\}$ or $H$: Assumption~\ref{ass:H} on $\Theta'\times H'$ and $|\partial_{\trem}^2\log f|\le Cw_{\gamma'}$ are Assumption~\ref{ass:scorebounds} there, $H$ is
+convex with nonempty interior and contained in the open set $H'$ (if $H$ is a point, it is $\{\tremz\}$, the case without nuisance), and each $f_{\tjet,\trem}$ satisfies Assumption~\ref{ass:K}(i). For $H_1=H$ it
+gives the conclusion of Theorem~\ref{thm:jointmle}(b) for $\htrem$, which is the statement on $\htrem$ in Corollary~\ref{cor:field}.\qed
+
+\subsection{Proofs of the main-text corollaries}\label{sec:proofs-cor}
+\begin{proof}[Proof of Corollary~\ref{M-cor:closedform}]
+(a) The family is the linear jet model $f=\sum_j\mu_jb_j$, so the coefficient $\mu_J$ of the boundary order estimated in closed form is itself a model coordinate, with score symbol
+$s_J=(b_J)_h/f_h$. (For another family, $\mu_J$ is a function of the model parameters and its bound is that of the function, which the argument below does not compute.)
+With the smoothness known, $s_J=a_J/\mu_0\{1+o(1)\}$ with
+$a_J=B_J/B_0$, and $|\omega|^ds_J^2$ is bounded and bounded away from zero for large $|\omega|$. By Theorem~5(a) of \citet{Castruccio2026}, with $(G_c)_{iJ}=\mathbf 1\{i=J\}$, the spectral moment estimator of $\mu_J$ has asymptotic variance
+$\mu_0^2\kappa_\chi/D_{N,JJ}$, where $D_{N,JJ}=\sum_ka_J(k)^2$ over half the points of $(2\pi/L)\Z^d$ in $\{1\le|k|\le c\pi/h\}$, so that $D_{N,JJ}=\frac12(L/2\pi)^d\mu_0^2\int_{1\le|\omega|\le c\pi/h}s_J^2\,d\omega\{1+o(1)\}$, and
+$\kappa_\chi=L^d/(|D|\eff(\chi))$. Hence the variance is $2(2\pi)^d/\{|D|\eff(\chi)\int_{1\le|\omega|\le c\pi/h}s_J^2\}\{1+o(1)\}$. The Whittle information is $\tilde I_{h,JJ}=\frac{|D|}{2(2\pi)^d}\int_{C_h}s_J^2\{1+o(1)\}$,
+and the two integrals differ by $O(1)$ while both grow like $\log(1/h)$ (the regions differ by $|\omega|\le1$ and by the shell between $c\pi/h$ and the boundary of $C_h$, on which $s_J^2\le C|\omega|^{-d}$). So the variance of the spectral moment estimator
+is $1/\{\eff(\chi)\tilde I_{h,JJ}\}\{1+o(1)\}$. Its decoupling from the coordinates
+$\theta_j$ with $\gamma_j<d/2$ holds for a general family, with known or unknown smoothness: by Lemma~\ref{lem:fold}(3) (resp.\ Lemma~\ref{lem:symS}), $|s_j|\le Cm_{\gamma_j}$ and $|s_J|\le Cm_{d/2}$, and $m_\gamma=w_\gamma$ on $C_h$;
+since $\gamma_j+d/2<d$, $|\tilde I_{h,jJ}|\le C\int_{C_h}(1+|\omega|)^{-\gamma_j-d/2}\,d\omega=O(h^{\gamma_j-d/2})$, while $\tilde I_{h,jj}\ge ch^{2\gamma_j-d}$ and $\tilde I_{h,JJ}\ge c\log(1/h)$ by the first part of Assumption~\ref{ass:C}
+(resp.~\ref{ass:G}); so $|\tilde I_{h,jJ}|/(\tilde I_{h,jj}\tilde I_{h,JJ})^{1/2}=O((\log(1/h))^{-1/2})$ and $\Gamma_{jJ}=0$. With unknown smoothness the centring changes only $\tau$, so $\mu_J$ is still a coordinate, and it also decouples from $\tau^{\mathrm c}$ and $\beta$
+(Theorem~\ref{thm:gammaS}(a)). Hence $\Gamma_{Jb}=0$ for every $b\ne J$, $(\Gamma^{-1})_{JJ}=1$, the bound is $\tilde I_{h,JJ}^{-1}\{1+o(1)\}$, and under the conditions of Theorem~5(b) of \citet{Castruccio2026} the spectral moment
+estimator has the same limit as with the smoothness known; Corollary~\ref{cor:boundsS}(a) carries out the comparison for the Mat\'ern range.
+(b) If the leading coefficient is the only jet coordinate, its score symbol is $s_\tau\equiv1$ in the coordinate $\tau=\log\mu_0$, so $\tilde I_{h,\tau\tau}=|D||C_h|/\{2(2\pi)^d\}=|D|h^{-d}/2$, and the bound for $\mu_0$ is
+$2\mu_0^2h^d/|D|$. By Theorem~5(a) of \citet{Castruccio2026}, stated for a fixed $c\in(0,1)$, the spectral moment estimator has variance $\mu_0^2\kappa_\chi/H_{N,00}$, where $H_{N,00}$ is the number of frequencies used, half the lattice points of
+$(2\pi/L)\Z^d$ in the ball $|k|\le c\pi/h$, which lies in $C_h$ as $c<1$, so $H_{N,00}\sim\frac12(L/2\pi)^d|\{|u|\le c\pi\}|h^{-d}$; and $\kappa_\chi=L^d/(|D|\eff(\chi))$. The ratio of the bound to this variance is
+$\eff(\chi)|\{|u|\le c\pi\}|/(2\pi)^d$.
+\end{proof}

@@ -1,0 +1,1 @@
+done: 800 tasks, 1000 reps per cell, n = [100, 200, 400, 800, 1600], 4 processes, 457.0 s

@@ -1,0 +1,96 @@
+\section{Identifiability from test vectors}\label{sec:toolkl}
+Maximum likelihood needs the bound $\mathcal K\ge c|u|^2-C$ on the Kullback--Leibler divergence (hypothesis (K) of Section~\ref{sec:toollik}). When the spectral ratio is bounded, the
+divergence is comparable to $\tr(E_p^2)=\|\Pi R_p\Pi\|_\HS^2$ (Lemma~\ref{lem:tr-kl}), and this section bounds $\tr(E_p^2)$ below once, for all designs, with and without noise: the
+signal part of $R_p$ is tested against the vectors of Section~\ref{sec:tooltest}, the noise part against the spectral subspace of $\Pi(1\oplus0)\Pi$ for small eigenvalues, which has
+dimension close to $n$ because $\mu(\R^d)$ is of lower order. Notation is that of Section~\ref{sec:tr-rep}: $R_p=r_p\oplus r_{\mathrm n}$ ($r_{\mathrm n}=0$ without noise), $E_p=\Pi R_p\Pi$, $\mu$ the spectral measure of the design.
+
+\begin{lemma}[Identifiability]\label{lem:kl-main}
+Let $p$ be a parameter value with $\int f_p^2/f_0<\infty$ (for instance, $f_p/f_0$ bounded), and write $r_p=c_p+g_p$ with $c_p$ a constant.
+\begin{enumerate}[label=(\alph*)]
+\item (Two-sided bound) If the spectrum of $I+E_p$ on $V$ lies in $[c_0,C_0]$ (for instance, if $1+R_p$ takes values in $[c_0,C_0]$), both Kullback--Leibler divergences between $P_p$
+and $P_0$ lie between $c\tr(E_p^2)$ and $C\tr(E_p^2)$, with $c,C$ depending only on $c_0,C_0$.
+\item (Signal directions) Let $U_k=(r_k^{1/2}u_k,w_k)\in V$, $k\in\mathcal K$, be unit vectors with the structure of Lemma~\ref{lem:tv-generic}, with constant $\varepsilon_W$, and let
+$g\ge\min\{\|G_U\|_{\mathrm{op}},\max_k\sum_l|\langle U_k,U_l\rangle|^2\}$ (the second only when $\varepsilon_W=0$). Then, with $\sigma_k(g_p)=\langle g_pu_k,u_k\rangle$ and every $\eta\in(0,1]$,
+\[
+\tr(E_p^2)\ge\frac1g\Big\{\frac{1-\eta}{(1+\varepsilon_W^2)^2}\sum_{k\in\mathcal K}r_p(k)^2-\frac2\eta\sum_{k\in\mathcal K}\big(\sigma_k(g_p)-g_p(k)\big)^2-\frac2\eta\,\varepsilon_W^4\,\#\mathcal K\,r_{\mathrm n}^2\Big\}.
+\]
+\item (Noise directions) With noise, let $N=\mu(\R^d)=\tr\{\Pi(1\oplus0)\Pi\}$. For every $\delta\in(0,\frac14]$, $\tr(E_p^2)\ge\frac14r_{\mathrm n}^2(n-N/\delta)-\delta\int r_p^2\,d\mu$.
+\item (Combination) Suppose that (b) yields $\tr(E_p^2)\ge c_1Q-C_1N'r_{\mathrm n}^2-C_1$ for some $Q\ge0$ and some number $N'$ (for instance $N'=N$), and that $\int r_p^2\,d\mu\le C_2(Q+1)$. Let
+$\delta=\min\{\frac14,c_1/(2C_2)\}$. If $N\le\delta n/2$ and $C_1N'\le n/32$, then $\tr(E_p^2)\ge\frac{c_1}4Q+\frac1{32}nr_{\mathrm n}^2-C$, with $C$ depending only on $c_1,C_1,C_2$. In particular
+this holds for any $N'\ge\mu(\R^d)$ with $N'\le\delta n/2$ and $C_1N'\le n/32$.
+\item (Constant part without noise) Without noise, $\tr(E_p^2)=nc_p^2+2c_p\int g_p\,d\mu_T+\tr\{(\Pi g_p\Pi)^2\}\ge\frac12nc_p^2+\tr\{(\Pi g_p\Pi)^2\}-2n^{-1}(\int g_p\,d\mu_T)^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) is Lemma~\ref{lem:tr-kl}; if $1+R_p\in[c_0,C_0]$, then $\langle(I+R_p)w,w\rangle\in[c_0,C_0]$ for unit $w\in V$.
+
+(b) By Lemma~\ref{lem:tv-generic}(b) and $\sigma_k(c_p)=c_p$, $\langle R_pU_k,U_k\rangle=r_kr_p(k)+y_k$ with $y_k=r_k\{\sigma_k(g_p)-g_p(k)\}+(1-r_k)r_{\mathrm n}$. Since $r_k\le1$ and $1-r_k\le\varepsilon_W^2$,
+$y_k^2\le2(\sigma_k(g_p)-g_p(k))^2+2\varepsilon_W^4r_{\mathrm n}^2$; $(x+y)^2\ge(1-\eta)x^2-\eta^{-1}y^2$, $r_k\ge(1+\varepsilon_W^2)^{-1}$ (Lemma~\ref{lem:tv-generic}(a)) and Lemma~\ref{lem:lower} with $S=R_p$ give the claim.
+
+(c) $A=\Pi(1\oplus0)\Pi$ satisfies $0\le A\le I$ on $V$ and $\tr A=\sum_i\|\phi_{i,1}\|^2=N$ (Lemma~\ref{gd-lem:bessel}(a)), so its spectral subspace $V_0$ for $[0,\delta]$ has $\dim V_0\ge n-N/\delta$. For a unit
+$w=(w_1,w_2)\in V_0$, $\|w_1\|^2=\langle Aw,w\rangle\le\delta$, $\|w_2\|^2\ge1-\delta$, and $\langle R_pw,w\rangle=r_{\mathrm n}\|w_2\|^2+\langle r_pw_1,w_1\rangle$ with $|\langle r_pw_1,w_1\rangle|^2\le\delta\|r_pw_1\|^2$. For an orthonormal
+basis $(w^{(i)})$ of $V_0$, compression to $V_0$ decreases the Hilbert--Schmidt norm, so by $(x+y)^2\ge\frac12x^2-y^2$ and $\frac12(1-\delta)^2\ge\frac14$,
+\[
+\tr(E_p^2)\ge\sum_i\langle R_pw^{(i)},w^{(i)}\rangle^2\ge\tfrac14r_{\mathrm n}^2\dim V_0-\delta\sum_i\|r_pw^{(i)}_1\|^2,
+\]
+and $\sum_i\|r_pw^{(i)}_1\|^2\le\|(r_p\oplus0)\Pi\|_\HS^2=\int r_p^2\,d\mu$ (Lemma~\ref{gd-lem:bessel}(b)).
+
+(d) Since $N/\delta\le n/2$, (c) gives $\tr(E_p^2)\ge\frac18nr_{\mathrm n}^2-\delta C_2(Q+1)$ with $\delta C_2\le c_1/2$. Averaging with (b) and using $C_1N'\le n/32$,
+$\tr(E_p^2)\ge\frac12(c_1Q-C_1N'r_{\mathrm n}^2-C_1)+\frac12(\frac18nr_{\mathrm n}^2-\frac{c_1}2Q-\frac{c_1}2)\ge\frac{c_1}4Q+(\frac1{16}-\frac1{64})nr_{\mathrm n}^2-C$.
+
+(e) $\tr\{(\Pi(c+g)\Pi)^2\}=c^2\tr\Pi+2c\tr(\Pi g\Pi)+\tr\{(\Pi g\Pi)^2\}$, with $\tr\Pi=n$ and $\tr(\Pi g\Pi)=\int g\,d\mu_T$ (Lemma~\ref{lem:gdhs}(a)); and $2cx\ge-\frac12nc^2-2x^2/n$.
+\end{proof}
+
+\begin{corollary}[Integral form]\label{cor:kl-int}
+Let $f_0$ satisfy Assumption~\ref{ass:tr-density}(i), let $U_k$, $k\in\mathcal K=\Lambda\cap\{\rho\le|k|\le K\}$, be test vectors of Construction~2, 3 or~4 (Section~\ref{sec:tooltest}) with model
+$\tilde u_k=q_k/\|q_k\|$ and constants $\varepsilon_U$, $\varepsilon_W$, and let $(m,o)$ be an envelope system for $r_p=c_p+g_p$ on $\mathcal K$ with $d_k(g_p)\le\varepsilon'm(k)$, where $r_p$ satisfies hypothesis~(3) of Lemma~\ref{lem:tv-generic}. Then, with $\kappa_U$,
+$E_{\mathrm{diag}}$, $E_{\mathrm{lat}}$ as in Lemmas~\ref{lem:tv-generic} and~\ref{lem:tv-sum}, for every $\eta\in(0,1]$,
+\[
+\tr(E_p^2)\ge(1+\varepsilon_W^2)^2\kappa_U\varpi^{-1}\Big\{\frac{1-\eta}{(1+\varepsilon_W^2)^2}\Big(\int_{\rho\le|\omega|\le K}r_p^2-E_{\mathrm{lat}}\Big)-\frac2\eta E_{\mathrm{diag}}-\frac2\eta\varepsilon_W^4\varpi\#\mathcal K\,r_{\mathrm n}^2\Big\},
+\]
+where, if $f_0$ also satisfies Assumption~\ref{ass:tr-density}(ii), $(1+\varepsilon_W^2)^2\kappa_U\varpi^{-1}\ge\frac{\int\chi^2}{(2\pi)^d\sup\chi^2}\{1-C(\varepsilon_U+\varepsilon_W)-o(1)\}$ as $\rho\to\infty$ (and in any case $\kappa_U\ge(1+\varepsilon_W^2)^{-2}(\|\tilde G\|^{1/2}+\varepsilon_U+\varepsilon_W)^{-2}$ by Lemma~\ref{lem:tv-generic}(c)), and $\varpi\#\mathcal K\le CK^d$.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:kl-main}(b) with $g=\|G_U\|_{\mathrm{op}}\le(\|\tilde G\|_{\mathrm{op}}^{1/2}+\varepsilon_U+\varepsilon_W)^2$ (Lemma~\ref{lem:tv-generic}(a)), and Lemma~\ref{lem:tv-sum}(a)--(c) for $r_p$ (whose constant part
+does not contribute to $\sigma_k(g_p)-g_p(k)$).
+\end{proof}
+
+The applications need the same bookkeeping: a lower bound on a band integral of $r_p^2$ (from an identifiability assumption), a test-vector lower bound whose error terms are small multiples of
+the squared local parameter, possibly a truncation at a polynomial frequency, and, with noise, parts (c)--(d). Proposition~\ref{prop:kl-ID} does this once.
+
+\begin{proposition}[Identifiability at a scale]\label{prop:kl-ID}
+Let $P_n$ be sets of parameter values $p$ with $\int f_p^2/f_0<\infty$ and $Q_n\ge0$ a function on $P_n$; constants do not depend on $n$ or $p\in P_n$, and $r_{\mathrm n}=0$ without noise.
+\begin{enumerate}[label=(\alph*)]
+\item Assume:
+\begin{enumerate}[label=(ID\arabic*)]
+\item (Test vectors and band) there are $\kappa_0,c_1,C_1,C_2>0$ such that, for large $n$, there are test vectors, a functional $B_n\ge0$ on $P_n$ (the \emph{band integral}: $\int_{\rho\le|\omega|\le K}r_p^2$
+in~(c), an integral over a fundamental cell on grids) and numbers $N'_n=o(n)$ such that, for $p\in P_n$, $B_n(p)\ge c_1Q_n(p)-C_1$ and
+\[
+\tr(E_p^2)\ge\kappa\{B_n(p)-\tfrac12c_1Q_n(p)-C_1\}-C_2N'_nr_{\mathrm n}^2\qquad\text{for some }\kappa=\kappa_{n,p}\ge\kappa_0;
+\]
+\item (Noise) with noise, $\mu(\R^d)=o(n)$ and $\int r_p^2\,d\mu\le C(Q_n(p)+1)$ on $P_n$.
+\end{enumerate}
+Then $\tr(E_p^2)\ge cQ_n(p)+cnr_{\mathrm n}^2-C$ for large $n$ and $p\in P_n$. If moreover the spectrum of $I+E_p$ on $V$ lies in $[c_0,C_0]$, both Kullback--Leibler divergences between $P_p$ and $P_0$
+are at least $c'\{Q_n(p)+nr_{\mathrm n}^2\}-C'$.
+\item (Truncation) Let $r^{\le}_p$ be real even symbols with $\int(r_p-r^{\le}_p)^2\,d\mu\le C$ on $P_n$ (for instance $r^{\le}_p=r_p1_{\{|\omega|\le A_n\}}$ when $\int_{|\omega|>A_n}r_p^2\,d\mu\le C$, or
+$r^{\le}_p=c_p+g_p1_{\{|\omega|\le A_n\}}$ when $\int_{|\omega|>A_n}(r_p-c_p)^2\,d\mu\le C$). Then the bound on $\tr(E_p^2)$ in~(a) holds when (ID1)--(ID2) hold for $r^{\le}_p$ in place of $r_p$, that is, for
+$E^{\le}_p=\Pi(r^{\le}_p\oplus r_{\mathrm n})\Pi$ in place of $E_p$.
+\item (Tapered test vectors) Let $B_n(p)=\int_{\rho\le|\omega|\le K}r_p^2$, and let $U_k$, $\mathcal K$, $(m,o)$ and $r_p=c_p+g_p$ be as in Corollary~\ref{cor:kl-int}, with $E_{\mathrm{diag}}$ and $E_{\mathrm{lat}}$ those of
+Lemma~\ref{lem:tv-sum} for the envelope system of $r_p$ (constant $c_p$). If, for large $n$ and $p\in P_n$, $\kappa_U\varpi^{-1}\ge2\kappa_0$, $\varepsilon_W\le C_W$, $E_{\mathrm{lat}}+8(1+C_W^2)^2E_{\mathrm{diag}}\le\frac12c_1Q_n(p)+C_1$ and, with noise,
+$\varpi\#\mathcal K=o(n)$, then the inequality of (ID1) holds with $\kappa=\frac12\kappa_U\varpi^{-1}$, $N'_n=\varpi\#\mathcal K$ and $C_2=4(1+C_W^2)^2C_W^4/\varpi$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Let $X=B_n(p)-\frac12c_1Q_n(p)-C_1\ge\frac12c_1Q_n(p)-2C_1$. If $X\ge0$, $\kappa X\ge\kappa_0X$; if $X<0$, $\tr(E_p^2)\ge0>\kappa_0X$. So
+$\tr(E_p^2)\ge\kappa_0X-C_2N'_nr_{\mathrm n}^2\ge c_1'Q_n(p)-C_1'N'_nr_{\mathrm n}^2-C_1'$ with $c_1'=\kappa_0c_1/2$, $C_1'=\max\{2\kappa_0C_1,C_2\}$. Without noise this is the claim. With noise it
+is the inequality assumed in Lemma~\ref{lem:kl-main}(d), whose other hypotheses hold for large $n$ by (ID2) ($N=\mu(\R^d)=o(n)$, $N'_n=o(n)$); so $\tr(E_p^2)\ge\frac{c_1'}4Q_n(p)+\frac1{32}nr_{\mathrm n}^2-C$. The
+divergences follow by Lemma~\ref{lem:kl-main}(a).
+
+(b) With $r^>_p=r_p-r^{\le}_p$, $E_p=E^{\le}_p+\Pi(r^>_p\oplus0)\Pi$, so $\tr(E_p^2)\ge\frac12\tr\{(E^{\le}_p)^2\}-\|\Pi(r^>_p\oplus0)\Pi\|_\HS^2$, and the last norm is at most
+$\int(r^>_p)^2\,d\mu\le C$ (Lemma~\ref{lem:gdhs}(a)); apply (a) to $E^{\le}_p$.
+
+(c) Corollary~\ref{cor:kl-int} with $\eta=\frac12$, $(1+\varepsilon_W^2)^2\le(1+C_W^2)^2$ and $\kappa_U\le1$ ($\|\tilde G\|_{\mathrm{op}}\ge1$, the diagonal of $\tilde G$ being $1$) gives
+$\tr(E_p^2)\ge\frac12\kappa_U\varpi^{-1}\{B_n(p)-E_{\mathrm{lat}}-8(1+C_W^2)^2E_{\mathrm{diag}}\}-C_2N'_nr_{\mathrm n}^2$.
+\end{proof}
+
+\noindent It is applied in Lemmas~\ref{lem:gdkl} and~\ref{lem:pc-K}, Theorem~\ref{thm:gdperiodic} and Propositions~\ref{prop:quident}, \ref{prop:nlkl}, \ref{prop:qumle} and~\ref{prop:nlbeta}.

@@ -1,0 +1,137 @@
+label,number,title,section,class,lean_theorems,open_inputs
+thm:designs,Theorem 2(a),Any design,Main text,C,GaussianLean.Skeleton.LK.designs_a GaussianLean.Skeleton.LK.gd_cor_intermediate,lower bound by test vectors on concrete designs (H1); part (d) constants only
+thm:genlan,Theorem 2(b),Any design,Main text,C,GaussianLean.Skeleton.LK.genlan GaussianLean.Skeleton.LK.genlan_of_norming,verification lemma for the design measure on general designs (Part 1 links)
+thm:genmle,Theorem 2(b),Any design,Main text,C,GaussianLean.Skeleton.LK.genmle_a GaussianLean.Skeleton.LK.genmle_b,"verification lemma, field theorem and model links for general designs"
+cor:reml,Corollary S15,Unknown mean,Main text,C,GaussianLean.Skeleton.LK.prop_reml,Part 1 links; noise and grid branches not formalised
+thm:bvm,Corollary S16,Bernstein-von Mises,Main text,C,GaussianLean.Skeleton.LK.prop_bvm,Part 1 links; noise and grid branches not formalised
+thm:semipar,Corollary S17,Only the jet needs to be modelled,Main text,F,MLEJets.Bridge.semipar_concrete,
+cor:verify,Corollary S9,Designs and models covered,Main text,C,MLEJets.Partials19b.cor_verify_info GaussianLean.Skeleton.LK.cor_verify_a_info,"information limits of each case (thm:gdlan(a), thm:gdperiodic, thm:info) and identifiability on U_n"
+thm:part2,Theorem 4,"Any design, with measurement error",Main text,C,GaussianLean.Skeleton.P2_thm_part2_a MLEJets.Bridge.P2_thm_part2_b_paper_noCont,"test-vector lower bounds (H1), far/near region in the smoothness (H2), nugget verification (H4), concrete Part 2 model; van Trees step of (a)"
+prop:density,Proposition S21,Designs with a density,Part 2,C,GaussianLean.Skeleton.P2_density_upper GaussianLean.trace_inv_sq_add_le,"trace representation, low/high frequency bounds and the displayed final bound (lem:pd-gram, lem:pd-weights); part (d)"
+prop:densitycounter,Proposition S20,Weak convergence of the design is not enough,Part 2,C,GaussianLean.Skeleton.P2_prop_densitycounter GaussianLean.Skeleton.P2_densitycounter_ratio,Bessel bound and noisy Christoffel bound on the first block; weak convergence of the empirical measure
+thm:grid,Theorem 3,Regular grids,Main text,C,MLEJets.Bridge.P3FoldModelABH.P3_thm_grid_b_paper_H GaussianLean.Skeleton.P2_thm_nugget,"far region in the smoothness on grids (H2), nugget verification (H4); part (f) not formalised"
+cor:quad,Corollary S10,Maximum likelihood against the quadrature estimator,Main text,C,MLEJets.Quad.cor_quad_a MLEJets.Quad.cor_quad_b,lower bound QuadleakIILower; size bounds; continuous-path CLT of Castruccio (2026); thm:gdlan(a)
+cor:closedform,Corollary 2,Spectral moment estimator on grids,Main text,C,GaussianLean.Skeleton.P3_closedform_boundary GaussianLean.Skeleton.P3_closedform_leading,"via thm:grid (far region on grids, H2)"
+cor:matern,Corollary 1,Matérn model on grids,Main text,C,GaussianLean.Skeleton.P3_matern_d4 GaussianLean.Skeleton.P3_Jtau,Matern instance of the nuisance-uniform grid theorems
+lem:tr-rep,Lemma S1,Representation,Trace,F,GaussianLean.tr_rep_a GaussianLean.trace_rep AsymptoticStats.tr_rep_b,
+lem:trace,Lemma S2,,Trace,F,GaussianLean.trace_finite_rank_change GaussianLean.abs_trace_finite_rank_change_le,
+lem:tr-kl,Lemma S3,Likelihood ratio and divergences,Trace,F,GaussianLean.klDiv_multivariateGaussian GaussianLean.tr_kl_logLik,
+gd-lem:bessel,Lemma S4,Trace and Bessel,Trace,F,GaussianLean.trace_inv_sq_le GaussianLean.sq_add_ge,
+gd-lem:christ,Lemma S5,Christoffel function of the domain,Trace,F,GaussianLean.Christoffel.christoffel_bound GaussianLean.Christoffel.christoffel_sharp GaussianLean.Christoffel.christoffel_sharp_far GaussianLean.Christoffel.christoffel_periodic,
+lem:christoffel,Lemma S6,Christoffel function on grids,Trace,F,GaussianLean.Christoffel.christoffel_grid_periodic GaussianLean.Christoffel.christoffel_grid_weight_periodic GaussianLean.Christoffel.christoffel_grid_periodic_unif GaussianLean.Christoffel.christoffel_grid_add_const MLEJets.Bridge.christoffel_fold_unif,
+lem:nlmass,Lemma S7,Mass of the noisy spectral measure,Trace,F,MLEJets.NlMass.lem_nlmass_paper,
+gd-lem:bathtub,Lemma S8,Bathtub,Trace,F,GaussianLean.bathtub GaussianLean.bathtub_radial,
+lem:gdhs,Lemma S9,Bounds for compressions,Trace,F,GaussianLean.gdhs_trace GaussianLean.gdhs_hs GaussianLean.gdhs_op GaussianLean.Christoffel.gdhs_b_christ MLEJets.Gdhs.gdhs_d_paper MLEJets.Gdhs.gdhs_b_noise_paper MLEJets.Gdhs.gdhs_d_noise_paper,
+lem:tr-sigma,Lemma S10,Restricted norms and truncation,Trace,C,GaussianLean.restricted_norm_le GaussianLean.tr_sigma_a_measure,"part (d): minimum eigenvalue bound at separated points (Wendland 2005, Thm 12.3)"
+lem:fold,Lemma S12,Folded densities,Trace,F,GaussianLean.fold_one GaussianLean.fold_one_shift GaussianLean.fold_two GaussianLean.fold_two_global GaussianLean.fold_three_log_global GaussianLean.fold_three_score_global,
+lem:foldS,Lemma S13,Folded envelopes,Trace,F,GaussianLean.foldS GaussianLean.foldS_hyp_of_logRatio,
+lem:symS,Lemma S14,Score symbols in centred coordinates,Trace,F,GaussianLean.symS_general GaussianLean.symS_envelope GaussianLean.symS_theta GaussianLean.symS_beta,
+lem:intS,Lemma S15,Integrals,Trace,F,GaussianLean.intS_one GaussianLean.intS_two GaussianLean.intS_ball GaussianLean.intS_boundary,
+lem:foldgen,Lemma S11,Folding,Trace,F,GaussianLean.foldgen GaussianLean.foldAdmissible_wEnv,
+lem:lower,Lemma S16,Hilbert-Schmidt test,Test,F,GaussianLean.kl_split_lower GaussianLean.trace_proj_test_ge,
+lem:tv-generic,Lemma S17,Test vectors with a model,Test,F,GaussianLean.R1.tv_generic_a GaussianLean.R1.tv_generic_b GaussianLean.R1.tv_generic_c_full,
+gd-lem:taperc,Lemma S18,Tapered exponentials,Test,F,GaussianLean.Taper.qnorm_ge GaussianLean.Taper.qnorm_asymp GaussianLean.Taper.qinner_asymp GaussianLean.TaperGrid.gram_op_asymp GaussianLean.Taper.weighted_qnorm_le_uniform GaussianLean.Taper.qinner_rate_uniform,
+lem:tv-sum,Lemma S19,Integral form,Test,F,GaussianLean.R1.tv_sum_a GaussianLean.R1.lem_tv_sum_b GaussianLean.R1.lem_tv_sum_c GaussianLean.R1.lem_tv_sum_b_power GaussianLean.R1.lem_tv_sum_d_paper,
+lem:taper,Lemma S20,,Test,F,GaussianLean.TaperGrid.taper_lower GaussianLean.TaperGrid.taper_one_grad GaussianLean.TaperGrid.taper_two GaussianLean.TaperGrid.taper_three GaussianLean.TaperGrid.taper_four,
+lem:tv-gridsum,Lemma S21,Integral form on grids,Test,F,GaussianLean.TaperGrid.tv_gridsum_a_grid GaussianLean.TaperGrid.cell_sum_ge GaussianLean.R1.tv_gridsum_c,
+gd-lem:lpr,Lemma S22,Local polynomial reproduction,Test,C,GaussianLean.lpr GaussianLean.lpr_count,separation and fill distance of the separated subset taken as hypotheses
+gd-lem:high,Lemma S23,High frequencies,Test,F,GaussianLean.Taper.gd_lem_high_a GaussianLean.Taper.gd_lem_high_b_i GaussianLean.Taper.gd_lem_high_b_ii GaussianLean.Taper.gd_lem_high_b_iii GaussianLean.Taper.gd_lem_high_b_iv GaussianLean.Taper.gd_eq_low,
+gd-lem:close,Lemma S24,The test vectors are close to tapered exponentials,Test,F,GaussianLean.Taper.gd_lem_close,
+lem:tv-close,Lemma S25,From closeness to the hypotheses of Lemma `lem:tv-generic`,Test,F,MLEJets.TvClose.tv_close_a_power_paper MLEJets.TvClose.tv_close_b_paper,
+lem:tv-noise,Lemma S26,Noise components,Test,F,GaussianLean.Taper.tv_noise GaussianLean.Taper.tv_noise_main,
+lem:quL2,Lemma S27,Error in $L^2$ over a band,Test,F,GaussianLean.Taper.lem_quL2,
+lem:quclose,Lemma S28,Test vectors up to a fraction of the sampling rate,Test,F,MLEJets.QuClose.lem_quclose_a_power MLEJets.QuClose.lem_quclose_a_log MLEJets.QuClose.lem_quclose_b_tv MLEJets.QuCloseC.lem_quclose_c_power_paper MLEJets.QuCloseC.lem_quclose_c_log_paper,
+lem:nllpr,Lemma S29,Local polynomial reproduction with small weights,Test,F,GaussianLean.nllpr GaussianLean.nllpr_count,
+lem:nliid,Lemma S30,Random designs,Test,F,AsymptoticStats.RandomDesign.nliid,
+lem:kl-main,Lemma S31,Identifiability,KL,F,GaussianLean.R1.kl_main_b GaussianLean.kl_main_noise GaussianLean.kl_combination,
+cor:kl-int,Corollary S1,Integral form,KL,F,GaussianLean.R1.cor_kl_int_paper,
+prop:kl-ID,Proposition S1,Identifiability at a scale,KL,F,GaussianLean.R1.kl_ID_a GaussianLean.R1.kl_ID_b GaussianLean.R1.kl_ID_c_paper,
+lem:lk-quad,Lemma S32,Likelihood algebra,Likelihood,F,GaussianLean.lk_quad_score GaussianLean.lk_score_trace GaussianLean.lk_score_coords AsymptoticStats.gaussScore_mean AsymptoticStats.gaussScore_info AsymptoticStats.chaos_moment_le,
+lem:lk-bounds,Lemma S33,Consequences of the hypotheses,Likelihood,F,MLEJets.Bridge.FinRep.lk_bounds_i_mu MLEJets.Bridge.FinRep.lk_bounds_i_sig GaussianLean.R1.lk_ii_jet GaussianLean.R1.lk_ii_noise GaussianLean.R1.lk_iii GaussianLean.R1.lk_iv_a GaussianLean.R1.lk_iv_b GaussianLean.R1.lk_iv_c GaussianLean.R1.lk_iv_d,
+lem:lk-sup,Lemma S34,Suprema of chaos fields,Likelihood,F,AsymptoticStats.lintegral_iSup_rpow_le_morrey_within AsymptoticStats.convP_sSup_morrey_within,
+thm:lk-main,Theorem S2,Likelihood theorem,Likelihood,F,MLEJets.MeanE.MeanData.likThm_full_concrete,
+cor:lk-near,Corollary S2,Near region,Likelihood,F,MLEJets.Bridge.mle_near_far_concrete,
+lem:remlfin,Lemma F35,Finite-rank change,Likelihood,F,GaussianLean.trace_proj_mul_le GaussianLean.proj_of_gram AsymptoticStats.Contrast.abs_trace_sub_proj_le AsymptoticStats.Contrast.convP_quadForm_sub_cov,
+lem:lk-pencil,Lemma F36,Finite-rank change of a pencil,Likelihood,F,GaussianLean.pencil_sum_phi GaussianLean.subpencil_sum_phi GaussianLean.affinity_bound,
+lem:proj,Lemma S35,Projections,Likelihood,F,GaussianLean.fieldSpan_starProjection_tendsto GaussianLean.exists_seq_tendsto_of_uniform_dist,
+lem:condexp,Lemma S36,Conditional expectations,Likelihood,F,GaussianLean.field_tendsto_condExp,
+lem:mixing,Lemma S37,Mixing for the second chaos,Likelihood,F,AsymptoticStats.lem_mixing,
+thm:lk-field,Theorem S3,The field on $D$,Likelihood,C,AsymptoticStats.field_lk_i AsymptoticStats.field_lk_i_sub,Le Cam third lemma identification; field theorem taken as hypothesis
+thm:lk-verify,Theorem S1,Verification,Likelihood,C,MLEJets.Bridge.FinRep.lk_verify_bounded MLEJets.Bridge.FinRep.specOn_of_range,truncated case: (N) truncated and eigenvalue part of (F4)
+lem:far-affinity,Lemma S38,Affinity and Ostrowski's theorem,Far,F,GaussianLean.affinity_bound GaussianLean.affinityDet_le_exp_Phi,
+lem:nlaffinity,Lemma S39,Affinity with noise,Far,F,GaussianLean.affinity_le_nlaffinity,
+prop:far,Proposition S2,Far-region bound,Far,F,GaussianLean.prop_far_of_blocks,
+lem:far-lattice,Lemma S40,Separation from a band condition,Far,F,GaussianLean.far_lattice_paper,
+lem:far-contrast,Lemma S41,Contrasts,Far,F,GaussianLean.lem_far_contrast,
+lem:far-brackets,Lemma S42,Brackets,Far,C,GaussianLean.far_brackets_i_grad GaussianLean.far_brackets_i_pointwise,(iii): minimum eigenvalue bound (Wendland 2005)
+lem:nlbrackets,Lemma S43,Brackets with noise,Far,F,GaussianLean.nlbrackets_FR1,
+lem:far-sparse,Lemma S44,Tapered coefficients on grids,Far,C,GaussianLean.TaperGrid.far_sparse_unif GaussianLean.TaperGrid.taper_one_lip_unif,taper identification and design-rate bookkeeping
+lem:nlsparse,Lemma S45,Sparse coefficients,Far,C,GaussianLean.Taper.taper_laurent GaussianLean.Taper.nlsparse_noise,design hypothesis with LPR weights; (W4) from lem:nllpr; taper identification
+cor:far,Corollary S3,Far region in the three settings,Far,C,GaussianLean.cor_far,minimum eigenvalue bound (Wendland 2005); concrete design links for the sparse statistics
+thm:far-U,Theorem S4,Unknown smoothness,Far,C,MLEJets.Bridge.far_U_a MLEJets.MeanE.MeanData.far_U_c_concrete,(c) wiring of cor:far to the contrast covariance; (d) growth and volume inputs
+gd-thm:bound,Theorem S5,Design-free upper bound,Part 1,F,MLEJets.Partials19c.gd_thm_bound_paper,
+gd-cor:rates,Corollary S4,Rates,Part 1,C,MLEJets.Partials19c.gd_cor_rates_a MLEJets.Partials19c.gd_cor_rates_b,van Trees regularity of the Gaussian submodel
+gd-cor:minimax,Corollary S5,Lower bound for every design and every estimator,Part 1,C,AsymptoticStats.vanTrees_cosSq,van Trees regularity of the Gaussian submodel (SubmodelReg)
+gd-thm:lower,Theorem S6,Lower bound,Part 1,C,MLEJets.Part1Lower.gd_thm_lower MLEJets.Part1Lower.lower_step4_gram,test-vector inputs LowerStepInputs on concrete designs (H1)
+gd-cor:universal,Corollary S6,Universality for boundary coefficients,Part 1,C,GaussianLean.Skeleton.LK.gd_cor_universal,via gd-thm:lower (H1)
+gd-cor:intermediate,Corollary S7,Rates for intermediate orders,Part 1,C,GaussianLean.Skeleton.LK.gd_cor_intermediate,via gd-thm:lower (H1); wiring
+pa-lem:verify,Lemma S46,Verification,Part 1,C,MLEJets.Bridge.verifyLemma_of_link MLEJets.Bridge.hF1_of_link,verification inputs P1VerifyInputs for the design measure; unknown smoothness
+thm:gdlan,Theorem S7,Universal local asymptotic normality,Part 1,C,MLEJets.gdlan_a_assembly GaussianLean.Skeleton.LK.genlan_of_norming,"upper and lower bounds uniformly in the direction (H1, H3); Part 1 links"
+thm:gdmle,Theorem S8,Maximum likelihood under general designs,Part 1,C,GaussianLean.Skeleton.LK.genmle_b_of_norming,via thm:gdlan and lem:gdkl; field theorem for general designs
+lem:gdkl,Lemma S47,Kullback-Leibler divergence under general designs,Part 1,C,GaussianLean.Skeleton.LK.gdkl_combine MLEJets.gdkl_band_uniform,test vectors pa-eq:single on concrete designs (H1)
+thm:gdperiodic,Theorem S9,Periodic designs,Part 1,C,GaussianLean.Skeleton.LK.genlan_of_norming GaussianLean.Skeleton.LK.genmle_b_of_norming,"information part (periodic-pattern limits, H9)"
+prop:gdpattern,Proposition S3,The constant of a periodic pattern,Part 1,C,MLEJets.Part1Lower.prop_gdpattern MLEJets.Part1Lower.infoTr_rescale,"alias-sum limits, det G_inf nonzero, measurability"
+prop:gdconc,Proposition S4,Concentration for random designs,Part 1,F,MLEJets.RandomDesignInfo.prop_gdconc_concrete,
+prop:random,Proposition S5,Random designs,Part 1,F,MLEJets.RandomDesigns.prop_random,
+prop:quorders,Proposition S6,Exact orders on quasi-uniform designs,Part 1,C,MLEJets.Part1Partials.prop_quorders MLEJets.Part1Partials.quorders_lower,test-vector lower bound for Construction 3 (H1); minimum eigenvalue bound
+lem:quadleak,Lemma S49,Quadrature error,Part 1,C,GaussianLean.quadleakI_unbiased GaussianLean.quadleakI_condVar,lower bound QuadleakIILower
+lem:quadcoup,Lemma S50,Coupling,Part 1,C,AsymptoticStats.quadcoup,size bounds quad-eq:sizes and the bounded inverse of H_N taken as hypotheses
+prop:quad,Proposition S11,Quadrature estimator against maximum likelihood,Part 1,C,MLEJets.Quad.prop_quad_a_iid MLEJets.Quad.prop_quad_a_strat,continuous-path CLT of Castruccio (2026) and quad-eq:DN; thm:gdlan(a)
+prop:quident,Proposition S7,"Identifiability on quasi-uniform designs, known smoothness",Part 1,C,GaussianLean.R1.prop_quident,test-vector inputs (H1)
+prop:qumle,Proposition S8,Unknown smoothness on quasi-uniform designs,Part 1,C,GaussianLean.Skeleton.LK.mle_near_far,test-vector inputs (H1); far region (H6)
+prop:qureml,Proposition S9,REML and profile likelihood with unknown smoothness,Part 1,C,GaussianLean.Skeleton.LK.prop_qureml GaussianLean.Skeleton.LK.far_of_perturbed,far bound of the contrasts (cor:far on the contrast covariance) and eigenvalue bracket
+lem:qucommute,Lemma S48,Decoupling of a sharp coordinate,Part 1,F,GaussianLean.R1.qucommute GaussianLean.R1.qucommute_integral,
+prop:qucommute,Proposition S10,Boundary constant with unknown smoothness,Part 1,C,GaussianLean.R1.prop_qucommute GaussianLean.R1.effInfo_bounds,Bessel bound and radial integral orders (wiring)
+cor:field,Corollary S8,The field on $D$ and the estimated nuisance,Part 1,C,MLEJets.Bridge.cor_field_indep_expConv MLEJets.Bridge.cor_field_etaConv,"verification lemma, KL comparability, Lipschitz nuisance, field regularity, Feldman-Hajek step"
+thm:nugget,Theorem S22,Measurement error on grids,Part 2,C,GaussianLean.Skeleton.P2_thm_nugget GaussianLean.Skeleton.P2_Jeps_grid,noisy folded model to instantiate the grid lemmas (H4)
+prop:nlnoise,Proposition S15,"Noise variance and decoupling, every design",Part 2,C,GaussianLean.Skeleton.P2_prop_nlnoise,Bessel bound and radial integral orders; unknown-smoothness remark
+prop:nlorders,Proposition S16,Exact orders on designs with fill distance $O(n^{-1/d})$,Part 2,C,GaussianLean.Skeleton.P2_hypNlOrders GaussianLean.Skeleton.nlorders_lower,test-vector lower bound eq:pb-lower for Constructions 2 and 4 (H1)
+prop:nlboundary,Proposition S17,Boundary coefficients on designs without large gaps,Part 2,C,MLEJets.Part1Lower.P2_prop_nlboundary_covAt_steps MLEJets.Part1Lower.P2_nlboundary_known_of_steps,displayed bound with known noise variance from the test vectors (H1)
+prop:nlkl,Proposition S18,Kullback-Leibler divergence with measurement error,Part 2,C,GaussianLean.R1.P2_prop_nlkl GaussianLean.R1.P2_prop_nlkl_covAt,"test-vector and spectral inputs P2NlKLTestVec, P2NlKLSpec"
+prop:nlregular,Proposition S19,Locally regular designs,Part 2,C,GaussianLean.Skeleton.P2_hypNlOrders,random designs not formalised; prop:nlkl part
+prop:secondorder,Proposition S22,Second-order upper bound,Part 2,C,GaussianLean.Skeleton.P2_prop_secondorder GaussianLean.Skeleton.P2_secondorder_pi,ScaledKernels (Lipschitz D) and P2SecondOrderTrace
+prop:secondlimit,Proposition S23,Second-order limit,Part 2,C,MLEJets.Partials19c.P2_prop_secondlimit_steps MLEJets.Partials19c.P2_secondlimit_piD,"Step 1, lower half of Step 2 and the tail estimate of Step 4"
+prop:nlbeta,Proposition S24,Unknown smoothness with noise,Part 2,C,MLEJets.Bridge.P2_prop_nlbeta_ab_paper_noCont GaussianLean.Skeleton.P2_prop_nlbeta_c,far/near region with noise (H2); concrete Part 2 model; Le Cam first lemma
+prop:reml,Proposition S25,,REML/BvM,C,GaussianLean.Skeleton.LK.prop_reml,Part 1 links (verification lemma for the design measure)
+prop:bvm,Proposition S26,,REML/BvM,C,GaussianLean.Skeleton.LK.prop_bvm GaussianLean.Skeleton.LK.prop_bvm_reml,Part 1 links (verification lemma for the design measure)
+lem:semiaug,Lemma S61,,Semipar,C,MLEJets.Partials19b.lem_semiaug GaussianLean.Skeleton.LK.semiaug_ellip,ellipticity and score bounds as definitions for a parametric family
+thm:info,Theorem S10,Information,Part 3,F,MLEJets.Bridge.P3_thm_info_AB_closed,
+thm:lan,Theorem S11,Local asymptotic normality,Part 3,F,MLEJets.Bridge.P3FoldModelAB.P3_thm_lan_paper_AB,
+thm:mle,Theorem S12,Maximum likelihood and REML,Part 3,F,MLEJets.Bridge.P3FoldModelAB.P3_thm_mle_paper_L2 MLEJets.Bridge.P3FoldModelAB.P3_thm_mle_ML_of_NJH_noLink,
+lem:pc-env,Lemma S51,Envelopes for known smoothness,Part 3,F,MLEJets.Bridge.P3CovData.P3_lem_pc_env_concrete,
+lem:pc-facts,Lemma S52,Grid facts,Part 3,F,GaussianLean.Christoffel.christoffel_grid_periodic GaussianLean.Christoffel.christoffel_grid_weight_periodic MLEJets.Bridge.pc_facts_ii_foldE GaussianLean.Christoffel.pc_facts_ii_integrals,
+lem:pc-symb,Lemma S53,Symbol bounds,Part 3,C,MLEJets.pcSymb_known MLEJets.Bridge.pcSymbOn_of_fold,part (b); the frequency-gradient bounds of (a) only pointwise
+lem:pc-lower,Lemma S54,Lower bound on grids,Part 3,F,MLEJets.PcLower.pc_lower_construction1,
+lem:pc-K,Lemma S55,Identifiability on grids,Part 3,F,MLEJets.Bridge.P3_lem_pc_K_grid MLEJets.Bridge.P3FoldModelAB.P3_lem_pc_K_box,
+lem:pc-local,Lemma S56,Local hypotheses,Part 3,F,MLEJets.Bridge.P3FoldModelAB.P3_lem_pc_local_paper_E MLEJets.Bridge.P3_lem_pc_local_S_E,
+lem:pc-info,Lemma F59,Information on grids,Part 3,F,MLEJets.Bridge.P3_thm_info_folded,
+thm:infoS,Theorem S13,Information,Part 3,F,MLEJets.Bridge.P3_thm_infoS_raw,
+thm:lanS,Theorem S14,Local asymptotic normality in centred coordinates,Part 3,F,MLEJets.Bridge.P3_thm_lanS,
+thm:gammaS,Theorem S15,The limit $\Gamma$,Part 3,F,GaussianLean.Skeleton.P3_decouple MLEJets.Partials19b.gammaS_b_d5_full MLEJets.Partials19b.gammaS_b_d4_full,
+cor:boundsS,Corollary S11,Efficiency bounds,Part 3,C,GaussianLean.Skeleton.P3_inv_decoupled GaussianLean.Skeleton.P3_raw_info,wiring
+prop:infolimit,Proposition S12,Information of finite designs,Part 3,F,MLEJets.P3_prop_infolimit_paper,
+thm:nuislan,Theorem S16,Local asymptotic normality at every nuisance value,Part 3,F,MLEJets.Bridge.P3FoldModelABH.P3_thm_nuislan_paper_H,
+thm:indep,Theorem S17,Asymptotic independence and the limit experiment,Part 3,C,MLEJets.Bridge.P3FoldModelABH.P3_thm_indep_paper_H,Matern instance; part (c) (product limit experiment) not formalised
+cor:adaptive,Corollary S12,Adaptive estimation of the jet,Part 3,C,MLEJets.Bridge.P3FoldModelABH.P3_cor_adaptive_paper_H,Hajek-Le Cam step of (a)
+prop:nuisbias,Proposition S13,The score at a wrong nuisance,Part 3,C,MLEJets.P3_prop_nuisbias_a MLEJets.P3_prop_nuisbias_b,four Christoffel and taper estimates on grids; (c2) bounds
+lem:pc-nuis,Lemma F60,Nuisance hypotheses on grids,Part 3,C,MLEJets.Bridge.hypGlobalVerif_of_link MLEJets.Bridge.hypGlobalVerif_singleton,finite (N) bounds and base-point hypotheses for a nontrivial nuisance
+lem:pc-norm,Lemma F61,Change of norming,Part 3,C,MLEJets.pc_norm GaussianLean.Skeleton.P3_norming_change,nuisance LAN at the wrong nuisance (wiring)
+thm:jointmle,Theorem S18,Joint maximum likelihood,Part 3,F,MLEJets.Bridge.P3FoldModelABH.P3_thm_jointmle_paper_H,
+thm:globalmle,Theorem S19,Maximum likelihood with unknown smoothness,Part 3,C,GaussianLean.Skeleton.P3_thm_globalmle MLEJets.Bridge.P3_thm_globalmle_near,far region on grids (H2); near-region inputs
+thm:jointbeta,Theorem S20,Joint maximum likelihood with unknown smoothness,Part 3,C,GaussianLean.Skeleton.P3_thm_jointbeta MLEJets.Bridge.P3_thm_jointbeta_near,far region on grids (H2); Le Cam first lemma
+lem:pc-near,Lemma F63,The near region,Part 3,C,MLEJets.Bridge.p3HypPcNear_of_link MLEJets.Bridge.hypP_near,"near-region verification on the local sets (lem:pc-symb(b), lem:pc-nuis)"
+thm:onestep,Theorem S21,One-step estimator,Part 3,F,MLEJets.Bridge.P3_thm_onestep_paper_all,
+prop:uniform,Proposition S14,Uniform local expansion,Part 3,F,MLEJets.Bridge.P3_prop_uniform_paper_all,
+cor:onestepmatern,Corollary S13,Matérn range in $d=4$,Part 3,C,MLEJets.Bridge.P3FoldModelABH.P3_thm_onestep_nuis_paper,Matern instance of the nuisance-uniform one-step theorem
+cor:onestepdle3,Corollary S14,"Matérn, $d\le 3$, fixed range",Part 3,C,MLEJets.Bridge.P3FoldModelABH.P3_thm_onestep_nuis_paper,Matern instance of the nuisance-uniform one-step theorem
+lem:bandmatern,Lemma S57,Band condition for the Matérn family,Part 3,F,MLEJets.lem_bandmatern,

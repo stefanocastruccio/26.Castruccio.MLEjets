@@ -1,0 +1,4 @@
+n = 400; |D|/(2 pi) = 0.1592
+  grid: mass in window   398.65  max_|w|>=1: 0.3171  max_|w|>=10: 0.1619  max_|w|>=100: 0.1580  max_|w|>=628.319: 0.1287  max overall 0.4771
+jitter: mass in window   398.16  max_|w|>=1: 0.3171  max_|w|>=10: 0.1619  max_|w|>=100: 0.1575  max_|w|>=628.319: 0.1166  max overall 0.4771
+   iid: mass in window   392.86  max_|w|>=1: 0.3168  max_|w|>=10: 0.1615  max_|w|>=100: 0.1528  max_|w|>=628.319: 0.0785  max overall 0.4768

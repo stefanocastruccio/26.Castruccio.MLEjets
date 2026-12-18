@@ -1,0 +1,298 @@
+\section{Measurement error}\label{sec:nugget}
+This section proves Theorem~\ref{M-thm:part2}(a)--(c) and its grid version, Theorem~\ref{thm:nugget} (Theorem~\ref{M-thm:gridnoise} of the main text), from the tools with the noisy spectral measure $\mu^\epsilon_T$, Constructions~1, 2 and~4 with noise
+components, Proposition~\ref{prop:kl-ID}, Theorem~\ref{thm:lk-main} and Corollary~\ref{cor:far}(c). The new scale is $N_n$, defined by $nN_n^{-2\beta}=1$ (Section~\ref{sec:christoffel}), above which $nf$ is below the
+noise level; it is $\asymp$ the $N_n$ of Section~\ref{M-sec:part2}, and may replace it in every statement about orders or about $\log N_n\{1+o(1)\}=\frac1{2\beta}\log n\{1+o(1)\}$.
+
+\subsection{Grids with measurement error}\label{sec:pb-grid}
+Let the grid data be $Y(t)+\epsilon_t$, $t\in G_h$, with $\epsilon_t$ independent $\mathcal N(0,\sigma_\epsilon^2)$, independent of $Y$, $\sigma_\epsilon^2>0$ unknown. Since
+$\Sigma[f]+\sigma_\epsilon^2I=\Sigma[f+\sigma_\epsilon^2(h/2\pi)^d1_{C_h}]$ by~\eqref{eq:form}, the data have the folded density $g_h=f_h+\sigma_\epsilon^2(h/2\pi)^d$ on $C_h$. Let $N_h\asymp h^{-d/(2\beta)}$ be the
+frequency at which $f_h$ falls to the noise level, and $\phi_h(\omega)=\min\{1,(N_h/(1+\dist(\omega,\Lambda_h^*)))^{2\beta}\}$, periodic and comparable to $f_h/g_h$. The score symbols are
+$s_a=(\partial_af)_h/g_h$ and $s_\epsilon=(h/2\pi)^d/g_h$, and $\tilde I^\epsilon_h=\frac{|D|}{2(2\pi)^d}\int_{C_h}ss^\top$ is the Whittle information of Section~\ref{sec:known} with $g_h$ in place of $f_h$.
+
+\begin{theorem}[Measurement error on grids]\label{thm:nugget}
+Let Assumptions~\ref{ass:A}--\ref{ass:B} hold, and let Assumption~\ref{ass:C} hold for $\tilde I^\epsilon_h$, with $\sigma_\epsilon^2$ in a compact subset of $(0,\infty)$, the envelopes $m_a\phi_h$ in place of
+$m_a$ for the jet coordinates and the constant envelope for the noise variance. Then, with $\Delta_h=\diag(\tilde I^\epsilon_h)^{-1/2}$, $\Delta_h(I_h-\tilde I^\epsilon_h)\Delta_h\to0$ and the model for
+$(\tjet,\sigma_\epsilon^2)$ is locally asymptotically normal with the limit of $\Delta_h\tilde I^\epsilon_h\Delta_h$. Moreover:
+\begin{enumerate}[label=(\alph*)]
+\item a jet coordinate of order $\gamma_j<d/2$ has $\tilde I^\epsilon_{h,jj}\asymp N_h^{d-2\gamma_j}$, the leading coefficient $\tilde I^\epsilon_{h,\tau\tau}\asymp N_h^d\asymp n^{d/(2\beta)}$, a coordinate of order $d/2$
+$\tilde I^\epsilon_{h,jj}\sim\frac{|D|}{2(2\pi)^d}\int_{1\le|\omega|\le N_h}s_j^2\asymp\log N_h$, and $\tilde I^\epsilon_{h,\epsilon\epsilon}\sim n/(2\sigma_\epsilon^4)$;
+\item the noise variance decouples from the jet: $(\Delta_h\tilde I^\epsilon_h\Delta_h)_{\epsilon a}\to0$ for every jet coordinate $a$.
+\end{enumerate}
+\end{theorem}
+\noindent For Mat\'ern, the rate $n^{-d/(4\beta)}$ for the leading coefficient is that of \citet{ChenSimpsonYing2000,TangZhangBanerjee2021}; for the range in $d=4$, $\tilde I^\epsilon_{h,aa}\sim|D|\beta^2\log N_h/(16\pi^2)$, so
+the best variance is $32\pi^2/\{|D|\beta\log n\}$, $\beta/2$ times that without noise (rates as in \citet{QaqishBanerjeeLi2026b}).
+
+\noindent\emph{Proof.} In Section~\ref{F-sec:pb-grid} of the complete supplement.
+
+
+\subsection{General designs: information bounds}\label{sec:nuggetgeneral}
+The representation is that of Section~\ref{sec:tr-rep} with noise: $\mathcal H=L^2(f)\oplus\ell^2(T_n)$, $v_k=(e^{i\langle t_k,\cdot\rangle},\sigma_\epsilon e_k)$ (locations may repeat), and
+$I_{n,ab}=\frac12\tr(\Pi S_a\Pi S_b)$ with $S_a=s_a\oplus0$, $S_\epsilon=0\oplus\sigma_\epsilon^{-2}I$ (Lemma~\ref{lem:tr-rep}).
+
+\noindent\emph{Proof of Theorem~\ref{M-thm:part2}(a)(i).} In Section~\ref{F-sec:nuggetgeneral} of the complete supplement.
+
+
+\subsection{General designs: likelihood theory}\label{sec:nuggetlan}
+This subsection proves Theorem~\ref{M-thm:part2}(b) by verifying the hypotheses of Theorem~\ref{thm:lk-main} (Section~\ref{sec:lk-hyp}). The smoothness is known;
+$\tjetu{\epsilon}=(\tjet,\sigma_\epsilon^2)$; a nuisance $\trem$ satisfies the bounds of Assumption~\ref{ass:scorebounds} (used on $U\times H$, $U$ a bounded convex neighbourhood of $\tjetz$, $H$ compact convex)
+and does not act on the noise; $\Delta_n=\diag(I_n)^{-1/2}$; $R_p=r_p\oplus r_{\mathrm n}$ with $r_p=f_{\tjet,\trem}/f_{\tjetz,\tremz}-1$, $r_{\mathrm n}=\sigma_\epsilon^2/\sigma_{\epsilon,0}^2-1$; $\mu=\mu^\epsilon_T$.
+
+\noindent\emph{Verification of the hypotheses of Theorem~\ref{thm:lk-main}.} In Section~\ref{F-sec:nuggetlan} of the complete supplement.
+
+\noindent\emph{Proof of Theorem~\ref{M-thm:part2}(b).} In Section~\ref{F-sec:nuggetlan} of the complete supplement.
+
+
+\emph{What is not claimed.} The statements of Corollary~\ref{cor:field} about the field on $D$ use Lemmas~\ref{lem:proj} and~\ref{lem:condexp} (the data become as
+informative as the field about every fixed functional). With noise this should remain true, but is not proved, and Theorem~\ref{M-thm:part2}(b) does not include them; everything else, contiguity
+included, is obtained without them (Section~\ref{sec:lk-scope}).
+
+\subsection{Lower bounds, identifiability and the noise variance}\label{sec:nuggetlower}
+This subsection proves Theorem~\ref{M-thm:part2}(a)(ii)--(iii). The noise variance is learned from the $n-O(N_n^d)$ directions of $V$ with almost no signal (Lemma~\ref{lem:nlmass}); the jet is bounded below by
+Construction~2 with noise components up to $K'\asymp N_n/M$, where they are smaller than the signal by the factor $M^{-\beta}$ (Lemma~\ref{lem:tv-noise}); identifiability is Proposition~\ref{prop:kl-ID}. The
+smoothness is known and $f=f_{\tjetz}$.
+
+\begin{assumption}[Nondegeneracy with noise]\label{ass:nlnondeg}
+$c(1+|\omega|)^{-2\beta}\le f\le C(1+|\omega|)^{-2\beta}$ with $2\beta>d$, and Assumption~\ref{ass:tr-density} holds. Each jet coordinate $a$ has an unfolded score symbol $s_a$ with
+$|s_a|\le C(1+|\omega|)^{-\gamma_a}$ and $|\nabla s_a|\le C(1+|\omega|)^{-\gamma_a-1}$, $\gamma_a\in[0,d/2]$; with $b_a(K)^2=\int_{1\le|\omega|\le K}s_a^2$, $b_a(K)^2\ge c\int_{1\le|\omega|\le K}(1+|\omega|)^{-2\gamma_a}$, and the
+Gram matrix of $(s_a/b_a(K))_a$ in $L^2(\{1\le|\omega|\le K\})$ has eigenvalues bounded away from zero as $K\to\infty$.
+\end{assumption}
+
+\begin{proposition}[Noise variance and decoupling, every design]\label{prop:nlnoise}
+Let $c(1+|\omega|)^{-2\beta}\le f\le C(1+|\omega|)^{-2\beta}$ with $2\beta>d$, and let each jet coordinate have a score symbol with $|s_a|\le C(1+|\omega|)^{-\gamma_a}$, $\gamma_a\in[0,d/2]$ (known smoothness).
+For every set of $n$ locations in $D$, $I_{n,\epsilon\epsilon}=\frac n{2\sigma_\epsilon^4}\{1+O(N_n^d/n)\}$ and $|I_{n,a\epsilon}|\le C\int_{|\omega|\le N_n}(1+|\omega|)^{-\gamma_a}d\omega$ for every jet coordinate $a$. Consequently,
+if $I_{n,aa}\ge c\int_{|\omega|\le N_n}(1+|\omega|)^{-2\gamma_a}$, then $I_{n,a\epsilon}/(I_{n,aa}I_{n,\epsilon\epsilon})^{1/2}=O\{(N_n^d/n)^{1/2}\}\to0$ if $\gamma_a<d/2$, and $O[\{N_n^d/(n\log N_n)\}^{1/2}]$ if $\gamma_a=d/2$. (With
+unknown smoothness, $\int|s_\beta|\,d\mu^\epsilon_T\le CN_n^d\log N_n$ gives the same conclusion with an extra factor $\log N_n$.)
+\end{proposition}
+\noindent\emph{Proof.} In Section~\ref{F-sec:nuggetlower} of the complete supplement.
+
+
+\begin{proposition}[Exact orders on designs with fill distance $O(n^{-1/d})$]\label{prop:nlorders}
+Let Assumption~\ref{ass:nlnondeg} hold, and suppose that for some compact $K_2\subset D^\circ$ with nonempty interior the fill distance of $T_n$ on $K_2$ is at most $C_0n^{-1/d}$ (locations may
+repeat). Then there is $c>0$ such that, for all large $n$ and all $v$ in the span of the jet coordinates, $v^\top I_nv\ge c\sum_av_a^2\int_{|\omega|\le N_n}(1+|\omega|)^{-2\gamma_a}d\omega$.
+Together with the upper bounds of Lemma~\ref{gd-lem:bessel}(c) and~\eqref{eq:tr-noisyk} (the proof of Theorem~\ref{M-thm:part2}(a)(i), which uses only Assumption~\ref{ass:tr-density}) and Proposition~\ref{prop:nlnoise}, Assumption~\ref{ass:infoeps} holds.
+\end{proposition}
+
+\begin{proposition}[Boundary coefficients on designs without large gaps]\label{prop:nlboundary}
+Let Assumption~\ref{ass:nlnondeg} hold with a coordinate $J$ of order $\gamma_J=d/2$ such that $|\omega|^ds_J^2\to A$, all other jet coordinates of order $\gamma_a<d/2$, and let
+$T_n$ satisfy Assumption~\ref{ass:design}. Then $I_{n,JJ}$ and the efficient information about $\theta_J$, with the other jet coordinates and $\sigma_\epsilon^2$ unknown, are both
+$\frac{|D|A|S^{d-1}|}{2(2\pi)^d}\log N_n\{1+o(1)\}=\kappa_J\frac d{2\beta}\log n\{1+o(1)\}$.
+\end{proposition}
+
+\noindent\emph{Proof of Propositions~\ref{prop:nlorders} and~\ref{prop:nlboundary}.} In Section~\ref{F-sec:nuggetlower} of the complete supplement.
+
+
+\begin{assumption}[Global identifiability at high frequencies]\label{ass:nlglobal}
+The smoothness is known; the parameter set is $\Theta\times H$ as in Assumption~\ref{ass:ident}, and $\sigma_\epsilon^2$ ranges over a compact subset of $(0,\infty)$ containing $\sigma_{\epsilon,0}^2$ in its interior.
+On a convex neighbourhood of $\Theta\times H$, Assumption~\ref{ass:ellip} holds with constants not depending on the parameter, and Assumption~\ref{ass:scorebounds} holds with the bounds on gradients in $\omega$ at
+every point, with envelopes $m_a=(1+|\omega|)^{-\gamma_a}$. With the nuisance at $\tremz$, $r_{\tjet}=f_{\tjet,\tremz}/f_{\tjetz,\tremz}-1$ and $Q_K(\tjet)=\sum_a(\tjets{a}-\tjets{0a})^2\int_{|\omega|\le K}m_a^2$,
+\[
+\int_{|\omega|\le K}r_{\tjet}^2\,d\omega\ge cQ_K(\tjet)-C\qquad\text{for all }\tjet\in\Theta\text{ and all large }K.
+\]
+\end{assumption}
+\noindent This is Assumption~\ref{ass:global} with the folded integral over $C_h$ replaced by the unfolded integral up to $K$. It holds for the Mat\'ern family with $\nu$ known and the range in a compact
+subset of $(0,\infty)$ in $d\le4$: in $d\le3$ the jet is $\tau$ alone and $r_{\tjet}$ is constant; in $d=4$, by Example~\ref{F-ex:gdmatern} the non-constant part of $r_{\tjet}$ is at least $c|a-a_0||\omega|^{-2}$ for
+$|\omega|\ge\rho_0$, and its cross term with $c_\tau$ is at most $\epsilon c_\tau^2K^4+C\epsilon^{-1}(a-a_0)^2$.
+
+\begin{proposition}[Kullback--Leibler divergence with measurement error]\label{prop:nlkl}
+Under the hypotheses of Proposition~\ref{prop:nlorders} and Assumption~\ref{ass:nlglobal}, there are $c,C$ such that for large $n$ the Kullback--Leibler divergence of the law of the noisy
+data at $(\tjet,\tremz,\sigma_\epsilon^2)$ from that at $(\tjetz,\tremz,\sigma_{\epsilon,0}^2)$ is at least $c|\Delta_n^{-1}(\tjetu{\epsilon}-\tjetus{\epsilon}{0})|^2-C$ on the parameter set. Hence Assumption~\ref{ass:identeps} holds.
+\end{proposition}
+\noindent\emph{Proof.} In Section~\ref{F-sec:nuggetlower} of the complete supplement.
+
+
+\subsubsection*{Random and locally regular designs}
+For independent uniform points the fill distance is of order $(\log n/n)^{1/d}$, and a separated subset averages the noise over too few observations; Construction~4 (Section~\ref{sec:tv-small})
+uses, near each point, all the observations in a ball containing many of them.
+
+\begin{assumption}[Locally regular design]\label{ass:nlregular}
+Let $m$ be an integer with $m\ge\max\{d,1\}$, $2m+2+d>2\beta_0$ and $2d/(m+1+d)<1-d/(2\beta_0)$, with $\beta_0$ the true smoothness. For a compact $K_1\subset D^\circ$ with nonempty interior there are radii $r_n\to0$ with
+$r_n\le n^{-1/d+o(1)}$ and constants $0<c_1\le C_1$, such that for all large $n$ and every $x\in K_1$:
+\begin{enumerate}[label=(\roman*)]
+\item every ball $B(y,\varrho)$ with $y$ in the $r_n$-neighbourhood of $K_1$ and $\varrho\ge r_n$ contains at most $C_1n\varrho^d$ locations of $T_n$, counted with multiplicity;
+\item $B(x,r_n)$ contains at least $c_1nr_n^d$ locations, and the matrix $G_x=\frac1{N_x}\sum_{t\in T_n\cap B(x,r_n)}P(\frac{t-x}{r_n})P(\frac{t-x}{r_n})^\top$, where $N_x$ is the number of these locations and $P$ is
+the vector of monomials of degree at most $m$, has smallest eigenvalue at least $c_1$.
+\end{enumerate}
+\end{assumption}
+\noindent Quasi-uniform designs with separation satisfy it with $r_n=Ln^{-1/d}$, $L$ large (the norming-set argument of Lemma~\ref{gd-lem:lpr} on a maximal separated subset, $N_x\le CL^d$); designs
+violating~(i) are covered by Proposition~\ref{prop:nlorders}; random designs by Lemma~\ref{lem:nliid}.
+
+\begin{proposition}[Locally regular designs]\label{prop:nlregular}
+Propositions~\ref{prop:nlorders} and~\ref{prop:nlkl} hold for every design satisfying Assumption~\ref{ass:nlregular}, and in particular, almost surely, for independent points
+with a density bounded above and below on $D$ (for which the assumption holds for all large $n$).
+\end{proposition}
+\noindent\emph{Proof.} In Section~\ref{F-sec:nuggetlower} of the complete supplement.
+
+
+\subsubsection*{Designs with a density}
+For a level $\varrho>0$ let $\varphi_\varrho=f/\{f+\sigma_\epsilon^2/((2\pi)^dn\varrho)\}$, the signal fraction when the observations have $n\varrho$ points per unit volume, and, for $v$ in the span of the jet
+coordinates and a continuous density $\rho$ on $\bar D$,
+\begin{equation}\label{eq:Jrho}
+v^\top \tilde I^{(\varrho)}_nv=\frac{|D|}{2(2\pi)^d}\int_{\R^d}s_v^2\varphi_\varrho^2\,d\omega,\qquad
+v^\top \tilde I^\rho_nv=\frac1{2(2\pi)^d}\int_D\int_{\R^d}s_v^2\varphi_{\rho(x)}^2\,d\omega\,dx ,
+\end{equation}
+with $s_v=\sum_av_as_a$. Since $\partial_ag_x/g_x=s_a\varphi_{\rho(x)}$ for $g_x=f+\sigma_\epsilon^2/((2\pi)^dn\rho(x))$, $\tilde I^\rho_n$ is the noisy Whittle information with the local noise level of the density $\rho$;
+$\tilde I^{(\varrho)}_n=\tilde I^\rho_n$ for $\rho\equiv\varrho=1/|D|$. Convergence of the empirical measure of $T_n$ to $\rho$ does not make $\tilde I^\rho_n$ the information: observations can be stacked at a scale above $1/N_n$
+without changing the limit of the empirical measure, and averaging a stack removes its noise but not the field.
+
+\begin{proposition}[Weak convergence of the design is not enough]\label{prop:densitycounter}
+Let $D=(0,1)^d$, let Assumption~\ref{ass:nlnondeg} hold, and let $\tau$ be the leading coefficient (order $\gamma_\tau=0$). For $\theta\in[0,1)$ let $T_n$ consist of the points of
+$n^{-1/d}(\Z^d+\frac12)$ in $D_1=(0,\theta)\times(0,1)^{d-1}$, $n_1$ in number, and of $n-n_1$ observations placed on the $m_n$ points of $s_n(\Z^d+\frac12)$ in $D_2=(\theta,1)\times(0,1)^{d-1}$, $s_n=n^{-1/(4\beta)}$,
+each carrying $\lfloor(n-n_1)/m_n\rfloor$ or $\lceil(n-n_1)/m_n\rceil$ of them. The empirical measure of $T_n$ converges weakly to the uniform density $\rho\equiv1$ on $D$, and there is $C_*$, depending only on $d$, $\sigma_\epsilon^2$ and the
+constants of Assumption~\ref{ass:nlnondeg}, with
+\[
+\limsup_{n\to\infty}I_{n,\tau\tau}/\tilde I^\rho_{n,\tau\tau}\le C_*\theta;\qquad\text{for }\theta=0,\quad I_{n,\tau\tau}=O(n^{d/(4\beta)})=o(\tilde I^\rho_{n,\tau\tau}).
+\]
+Hence for $\theta<1/(2C_*)$ the $(\tau,\tau)$ entry of $\Delta_n(I_n-\tilde I^\rho_n)\Delta_n$ is at most $-1$ for large $n$ with $\Delta_n=\diag(I_n)^{-1/2}$, and that of $\Delta(I_n-\tilde I^\rho_n)\Delta$ is at most $-\frac12$ with
+$\Delta=\diag(\tilde I^\rho_n)^{-1/2}$; for $\theta>0$ the design has fill distance $O(n^{-1/d})$ on a compact subset of $D_1$ with nonempty interior, so Assumption~\ref{ass:infoeps} holds
+(Proposition~\ref{prop:nlorders}) and Theorem~\ref{M-thm:part2}(b) applies. The same holds with distinct locations.
+\end{proposition}
+\noindent\emph{Proof.} In Section~\ref{F-sec:nuggetlower} of the complete supplement.
+
+
+\noindent What the information needs is that the observations be spread at the scale $1/N_n$ at which the field is resolved, and with that the bounds below hold.
+
+\begin{assumption}[Mesoscopic equidistribution]\label{ass:nlequi}
+Let $m$, $P$ and $G_x$ be as in Assumption~\ref{ass:nlregular}, $G_o=|B_1|^{-1}\int_{B_1}PP^\top$, $\nu_n$ the counting measure of $T_n$ with multiplicity, $N_x=\nu_n(B(x,r_n))$ with closed balls, and $\rho$ a continuous
+density on $\bar D$ with $\rho\ge c_\rho>0$, $\rho_+=\max\rho$. There are radii $r_n\to0$ with $nr_n^d\to\infty$ and $r_n\le n^{-1/d+o(1)}$ such that
+\begin{enumerate}[label=(E\arabic*)]
+\item for every compact $K\subset D^\circ$, $\sup_{x\in K}|N_x/(n\rho(x)|B_{r_n}|)-1|\to0$ and $\sup_{x\in K}\|G_x-G_o\|\to0$;
+\item $\limsup_n\sup_{x\in\R^d}N_x/(n|B_{r_n}|)\le\rho_+$.
+\end{enumerate}
+\end{assumption}
+\noindent Every ball of radius $\varrho$ satisfies $\nu_n(B(x,\varrho))|B_{r_n}|\le\int_{B(x,\varrho+r_n)}N_y\,dy$, since each location $t\in B(x,\varrho)$ lies in $B(y,r_n)$ for all $y\in B(t,r_n)$, and $B(t,r_n)\subset B(x,\varrho+r_n)$; so (E2) gives
+\begin{equation}\label{eq:pd-balls}
+\nu_n(B(x,\varrho))\le(\rho_++o(1))\,n|B_{\varrho+r_n}|\qquad\text{for all }x\in\R^d,\ \varrho>0,
+\end{equation}
+and (E1)--(E2) imply Assumption~\ref{ass:nlregular} on every compact $K_1\subset D^\circ$ ($c_1=\frac12\min\{c_\rho|B_1|,\lambda_{\min}(G_o)\}$, $C_1=2^{d+1}\rho_+|B_1|$, using~\eqref{eq:pd-balls} with $\varrho\ge r_n$). As $N_n\asymp n^{1/(2\beta)}$ and
+$2\beta>d$, $N_nr_n\to0$.
+
+\begin{proposition}[Designs with a density]\label{prop:density}
+Let Assumption~\ref{ass:nlnondeg} hold (smoothness known, $f=f_{\tjetz}$, $\sigma_\epsilon^2>0$), with $|\nabla_\omega\log f|\le C(1+|\omega|)^{-1}$, and let $|\partial D|=0$. All statements concern the jet block and hold
+uniformly in $v\ne0$ in the span of the jet coordinates.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Upper bound.} If $N_nr_n\to0$ and $\limsup_n\sup_{x\in\R^d}\nu_n(B(x,r_n))/(n|B_{r_n}|)\le\varrho_+<\infty$, then for every $\theta>0$, $v^\top I_nv\le(1+\theta)v^\top \tilde I^{(\varrho_+)}_nv$ for all large $n$.
+\item \emph{Lower bound.} Under Assumption~\ref{ass:nlequi}, for every $\theta>0$, $v^\top I_nv\ge(1-\theta)v^\top \tilde I^\rho_nv$ for all large $n$.
+\item \emph{Consequences.} Under Assumption~\ref{ass:nlequi}, $(1-\theta)\tilde I^\rho_n\le I_n\le(1+\theta)\tilde I^{(\rho_+)}_n$ on the jet block for large $n$. If $\rho\equiv1/|D|$, then
+$\Delta_n(I_n-\bar{\tilde I}_n)\Delta_n\to0$ for $(\tjet,\sigma_\epsilon^2)$, where $\bar{\tilde I}_n$ has jet block $\tilde I^\rho_n$, noise entry $n/(2\sigma_\epsilon^4)$ and zero cross entries, and $\Delta_n=\diag(I_n)^{-1/2}$.
+\item \emph{Examples.} Assumption~\ref{ass:nlequi} holds with $\rho\equiv1/|D|$ for jittered grids (one location in each cell $h(j+[0,1)^d)\subset D$, $j\in\Z^d$, anywhere in the cell, and no others), with
+$r_n=h\log(1/h)$; and, almost surely, for $n$ independent points with a continuous density $\rho\ge c_\rho>0$ on $\bar D$, with $r_n=(\log^2n/n)^{1/d}$.
+\end{enumerate}
+\end{proposition}
+
+\noindent For $\rho\equiv1/|D|$, (c) and the regular grid (a jittered grid with every location at a cell corner) give, with Theorem~\ref{M-thm:gridnoise}, that the jet blocks of $\tilde I^{(1/|D|)}_n$ and of the grid's
+noisy Whittle information $\tilde I^\epsilon_h$ agree to first order. For non-uniform $\rho$, (c) brackets the information between the local-density value and the value at the largest density; for a coordinate of
+the boundary order both are $\kappa_J\frac d{2\beta}\log n\{1+o(1)\}$, as in Proposition~\ref{prop:nlboundary}.
+
+\begin{lemma}[Monotonicity of the trace]\label{lem:pd-mono}
+If $\Sigma\ge\Sigma'>0$ and $B$ is symmetric, then $\tr(\Sigma^{-1}B\Sigma^{-1}B)\le\tr(\Sigma'^{-1}B\Sigma'^{-1}B)$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:nuggetlower} of the complete supplement.
+
+
+\begin{lemma}[Weights with the local density]\label{lem:pd-weights}
+Under Assumption~\ref{ass:nlequi}, let $K_0\subset K_1^\circ$, $K_1\subset D^\circ$ compact, and $u_t(x)$ the weights of Lemma~\ref{lem:nllpr} on $K_1$, $a_t(g)=\int u_t(x)g(x)\,dx$. Then
+$\varepsilon_n=\sup_{x\in K_0}|n\rho(x)\sum_tu_t(x)\int u_t(y)\,dy-1|\to0$, and for $g,g'\in C^1_c(K_0)$,
+\begin{equation}\label{eq:pd-AA}
+\Big|\sum_ta_t(g)\overline{a_t(g')}-\int\frac{g\,\overline{g'}}{n\rho}\Big|\le\frac{\varepsilon_n}{c_\rho n}\|g\|_2\|g'\|_2+\frac{Cr_n}n\|g\|_2\|\nabla g'\|_2 .
+\end{equation}
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:nuggetlower} of the complete supplement.
+
+
+\begin{lemma}[Gram matrix of several tapers]\label{lem:pd-gram}
+Let $f$ satisfy Assumption~\ref{ass:tr-density}(i)--(ii), $\chi$ be as in Section~\ref{sec:tv-taper} (supported in the interior of $Q_L=[0,L]^d$), $\chi_i=\chi(\cdot-x_i)$, $i=1,\dots,I_0$, with the cubes
+$x_i+Q_L$ of disjoint interiors, $q_{ik}=\mathcal F(\chi_ie^{-i\langle k,\cdot\rangle})$ and $\tilde u_{ik}=q_{ik}/\|q_{ik}\|$. For $\mathcal K\subset\Lambda\cap\{|k|\ge\rho_0\}$ the Gram matrix $\tilde G$ of
+$(\tilde u_{ik})_{i\le I_0,k\in\mathcal K}$ has $\|\tilde G\|_{\mathrm{op}}\le L^d\sup\chi^2/\int\chi^2+o(1)$, $o(1)$ as $\rho_0\to\infty$ uniformly in $\mathcal K$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:nuggetlower} of the complete supplement.
+
+
+\noindent\emph{Proof of Proposition~\ref{prop:density}(a).} In Section~\ref{F-sec:nuggetlower} of the complete supplement.
+
+
+\noindent\emph{Proof of Proposition~\ref{prop:density}(b).} In Section~\ref{F-sec:nuggetlower} of the complete supplement.
+
+
+\noindent\emph{Proof of Proposition~\ref{prop:density}(c).} In Section~\ref{F-sec:nuggetlower} of the complete supplement.
+
+
+\noindent\emph{Proof of Proposition~\ref{prop:density}(d).} In Section~\ref{F-sec:nuggetlower} of the complete supplement.
+
+
+\subsection{Second-order accuracy in the boundary coordinate}\label{sec:pb-second}
+On grids $I_{h,JJ}=\tilde I_{h,JJ}\{1+o(1)\}$ for a boundary coordinate (Theorem~\ref{thm:info}), the difference is bounded above (Proposition~\ref{prop:secondorder}, a taper adapted to the frequency in Lemma~\ref{gd-lem:christ}) and converges to a limit determined by the continuous domain (Proposition~\ref{prop:secondlimit}).
+
+\begin{proposition}[Second-order upper bound]\label{prop:secondorder}
+Let Assumptions~\ref{ass:A}--\ref{ass:B} hold, let $D$ have a Lipschitz boundary, and let $\theta_J$ have order $d/2$. Then $I_{h,JJ}\le \tilde I_{h,JJ}+O(1)$.
+\end{proposition}
+\noindent\emph{Proof.} In Section~\ref{F-sec:pb-second} of the complete supplement.
+
+
+\begin{proposition}[Second-order limit]\label{prop:secondlimit}\label{conj:secondorder}
+Under the assumptions of Proposition~\ref{prop:secondorder}, let $f=f_\theta$, $s=\partial_J\log f$, $c_D=|D|(2\pi)^{-d}$, $e_t(\omega)=e^{-i\langle t,\omega\rangle}$ (the sign convention of
+$\hat a$ in \eqref{eq:form}), $H_D$ the closed span of $\{e_t:t\in D\}$ in $L^2(\R^d,f\,d\omega)$, $K_D$ its reproducing kernel, and $\Pi_D(\omega,\eta)=f(\omega)^{1/2}f(\eta)^{1/2}K_D(\omega,\eta)$.
+Then $|\Pi_D(\omega,\omega)-c_D|\le C|\omega|^{-1/4}$ for $|\omega|\ge\rho_0$, and, as $h\to0$ along any sequence,
+\[
+I_{h,JJ}-\tilde I_{h,JJ}\to L_D:=\tfrac12\int_{\R^d}s^2(\omega)\{\Pi_D(\omega,\omega)-c_D\}\,d\omega-\tfrac14\iint_{\R^{2d}}\{s(\omega)-s(\eta)\}^2|\Pi_D(\omega,\eta)|^2\,d\omega\,d\eta ,
+\]
+both integrals being finite.
+\end{proposition}
+\noindent\emph{Proof.} In Section~\ref{F-sec:pb-second} of the complete supplement.
+
+
+\noindent The proof uses a taper whose transition width shrinks with the frequency for the lower Christoffel bound, and the localisation of the reproducing kernel for the commutator term $B_h$. Numerically ($d=1$, $f=(1+\omega^2)^{-1}+\mu_1(1+\omega^2)^{-5/4}$, $n=250$--$4000$) the difference is $0.089$--$0.091$ at
+$\mu_1=1$ and $0.278$--$0.282$ at $\mu_1=0$, (Sections~\ref{F-sec:numerics:known}, \ref{F-sec:numerics:nugget}), consistent with the limit $L_D$; with noise $\sigma_\epsilon^2=0.1$ it is $0.27$--$0.28$, numerically close to $L_D$, although the proposition does not cover that case; $\tilde I_h$ understates the information by a roughly constant amount, which matters as $\tilde I_{h,JJ}$ grows only logarithmically.
+
+\subsection{Unknown smoothness with measurement error}\label{sec:nuggetbeta}
+This subsection proves Theorem~\ref{M-thm:part2}(c): the conclusions of Theorem~\ref{M-thm:part2}(b) and~(a)(iii) with the smoothness unknown, Assumption~\ref{ass:identeps} being replaced by a direct
+far-region bound. The constructions of Section~\ref{sec:nuggetlower} apply with a logarithmic envelope for the smoothness; near $\beta_0$, Corollary~\ref{cor:lk-near} applies in centred coordinates, far
+from it Corollary~\ref{cor:far}(c). The sharp boundary constant is Proposition~\ref{prop:qucommute}.
+
+Let $N_n=n^{1/(2\beta_0)}$ and $\Lsc =\log N_n$. The centred coordinates are $\tjetc=(\tau^{\mathrm c},\theta,\beta)$, $\tau^{\mathrm c}=\tau-2(\beta-\beta_0)\Lsc $, with $\sigma_\epsilon^2$; $p=(\tjet,\trem,\sigma_\epsilon^2)$
+ranges over $\Theta\times H\times S$, $S$ a compact subset of $(0,\infty)$ with $\sigma_{\epsilon,0}^2$ in its interior, $H$ a compact convex set containing $\tremz$ and $\tremu{*}$, with the nuisance bounds of Section~\ref{sec:nuggetlan}; the likelihood is maximised over $\Theta\times H_1\times S$ with $H_1=H$ or $H_1=\{\tremu{*}\}$. The centred
+score of $\beta$ is $s_\beta^{\mathrm c}=\partial_\beta\log f_{\tjetz}+2\Lsc $, with envelope $m_\beta=1+|\log\{(1+|\omega|)/N_n\}|$; for $K\ge1$, $s_\beta^{(K)}=\partial_\beta\log f_{\tjetz}+2\log K$.
+
+\begin{assumption}[Unknown smoothness with noise]\label{ass:nlbeta}
+$\Theta$ is a compact box containing $\tjetz$ in its interior and $\Theta'$ a bounded open convex neighbourhood, on which the smoothness ranges over $[\beta_-,\beta_+]$, $\beta_->d/2$.
+\begin{enumerate}[label=(\roman*)]
+\item For $(\tjet,\trem)\in\Theta'\times H'$, $c(1+|\omega|)^{-2\beta}\le f_{\tjet,\trem}\le C(1+|\omega|)^{-2\beta}$, with $\beta$ the smoothness coordinate of $\tjet$; Assumption~\ref{ass:F} holds on $\Theta'$, part~(iii)
+at every point with constants not depending on it; the nuisance satisfies the bounds of Section~\ref{sec:nuggetlan} uniformly; and $|\nabla_\omega\log f_{\tjet,\trem}(\omega)|\le C(1+|\omega|)^{-1}$
+for all $(\tjet,\trem)\in\Theta'\times H'$, nuisance included.
+\item (Nondegeneracy) The coordinates other than $\tau$ and $\beta$ satisfy Assumption~\ref{ass:nlnondeg}, and the normalised Gram matrix of $1$, $s_\beta^{(K)}$ and the $s_a$ in
+$L^2(\{1\le|\omega|\le K\})$ has eigenvalues bounded away from zero as $K\to\infty$.
+\item (Separation on bands) For $\tjet\in\Theta$, $\trem\in H$, large $K$ and $|\beta-\beta_0|\ge1/\log K$,
+$\inf_{a\in\R}K^{-d}\int_{K/2\le|\omega|\le K}\min\{(\log f_{\tjet,\trem}/f_{\tjetz,\tremz}-a)^2,1\}\,d\omega\ge c\min\{(\beta-\beta_0)^2,1\}$.
+\item (Identifiability near the truth) For every $C_0$ there are $c,C_1>0$ such that, for large $K$ and $\tjet\in\Theta$ with $|\beta-\beta_0|\le C_0/\log K$, with the nuisance at $\tremz$,
+$\int_{|\omega|\le K}(f_{\tjet}/f_{\tjetz}-1)^2\ge cQ^{(K)}(\tjet)-C_1$, where $Q^{(K)}$ is defined as $Q_K$ in Assumption~\ref{ass:nlglobal}, but in the coordinates centred at $K$ and with the envelope
+$1+|\log\{(1+|\omega|)/K\}|$ for $\beta$.
+\end{enumerate}
+\end{assumption}
+\noindent Parts~(ii)--(iv) are Assumptions~\ref{ass:G} and~\ref{ass:K}(ii)--(iii) at an arbitrary frequency $K$ instead of $1/h$. Parts~(ii)--(iv) hold for Mat\'ern in every dimension, with $\nu$ in a compact subset of $(0,\infty)$:
+$\log(f_{\tjet}/f_{\tjetz})=(\tau-\tau_0)-2(\beta-\beta_0)\log|\omega|+O(|\omega|^{-2})$ varies on the band by $2|\beta-\beta_0|\log2$ along each ray, giving~(iii); after $\omega=K\xi$, $1$ and $\log(K/|\omega|)$ are fixed
+linearly independent functions on the unit ball, giving~(ii) for $d\le3$; in $d=4$ the score of the range has normalised correlation $O((\log K)^{-1/2})$ with them, giving~(ii). For~(iv) with $d\le3$, where the range is a nuisance held at $\tremz$, the decomposition below with $a=a_0$ gives $\ell=(\tau^{\mathrm c}-\tau^{\mathrm c}_0)+(\beta-\beta_0)L_{a_0}$ exactly, and the part of the argument below concerning $1$ and $L_{a_0}$ gives~(iv). For $d\ge5$, (ii) needs the linear independence of $1$, $\log(1/|\xi|)$ and $|\xi|^{-2}$ on the unit ball, which holds since their orders of singularity at $\xi=0$ differ (as in the proof of Theorem~\ref{thm:gammaS}(b)); $|\xi|^{-2}$ is square integrable there exactly when $d\ge5$. For~(iv) with $d\ge4$, the range $a=\alpha^2$ is a jet coordinate. Since $\log f_{\tjet}=\tau-\beta\log(a+|\omega|^2)$, exactly
+$\ell:=\log(f_{\tjet}/f_{\tjetz})=(\tau^{\mathrm c}-\tau^{\mathrm c}_0)+(\beta-\beta_0)L_a-\beta_0(a-a_0)\bar B$, with $L_a(\omega)=-\log\{(a+|\omega|^2)/K^2\}$, $\bar B=\int_0^1(a_t+|\omega|^2)^{-1}dt$ and
+$a_t=a_0+t(a-a_0)$. On $\{|\omega|\le K\}$, $|L_a|\le C\log K$, so on the near region $\ell$ is bounded and $(f_{\tjet}/f_{\tjetz}-1)^2\ge c\ell^2$. In $L^2(\{|\omega|\le K\})$,
+uniformly in $a$ in its compact set, $\|1\|^2\asymp\|L_a\|^2\asymp K^d$ and $\|\bar B\|^2\asymp\int_{|\omega|\le K}(1+|\omega|)^{-4}$, of order $\log K$ for $d=4$ and $K^{d-4}$ for $d\ge5$.
+For $d=4$, $\langle\bar B,1\rangle$ and $\langle\bar B,L_a\rangle$ are $O(K^2)$, so the normalised correlations of $\bar B$ with $1$ and $L_a$ are $O((\log K)^{-1/2})$, while after $\omega=K\xi$ the
+normalised $1$ and $L_a$ converge to $1$ and $2\log(1/|\xi|)$, linearly independent on the unit ball. For $d\ge5$, after $\omega=K\xi$ the normalised $1$, $L_a$ and $\bar B$ converge, uniformly in $a$, to $1$, $2\log(1/|\xi|)$ and a multiple of $|\xi|^{-2}$, linearly independent as above. In both cases the normalised Gram matrix of $1$, $L_a$ and $\bar B$ has eigenvalues bounded away from zero for
+large $K$, so $\int_{|\omega|\le K}\ell^2\ge c\{K^d(\tau^{\mathrm c}-\tau^{\mathrm c}_0)^2+K^d(\beta-\beta_0)^2+\beta_0^2\|\bar B\|^2(a-a_0)^2\}\ge cQ^{(K)}(\tjet)$, which gives~(iv).
+
+\begin{proposition}[Unknown smoothness with noise]\label{prop:nlbeta}
+Let Assumption~\ref{ass:nlbeta} hold, and let $T_n$ satisfy the hypothesis of Proposition~\ref{prop:nlorders} or Assumption~\ref{ass:nlregular} (in the latter case with $2m+2+d>2(\beta_++1)$ for its degree $m$, as Lemma~\ref{lem:nlsparse}(a) requires). Then, in centred coordinates:
+\begin{enumerate}[label=(\alph*)]
+\item Assumption~\ref{ass:infoeps} holds, with $\Delta_{n,\tau^{\mathrm c}\tau^{\mathrm c}}^{-2}$ and $\Delta_{n,\beta\beta}^{-2}$ both of order $N_n^d$;
+\item the conclusions of Theorem~\ref{M-thm:efficiency}(a), and of its part~(b) on the one-step estimator, hold, with the local asymptotic normality for $\tjetc$ and $\sigma_\epsilon^2$ with $\Gamma_n$ and the stability in the nuisance on which they rest (Theorem~\ref{thm:lk-main}(a), (c1)--(c3)); in particular the
+one-step estimator is efficient;
+\item every maximiser of the likelihood over $\Theta\times H_1\times S$ satisfies $\Delta_n^{-1}(\htjetu{\mathrm c,\epsilon}-\tjetus{\mathrm c,\epsilon}{0})=\Gamma_n^{-1}Z_n(\tremz)+o_P(1)$; moreover, with probability tending to one,
+for every $C_0\ge2$ the log-likelihood ratio is at most $-cN_n^d(\log n)^{-C}$ at every parameter with $|\beta-\beta_0|\ge C_0/\Lsc $.
+\end{enumerate}
+\end{proposition}
+
+\noindent\emph{Proof of (a).} In Section~\ref{F-sec:nuggetbeta} of the complete supplement.
+
+
+\noindent\emph{Proof of (b) and of the near region in (c).} In Section~\ref{F-sec:nuggetbeta} of the complete supplement.
+
+
+\noindent\emph{Proof of the far region in (c).} In Section~\ref{F-sec:nuggetbeta} of the complete supplement.
+

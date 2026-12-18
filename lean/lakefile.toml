@@ -1,0 +1,35 @@
+name = "GaussianLean"
+defaultTargets = ["GaussianLean", "MLEJets", "AsymptoticStats"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "master"
+
+# General library: topic folders under GaussianLean/; the flat GaussianLean/*.lean files are deprecated re-export shims
+# for the old module names, listed in DEPRECATED.md. No module of GaussianLean or AsymptoticStats imports a paper library.
+[[lean_lib]]
+name = "GaussianLean"
+allowNonModules = true
+globs = ["GaussianLean.*"]
+
+# Asymptotic statistics (weak convergence, CLT for Gaussian quadratic forms, Le Cam theory).
+[[lean_lib]]
+name = "AsymptoticStats"
+allowNonModules = true
+globs = ["AsymptoticStats.*"]
+
+# Paper-specific libraries (formalizations of one paper's statements), importing the general modules.
+[[lean_lib]]
+name = "MLEJets"
+allowNonModules = true
+srcDir = "papers/mlejets"
+globs = ["MLEJets.*"]
+
+# The modules of the companion paper's library (Castruccio 2026, arXiv:2612.10006) that the MLE-jets formalisation imports.
+# Only these modules are included in this repository; they are built as dependencies of MLEJets.
+[[lean_lib]]
+name = "Microergodic"
+allowNonModules = true
+srcDir = "papers/microergodic"
+globs = ["Microergodic.*"]

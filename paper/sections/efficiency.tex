@@ -1,0 +1,28 @@
+\section{Efficiency of maximum likelihood}\label{sec:efficiency}
+Theorem~\ref{thm:efficiency} below gives, for the setting of Section~\ref{sec:setting}, the smallest asymptotic variance that any estimator can achieve, which estimators can achieve it, and shows that maximum likelihood is one of them. The Fisher information $I_n$ about $\tjet$ at the truth measures how much the data tell us about each jet term. If the other coordinates were known, the smallest asymptotic variance for a coordinate $a$ would be $1/(I_n)_{aa}$. For example, information $n/2$ about $\tau$ means a standard error of $(2/n)^{1/2}$. When the other coordinates are estimated too, it is the larger $(I_n^{-1})_{aa}$: the more one estimates, the less precise each estimate. Because the jet terms are learned at different rates, the theorem rescales each one by its own scale:
+$\Delta_n=\diag(I_n)^{-1/2}$ holds these scales, and $\Gamma_n=\Delta_nI_n\Delta_n$, a matrix with unit diagonal, is the \emph{normalised Fisher information}. Its off-diagonal entries are the asymptotic correlations between the scores of the jet terms, which determine the correlations between their estimates.
+
+With measurement error, the noise variance is added to $\tjet$ (Section~\ref{sec:part2}). The nuisance is restricted to a closed and bounded set of values that contains its true value. The theorem holds under regularity conditions on the model, stated precisely in Section~\ref{S-sec:lk-mainthm} of the Supplementary Material: \emph{local} conditions, on the behaviour of the likelihood within a few standard errors of the truth, and \emph{global} ones, requiring that parameter values far from the truth fit the data clearly worse. Parts~(a) and~(b) of the theorem use only the local conditions, and part~(c) the global ones as well. They are weaker than the conditions of Section~\ref{sec:setting}: Sections~\ref{sec:partI} and~\ref{sec:part2} show that Theorem~\ref{thm:efficiency} applies under the conditions of Section~\ref{sec:setting}.
+
+\begin{theorem}[Efficiency]\label{thm:efficiency}
+Recall that $\Gamma_n$ is the normalised Fisher information, and suppose that it converges to a nonsingular matrix $\Gamma$.
+\begin{enumerate}[label=(\alph*),ref=\thetheorem(\alph*),itemsep=0pt]
+\item \emph{The Fisher information sets the limit.} Over true values within a few standard errors of $\tjetz$, the worst-case mean squared error (or any similar risk) of any combination of jet-term estimators is asymptotically at least that given by the inverse Fisher information $I_n^{-1}$.
+\item \emph{A pilot estimate plus one scoring step attains it.} Let the pilot estimate $\ttjet$ be any estimator that falls within a few standard errors of the truth in each jet term, and fix the nuisance at any value $\tremu{*}$, not necessarily the true one. Then the
+one-step estimator $\htjet=\ttjet+I_n(\ttjet,\tremu{*})^{-1}\nabla_{\tjet}\ell_n(\ttjet,\tremu{*})$, with $\ell_n$ the log-likelihood, is \emph{efficient}:
+\begin{equation}\label{eq:clt}
+\Delta_n^{-1}(\htjet-\tjetz)\to\mathcal N(0,\Gamma^{-1})\ \text{in distribution}\quad\Longrightarrow\quad\htjet\approx\mathcal N(\tjetz,I_n^{-1}),
+\end{equation}
+which attains the bound of~(a). Standard errors from the Fisher information at the estimate are asymptotically correct, so the confidence intervals have the nominal coverage.
+\item \emph{Maximum likelihood attains it.} Maximum likelihood is efficient, that is, satisfies~\eqref{eq:clt}, with the nuisance fixed or estimated jointly.
+Efficiency is retained also in the case of an unknown mean that is linear in known covariates, by the restricted (REML) and profile maximum likelihood estimators of $\tjet$.
+\end{enumerate}
+\end{theorem}
+\noindent\emph{Proof.} Sections~\ref{S-sec:outline-thm1} and~\ref{S-sec:toollik} of the Supplementary Material.
+
+\paragraph{Which estimator to use} Part~(b) gives a cheap efficient estimator from any pilot estimate at the optimal rate. Without
+measurement error and on a regular grid, the spectral moment estimator of \citet{Castruccio2026} is one of them, and one scoring step from it
+is efficient (Theorem~\ref{thm:main2}); off the grid its quadrature version converges more slowly in general (Corollary~\ref{S-cor:quad}). With measurement
+error no spectral moment estimator of this kind is available, and one has to use maximum likelihood (part~(c)), which is more costly to compute for many observations.
+
+\noindent With the smoothness unknown, parts~(a) and~(b) still apply. Part~(c) needs an extra step: a wrong smoothness changes the spectral density at every frequency, by a factor that grows without bound, so one must first show that the maximiser lands near the true smoothness. Sections~\ref{sec:partI} and~\ref{sec:part2} show this on grids and on designs whose points are evenly spread. The same conclusions hold for Bayesian inference: with any reasonable prior, the posterior is asymptotically normal, centred at an efficient estimator (Section~\ref{S-sec:toollik}).

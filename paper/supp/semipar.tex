@@ -1,0 +1,120 @@
+\section{Only the jet needs to be modelled}\label{sec:semipar}
+This section proves Corollary~\ref{thm:semipar}. The true spectral density and the working family are embedded in one parametric family in which the deviation of the truth from the family is a
+nuisance parameter of order $\gamma'>d/2$ (Lemma~\ref{lem:semiaug}). Parts~(c) and~(d) of the likelihood theorem (Theorem~\ref{thm:lk-main}) then apply with the nuisance maximised over a set $H_1$ (the
+working family) that does not contain the true nuisance value, which is why they are stated for a general $H_1$; part~(f) gives the posterior.
+
+\paragraph{Setting} Let $\{f_{\tjet,\trem}\}$ be the working family, with jet coordinates $\tjet$ and nuisance $\trem\in H$, and let the data have spectral density
+\[
+f_\star=f_{\tjetz,\tremz}(1+h_\star),\qquad |h_\star|\le Cw_{\gamma'},\quad|\nabla_\omega h_\star|\le Cw_{\gamma'}w_1,\quad1+h_\star\ge c,\qquad\gamma'>d/2,
+\]
+for some $\tjetz$ in the interior of $\Theta$ and $\tremz\in H$. ($\tjetz$ is then unique: if $f_{\tjets{1},\trems{1}}(1+h_1)=f_\star$ with $h_1$ of the same kind, the laws of the data under $f_{\tjets{1},\tremz}(1+h_\star)$ and
+$f_\star$ have bounded Kullback--Leibler divergence, since their spectral ratio is $1+O(w_{\gamma'})$ and $\int w_{\gamma'}^2<\infty$ (Lemmas~\ref{lem:tr-kl} and~\ref{lem:gdhs}), while identifiability of the model
+$\tjet\mapsto f_{\tjet,\tremz}(1+h_\star)$ makes this divergence at least $c|\Delta_n^{-1}(\tjets{1}-\tjetz)|^2-C\to\infty$ unless $\tjets{1}=\tjetz$. The identifiability used is, in each branch of
+Corollary~\ref{thm:semipar}: Assumption~\ref{ass:ident} for this model in the conditional setting of Section~\ref{M-sec:part1}, Assumption~\ref{ass:identeps} for this model with measurement error, and on grids the spectral-ratio
+conditions, which transfer from the working family as shown in~(c) below.) For $t\in[0,1]$ put $f_{\tjet,\trem,t}=f_{\tjet,\trem}(1+th_\star)$, a parametric family with jet coordinates $\tjet$ and nuisance
+$(\trem,t)\in H\times[0,1]$; the truth is $(\tjetz,\tremz,1)$, and the working family is the slice $t=0$.
+
+
+\paragraph{The corollary} The main text summarises it in words (Section~\ref{M-sec:part1cons}).
+\begin{corollary}[Only the jet needs to be modelled]\label{thm:semipar}
+Suppose that the working family satisfies the hypotheses of Theorem~\ref{M-thm:main1}(b), with Assumption~\ref{ass:info} for the model $\tjet\mapsto f_{\tjet,\tremz}(1+h_\star)$ at the truth (its other nuisance values then follow) and Assumption~\ref{ass:ident}
+for that model; or those of Theorem~\ref{M-thm:part2}(b), with Assumption~\ref{ass:identeps} for the model $\tjet\mapsto f_{\tjet,\tremz}(1+h_\star)$; or those of the first part of Theorem~\ref{M-thm:part2}(a)(iii), of Theorem~\ref{M-thm:part2}(c), or of
+Theorem~\ref{M-thm:main1}(b) on grids or Theorem~\ref{thm:globalmle}, which transfer automatically. Then, under $f_\star$:
+\begin{enumerate}[label=(\alph*)]
+\item the model is locally asymptotically normal in $\tjet$ with the same $\Delta_n$ and, to first order, the same $\Gamma_n$ as the working family at $(\tjetz,\tremz)$;
+\item the local asymptotic minimax bound for $\tjet$ in the model with $h_\star$ known is $\Gamma_n^{-1}$ on the scale $\Delta_n$ (in the sense of Theorem~\ref{M-thm:efficiency}(a)), and it is attained by estimators that do not use $h_\star$ (part~(c)), so
+knowing the spectral density beyond the jet does not help;
+\item the maximum likelihood estimator of the working family, with the nuisance fixed at any $\tremu{*}\in H$ or maximised over $H$, the one-step estimator, and, with the smoothness known and under the conditions of
+Corollary~\ref{thm:bvm}, the posterior distribution of the working family, all behave as if the working family were correct. For example,
+$\Delta_n^{-1}(\htjet-\tjetz)\Rightarrow\mathcal N(0,\Gamma^{-1})$ along every subsequence on which $\Gamma_n\to\Gamma$.
+\end{enumerate}
+\end{corollary}
+\noindent\emph{Proof.} Below: the deviation $h_\star$ is treated as a nuisance parameter of relative order $\gamma'>d/2$, which by Theorem~\ref{M-thm:efficiency}(a) does not matter.
+
+\noindent For the Mat\'ern family with $\nu$ known and $d\le3$, the jet is the microergodic parameter alone, and Corollary~\ref{thm:semipar} says that its Mat\'ern maximum likelihood
+estimate is efficient for every stationary field whose spectral density is $C_\nu\phi(1+|\omega|^2)^{-\beta}(1+h_\star)$ with $h_\star$ as above, Mat\'ern or not. The condition $\gamma'>d/2$ cannot be
+weakened: a deviation of relative order $\gamma\le d/2$ changes the jet, and then, for some such deviations, the score of the working family has a mean that does not vanish on the scale
+$\Delta_n$ (Proposition~\ref{prop:nuisbias}(b)).
+
+
+\begin{lemma}\label{lem:semiaug}
+If the working family satisfies Assumptions~\ref{ass:ellip} and~\ref{ass:scorebounds} with nuisance order $\gamma'$, so does the augmented family, with nuisance $(\trem,t)$ and the same jet coordinates, uniformly on
+$\Theta'\times H'\times(-\delta,1+\delta)$ for small $\delta$. Its jet score symbols do not depend on $t$, and the log-likelihood ratio of two parameters with the same $t$ has the same spectral ratio
+$f_{\tjet,\trem}/f_{\tjet',\tremp}$ as in the working family.
+\end{lemma}
+\begin{proof}
+$\log f_{\tjet,\trem,t}=\log f_{\tjet,\trem}+\log(1+th_\star)$. For $t\in[0,1]$, $1+th_\star=(1-t)+t(1+h_\star)\ge\min\{1,c\}$, and for $t\in(-\delta,1+\delta)$ it is at least $\min\{1,c\}-\delta C$, so power-law decay holds for small
+$\delta$; the open interval is needed because the nuisance set must lie in an open convex set on which the assumptions hold. $\partial_t\log f=h_\star/(1+th_\star)$ and $\partial_t^2\log f=-h_\star^2/(1+th_\star)^2$ are bounded by
+$Cw_{\gamma'}$, with $\omega$-gradients smaller by $w_1$; the mixed derivatives in $(\tjet,t)$ and in $(\trem,t)$ vanish. The other bounds are those of the working family.
+The same pointwise computation, with $\nabla_\omega\partial_a[f_{\tjet,\trem}(1+th_\star)]=(\nabla_\omega\partial_af_{\tjet,\trem})(1+th_\star)+t\,\partial_af_{\tjet,\trem}\nabla_\omega h_\star$ and the same for second derivatives, shows that
+the grid Assumptions~\ref{ass:A}--\ref{ass:B} (resp.~\ref{ass:E}--\ref{ass:F}), \ref{ass:H}(i), the derivative bounds of Assumption~\ref{ass:J} and Assumption~\ref{ass:K}(i) hold for the augmented family whenever they hold for the working family, with
+the nuisance $(\trem,t)$ of order $\gamma'$; so does Assumption~\ref{ass:nlbeta}(i), since $1+th_\star\in[c,C]$ and $|\nabla_\omega\log(1+th_\star)|\le Cw_{\gamma'}w_1\le C(1+|\omega|)^{-1}$.
+\end{proof}
+
+\begin{proof}[Verification of the hypotheses of Theorem~\ref{thm:lk-main}]
+With nuisance set $H\times[0,1]$ (compact and convex, with nonempty interior when $H$ has; it contains the truth $(\tremz,1)$ and the slice $H\times\{0\}$) and base
+point $(\tjetz,\tremz,1)$, the hypotheses of Section~\ref{sec:lk-hyp} hold for the augmented family: in the conditional setting of Section~\ref{M-sec:part1} by Lemma~\ref{lem:semiaug} and Lemma~\ref{pa-lem:verify}, whose
+inputs are Assumption~\ref{ass:info} for the model $\tjet\mapsto f_{\tjet,\tremz}(1+h_\star)$ at the truth and Assumption~\ref{ass:ident} for that model; with measurement error by the verification of
+Section~\ref{sec:nuggetlan} under the corresponding assumptions, with Assumption~\ref{ass:infoeps} at $(\tremz,1)$ derived below from the same assumption for the working family at $\tremz$; on grids by the verification in the proofs of Theorems~\ref{thm:jointmle} and~\ref{thm:jointbeta}, with~(K) transferred in~(c) below. Only the
+eigenvalue condition at the truth is an input: at the other nuisance values $(\trem,t)$ it follows from Theorem~\ref{thm:lk-main}(c1), which is why Corollary~\ref{thm:semipar} requires
+Assumption~\ref{ass:info} only at the truth (on grids, Theorem~\ref{thm:nuislan}(a), applied to the augmented family with reference nuisance $(\tremz,0)$, gives Assumption~\ref{ass:C} (resp.~\ref{ass:G}) at the true nuisance $(\tremz,1)$ from the same assumption for the working family at $\tremz$).
+
+\emph{Assumption~\ref{ass:infoeps} at the truth, with measurement error.} Apply Theorem~\ref{thm:lk-main}(c1) to the augmented family, in the parameter $\tjetu{\epsilon}$, with base point
+$(\tjetus{\epsilon}{0},\tremz,0)$, $\Delta_n=\diag(I_n)^{-1/2}$ with $I_n$ the information of the working family at $(\tjetus{\epsilon}{0},\tremz)$, and nuisance value $(\tremz,1)$. Its inputs are:
+\begin{enumerate}[label=(\roman*)]
+\item the local hypotheses at $(\tremz,0)$: at $t=0$ the augmented family is the working family, so these are verified in Section~\ref{sec:nuggetlan} under the hypotheses of Theorem~\ref{M-thm:part2}(b), Assumption~\ref{ass:infoeps} at $\tremz$ included;
+\item (F5): Lemma~\ref{lem:gdhs}(b), as in Section~\ref{sec:nuggetlan};
+\item the spectral bound for $I+E_{0,(\tremz,1)}$ on $V$: in the representation at $(\tremz,0)$, $r_{0,(\tremz,1)}=f_{\tjetz,\tremz}(1+h_\star)/f_{\tjetz,\tremz}-1=h_\star$ with no noise part, and $1+h_\star\in[c,C]$ ($1+h_\star\ge c$ and $|h_\star|\le Cw_{\gamma'}\le C$), which gives it (the spectrum of $I+E$ on $V$ lies in the range of $1+R$);
+\item the first-order bounds of (N) along the segment $\{(\tremz,t):t\in[0,1]\}$: $\partial_tr_{0,(\tremz,t)}=h_\star$ and $\partial_t\partial_{u_a}r_{0,(\tremz,t)}=\Delta_{n,aa}(\partial_a\log f_{\tjetz,\tremz})h_\star$, bounded by $Cw'$ and $M_aw'$ with $w'=w_{\gamma'}$ by Lemma~\ref{lem:semiaug}
+(the mixed derivatives of $\log f$ in $(\tjet,t)$ vanish), and $t$ does not act on the noise;
+\item (B) at $(\tremz,1)$: by Lemma~\ref{lem:semiaug}, $f_{\tjetz,\tremz}(1+h_\star)$ satisfies Assumptions~\ref{ass:ellip} and~\ref{ass:scorebounds} with the same constants, so the verification of (B) in Section~\ref{sec:nuggetlan} applies with the same $\Delta_n$.
+\end{enumerate}
+None of these uses the eigenvalue condition at $(\tremz,1)$: (B) excludes it, and the verification of (F4) in Section~\ref{sec:nuggetlan} uses only the lower bounds on the diagonal of the information at the base point, which define the shared $\Delta_n$; so the argument is not circular.
+By (c1), $\Gamma_n(\tremz,1)-\Gamma_n\to0$, with $\Gamma_n(\tremz,1)=\Delta_nI_n(\tremz,1)\Delta_n$ and the same $\Delta_n$. As $\Gamma_n=\Delta_nI_n\Delta_n$ has unit diagonal, $I_n(\tremz,1)_{aa}=I_{n,aa}\{1+o(1)\}$ for every coordinate, so
+$I_n(\tremz,1)_{aa}\ge\frac c2\int_{|\omega|\le N_n}m_a^2\,d\omega$ and $I_n(\tremz,1)_{\epsilon\epsilon}\ge\frac c2n$ for large $n$; and $\diag\{I_n(\tremz,1)\}^{-1/2}=\Delta_n\{1+o(1)\}$, so the normalised information at $(\tremz,1)$ is
+$\Gamma_n+o(1)$, with smallest eigenvalue at least $c/2$. This is Assumption~\ref{ass:infoeps} at $(\tremz,1)$.
+\end{proof}
+\paragraph{Proof of Corollary~\ref{thm:semipar}}
+(a) By Theorem~\ref{thm:lk-main}(c1)--(c2), $\Gamma_n$ and the normalised score at $(\tjetz,\trem,t)$ do not depend, to first order, on $(\trem,t)$: the score of the working family at $(\tjetz,\tremu{*})$, which is the score
+of the augmented family at $(\tjetz,\tremu{*},0)$, differs by $o_P(1)$ under the truth from the score $Z_n^\star$ of the model $\tjet\mapsto f_{\tjet,\tremz}(1+h_\star)$ at $\tjetz$, and the two normalised informations differ
+by $o(1)$; local asymptotic normality is Theorem~\ref{thm:lk-main}(a).
+
+(b) The model $\tjet\mapsto f_{\tjet,\tremz}(1+h_\star)$, with $h_\star$ and $\tremz$ known, is locally asymptotically normal with $\Delta_n$ and $\Gamma_n$ by~(a), so its local asymptotic minimax bound for $\tjet$ is
+$\Gamma_n^{-1}$ on the scale $\Delta_n$ (along subsequences on which $\Gamma_n$ converges, Theorem~\ref{thm:lk-main}(a)); any larger model through the truth that contains it (with $\trem$ or $h_\star$ unknown) has a bound at least
+as large. Part~(c) shows that this bound is attained, at each fixed truth $f_\star$ of the kind considered, by estimators that do not use $h_\star$. This is what Corollary~\ref{thm:semipar}(b) states. We do not claim
+more: to conclude that $\Gamma_n^{-1}$ is the bound for regular estimators in the semiparametric model in which $h_\star$ is unknown, one would also need the expansion of~(c) uniformly along local sequences of perturbations
+of $h_\star$, which we do not prove.
+
+(c) The maximum likelihood estimator in the working family with the nuisance fixed at $\tremu{*}$, or maximised over $H$, is the maximiser of the augmented likelihood over $\Theta\times H_1$ with
+$H_1=\{(\tremu{*},0)\}$ or $H_1=H\times\{0\}$, which does not contain the true nuisance $(\tremz,1)$. Theorem~\ref{thm:lk-main}(d1) allows this (its proof compares a maximiser with $L_n(0,\trems{1})$ for a fixed $\trems{1}\in H_1$,
+which is $O_P(1)$ by contiguity, (c3)), and gives $\Delta_n^{-1}(\htjet-\tjetz)=\Gamma_n^{-1}Z_n^\star+o_P(1)$; along a subsequence on which $\Gamma_n\to\Gamma$, $Z_n^\star\Rightarrow\mathcal N(0,\Gamma)$. For the one-step
+estimator, Theorem~\ref{thm:lk-main}(b) applies with the nuisance held at $(\tremu{*},0)$. For the posterior, Theorem~\ref{thm:lk-main}(f) applies with $\pi_H$ the image of the nuisance prior on $H\times\{0\}$.
+
+The identifiability (K) at the true nuisance is a statement about the model $\tjet\mapsto f_{\tjet,\tremz}(1+h_\star)$, whose spectral ratios are those of the working family (Lemma~\ref{lem:semiaug}); so it transfers
+when it is stated through spectral ratios: Assumption~\ref{ass:nlglobal} (unfolded ratios) transfers exactly, and Assumption~\ref{ass:global} on grids up to a relative error in the folded ratio that is small in
+$L^2(C_h)$. Indeed, for $\omega\in C_h$ write $\omega_q=\omega+2\pi q/h$ and $p^{\tjet}_q=f_{\tjet,\tremz}(\omega_q)/f_{\tjet,\tremz,h}(\omega)$. The folded density of $f_{\tjet,\tremz}(1+h_\star)$ is $f_{\tjet,\tremz,h}(1+a_{\tjet})$
+with $a_{\tjet}=\sum_qp^{\tjet}_qh_\star(\omega_q)$, and $a_{\tjet}-h_\star(\omega)=\sum_{q\ne0}p^{\tjet}_q\{h_\star(\omega_q)-h_\star(\omega)\}$. By power-law decay, $p^{\tjet}_q\le C(1+|\omega|)^{2\beta}|\omega_q|^{-2\beta}$ with $|\omega_q|\ge c|q|/h$
+for $q\ne0$, so $\sum_{q\ne0}p^{\tjet}_q\le C\{h(1+|\omega|)\}^{2\beta}$; and $|h_\star(\omega_q)|\le Ch^{\gamma'}\le C(1+|\omega|)^{-\gamma'}$, $|h_\star(\omega)|\le C(1+|\omega|)^{-\gamma'}$. Hence
+$|a_{\tjet}-h_\star(\omega)|\le Ch^{2\beta}(1+|\omega|)^{2\beta-\gamma'}$ uniformly in $\tjet$, bounded on $C_h$. The folded ratio of the model is that of the working family times
+$(1+a_{\tjet})/(1+a_{\tjetz})=1+e_{\tjet}$ with $|e_{\tjet}|\le Ch^{2\beta}(1+|\omega|)^{2\beta-\gamma'}$, and
+\[
+\int_{C_h}e_{\tjet}^2\le Ch^{4\beta}\int_{|\omega|\le C/h}(1+|\omega|)^{4\beta-2\gamma'}d\omega\le C\max\{h^{2\gamma'-d},\,h^{4\beta}\log(1/h)\}\to0,
+\]
+since $\gamma'>d/2$. As the working ratio is bounded on the relevant set, $\int_{C_h}(\text{ratio}\cdot(1+e_{\tjet})-1)^2\ge\frac12\int_{C_h}(\text{ratio}-1)^2-C\int_{C_h}e_{\tjet}^2$, so the lower bound transfers. The same estimate, with $p^{\tjet}_q$ bounded through the power-law decay at the smoothness of $\tjet$ (so that $2\beta$ is replaced by the smoothness of $\tjet$, which is within $C_0/\log(1/h)$ of $\beta_0$), transfers the centred near-region inequality of Assumption~\ref{ass:K}(iii).
+Assumptions~\ref{ass:ident} and~\ref{ass:identeps}, which are statements about the laws of the data, are assumed for the model $\tjet\mapsto f_{\tjet,\tremz}(1+h_\star)$ in Corollary~\ref{thm:semipar}.
+
+\emph{Unknown smoothness.} On grids (Theorem~\ref{thm:globalmle}) and with measurement error (Theorem~\ref{M-thm:part2}(c)), Theorem~\ref{thm:far-U}(b), in setting~(a) or~(c), applies to the augmented family
+with nuisance set $H\times[0,1]$ and $H_1=\{(\tremu{*},0)\}$ or $H\times\{0\}$. (U1) is a near-region verification for the augmented family, for which Lemma~\ref{lem:semiaug}
+supplies Assumption~\ref{ass:nlbeta}(i) and, on grids, Assumptions~\ref{ass:K}(i) and~\ref{ass:F}. With measurement error, it is the truncated verification of (F1)--(F5), (E), (N), (B) and the truncated~(K) in the proof of
+Proposition~\ref{prop:nlbeta}(b) and of the near region in~(c), applied to the augmented family with nuisance $(\trem,t)$ (Theorem~\ref{thm:lk-verify}, truncated case, needs only these bounds; (K) is at the nuisance
+$(\tremz,1)$, where Assumption~\ref{ass:nlbeta}(iv) for the model $\tjet\mapsto f_{\tjet,\tremz}(1+h_\star)$ holds by Lemma~\ref{lem:semiaug}, see below). On grids, it is Lemma~\ref{lem:pc-near} for the model
+$\tjet\mapsto f_{\tjet,\tremz}(1+h_\star)$ together with Lemma~\ref{lem:pc-nuis} for the augmented family, with $\mathcal U=\mathcal U_n$ and $K=H\times[0,1]$, as in the proof of Theorem~\ref{thm:jointbeta}. For (U2), the bounds at the beginning of Section~\ref{sec:far-brackets} hold for the augmented family ($|\partial_t\log f|\le C$), and the band condition transfers: on
+grids, $|\log f_{\tjet,\trem,t,h}-\log f_{\tjet,\trem,h}|\le Ch^{\gamma'}$ on $B_h$, because every alias of a point of $B_h$ has modulus at least $c/h$, so the remark after Corollary~\ref{cor:far} applies; with measurement
+error, $\log(1+th_\star)=O(K^{-\gamma'})$ on the band of Assumption~\ref{ass:nlbeta}(iii), and $|\min\{x^2,1\}-\min\{y^2,1\}|\le2|x-y|$, so the left side of Assumption~\ref{ass:nlbeta}(iii) changes by $O(K^{-\gamma'})=o((\log K)^{-2})$, negligible against $c\min\{(\beta-\beta_0)^2,1\}\ge c(\log K)^{-2}$; Assumption~\ref{ass:nlbeta}(ii) and~(iv) hold for the model $\tjet\mapsto f_{\tjet,\tremz}(1+h_\star)$ because its score symbols in $\tjet$ and its spectral ratios $f_{\tjet,\tremz}/f_{\tjetz,\tremz}$ are those of the working family (Lemma~\ref{lem:semiaug}). The comparison point is $(\tjetz,\tremu{*},0)$, at which $L_n=O_P(1)$ by contiguity (Theorem~\ref{thm:lk-main}(c3)), as in the proof of Theorem~\ref{thm:far-U}(a).\hfill$\square$
+
+\paragraph{Remarks} (i) The condition $\gamma'>d/2$ is sharp for this conclusion: a deviation of relative order $\gamma\le d/2$ changes the jet, and the maximum likelihood estimator of the working family can
+have a score whose mean does not vanish at the scale $\Delta_n$: on grids, for the leading coefficient, by the formula of Proposition~\ref{prop:nuisbias}(b), whose proof does not use $\gamma'>d/2$, the mean is of
+exact order $h^{\gamma-d/2}$ for a deviation $h_\star$ of constant sign with $|h_\star|\asymp(1+|\omega|)^{-\gamma}$ at high frequencies that is not in the span of the jet score symbols (otherwise it is absorbed into
+$\tjetz$); for the maximum likelihood estimator of the leading coefficient with everything else fixed, this is a bias of that order. (ii) Spectral densities with regularly varying tails,
+$f_\star(\omega)=|\omega|^{-2\beta}\ell(|\omega|)\{1+o(1)\}$ with $\ell$ slowly varying, are outside Assumption~\ref{ass:ellip} unless $\ell$ is asymptotically constant; we expect the theory to extend with rates
+multiplied by powers of $\ell(N)$ at the relevant frequency $N$, but do not pursue this.

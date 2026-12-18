@@ -1,0 +1,53 @@
+\section{Only the jet needs to be modelled}\label{sec:semipar}
+This section proves Corollary~\ref{thm:semipar}. The true spectral density and the working family are embedded in one parametric family in which the deviation of the truth from the family is a
+nuisance parameter of order $\gamma'>d/2$ (Lemma~\ref{lem:semiaug}). Parts~(c) and~(d) of the likelihood theorem (Theorem~\ref{thm:lk-main}) then apply with the nuisance maximised over a set $H_1$ (the
+working family) that does not contain the true nuisance value, which is why they are stated for a general $H_1$; part~(f) gives the posterior.
+
+\paragraph{Setting} Let $\{f_{\tjet,\trem}\}$ be the working family, with jet coordinates $\tjet$ and nuisance $\trem\in H$, and let the data have spectral density
+\[
+f_\star=f_{\tjetz,\tremz}(1+h_\star),\qquad |h_\star|\le Cw_{\gamma'},\quad|\nabla_\omega h_\star|\le Cw_{\gamma'}w_1,\quad1+h_\star\ge c,\qquad\gamma'>d/2,
+\]
+for some $\tjetz$ in the interior of $\Theta$ and $\tremz\in H$. ($\tjetz$ is then unique: if $f_{\tjets{1},\trems{1}}(1+h_1)=f_\star$ with $h_1$ of the same kind, the laws of the data under $f_{\tjets{1},\tremz}(1+h_\star)$ and
+$f_\star$ have bounded Kullback--Leibler divergence, since their spectral ratio is $1+O(w_{\gamma'})$ and $\int w_{\gamma'}^2<\infty$ (Lemmas~\ref{lem:tr-kl} and~\ref{lem:gdhs}), while identifiability of the model
+$\tjet\mapsto f_{\tjet,\tremz}(1+h_\star)$ makes this divergence at least $c|\Delta_n^{-1}(\tjets{1}-\tjetz)|^2-C\to\infty$ unless $\tjets{1}=\tjetz$. The identifiability used is, in each branch of
+Corollary~\ref{thm:semipar}: Assumption~\ref{ass:ident} for this model in the conditional setting of Section~\ref{M-sec:part1}, Assumption~\ref{ass:identeps} for this model with measurement error, and on grids the spectral-ratio
+conditions, which transfer from the working family as shown in~(c) below.) For $t\in[0,1]$ put $f_{\tjet,\trem,t}=f_{\tjet,\trem}(1+th_\star)$, a parametric family with jet coordinates $\tjet$ and nuisance
+$(\trem,t)\in H\times[0,1]$; the truth is $(\tjetz,\tremz,1)$, and the working family is the slice $t=0$.
+
+
+\paragraph{The corollary} The main text summarises it in words (Section~\ref{M-sec:part1cons}).
+\begin{corollary}[Only the jet needs to be modelled]\label{thm:semipar}
+Suppose that the working family satisfies the hypotheses of Theorem~\ref{M-thm:main1}(b), with Assumption~\ref{ass:info} for the model $\tjet\mapsto f_{\tjet,\tremz}(1+h_\star)$ at the truth (its other nuisance values then follow) and Assumption~\ref{ass:ident}
+for that model; or those of Theorem~\ref{M-thm:part2}(b), with Assumption~\ref{ass:identeps} for the model $\tjet\mapsto f_{\tjet,\tremz}(1+h_\star)$; or those of the first part of Theorem~\ref{M-thm:part2}(a)(iii), of Theorem~\ref{M-thm:part2}(c), or of
+Theorem~\ref{M-thm:main1}(b) on grids or Theorem~\ref{thm:globalmle}, which transfer automatically. Then, under $f_\star$:
+\begin{enumerate}[label=(\alph*)]
+\item the model is locally asymptotically normal in $\tjet$ with the same $\Delta_n$ and, to first order, the same $\Gamma_n$ as the working family at $(\tjetz,\tremz)$;
+\item the local asymptotic minimax bound for $\tjet$ in the model with $h_\star$ known is $\Gamma_n^{-1}$ on the scale $\Delta_n$ (in the sense of Theorem~\ref{M-thm:efficiency}(a)), and it is attained by estimators that do not use $h_\star$ (part~(c)), so
+knowing the spectral density beyond the jet does not help;
+\item the maximum likelihood estimator of the working family, with the nuisance fixed at any $\tremu{*}\in H$ or maximised over $H$, the one-step estimator, and, with the smoothness known and under the conditions of
+Corollary~\ref{thm:bvm}, the posterior distribution of the working family, all behave as if the working family were correct. For example,
+$\Delta_n^{-1}(\htjet-\tjetz)\Rightarrow\mathcal N(0,\Gamma^{-1})$ along every subsequence on which $\Gamma_n\to\Gamma$.
+\end{enumerate}
+\end{corollary}
+\noindent\emph{Proof.} Below: the deviation $h_\star$ is treated as a nuisance parameter of relative order $\gamma'>d/2$, which by Theorem~\ref{M-thm:efficiency}(a) does not matter.
+
+\noindent For the Mat\'ern family with $\nu$ known and $d\le3$, the jet is the microergodic parameter alone, and Corollary~\ref{thm:semipar} says that its Mat\'ern maximum likelihood
+estimate is efficient for every stationary field whose spectral density is $C_\nu\phi(1+|\omega|^2)^{-\beta}(1+h_\star)$ with $h_\star$ as above, Mat\'ern or not. The condition $\gamma'>d/2$ cannot be
+weakened: a deviation of relative order $\gamma\le d/2$ changes the jet, and then, for some such deviations, the score of the working family has a mean that does not vanish on the scale
+$\Delta_n$ (Proposition~\ref{prop:nuisbias}(b)).
+
+
+\begin{lemma}\label{lem:semiaug}
+If the working family satisfies Assumptions~\ref{ass:ellip} and~\ref{ass:scorebounds} with nuisance order $\gamma'$, so does the augmented family, with nuisance $(\trem,t)$ and the same jet coordinates, uniformly on
+$\Theta'\times H'\times(-\delta,1+\delta)$ for small $\delta$. Its jet score symbols do not depend on $t$, and the log-likelihood ratio of two parameters with the same $t$ has the same spectral ratio
+$f_{\tjet,\trem}/f_{\tjet',\tremp}$ as in the working family.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:semipar} of the complete supplement.
+
+
+\noindent\emph{Verification of the hypotheses of Theorem~\ref{thm:lk-main}.} In Section~\ref{F-sec:semipar} of the complete supplement.
+
+\noindent\emph{Proof of Corollary~\ref{thm:semipar}.} In Section~\ref{F-sec:semipar} of the complete supplement.
+
+\noindent\emph{Remarks.} In Section~\ref{F-sec:semipar} of the complete supplement.
+

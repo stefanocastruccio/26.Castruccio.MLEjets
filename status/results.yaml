@@ -1,0 +1,354 @@
+# Status of every result stated in the main text.
+# status:
+#   proved            - complete proof in the supplement
+#   proved-reduction  - proof by verifying the hypotheses of the abstract likelihood theorem (thm:lk-main) and plugging in
+#   sketch            - argument given at the level of a detailed sketch
+#   conjecture        - stated as a conjecture, with numerical evidence
+# checked: internal record of how the proof was checked (not printed in the supplement).
+# where: S = core supplement (supplement.tex), F = complete supplement (supplement_full.tex).
+# kind: Theorem/Corollary/Proposition as printed; labels: former labels kept on this result (still resolvable).
+results:
+- id: thm:efficiency
+  kind: Theorem
+  name: 'Efficiency (Theorem 1 of the main text): LAN and the Hajek-Le Cam bound, nuisance invariance and contiguity; one-step estimators, information at the estimate and plug-in Wald intervals (nuisance fixed); maximum likelihood with the nuisance fixed or maximised, REML and profile likelihood; restatement of thm:lk-main with norming diag(I_n) to the power -1/2'
+  parts: (a) thm:lk-main(a), (c1)-(c3); (b) thm:lk-main(b), (c4)-(c5) and the Wald argument of S:sec:lk-mainthm; (c) thm:lk-main(d1), (c5), (e); remark thm:lk-main(f), cor:lk-near
+  where:
+  - S:sec:toollik
+  - S:sec:lk-mainthm
+  depends:
+  - thm:lk-main
+  - cor:lk-near
+  - thm:lk-verify
+  status: proved
+  checked: assembled r5, not separately refereed; adversarial proof review 2026-12-10 (5 areas; no errors; one gap closed by restricting cor:closedform(b) to c<1)
+- id: thm:main1(a)
+  kind: Theorem
+  labels:
+  - thm:designs
+  name: 'Any design: information'
+  parts: (i) leading coefficient; (ii) intermediate orders, upper bound and rate; (iii) boundary order, sharp constant; (iv) minimax bound
+  where:
+  - S:sec:designs
+  depends:
+  - gd-thm:bound
+  - gd-lem:christ
+  - gd-lem:bessel
+  - lem:tv-generic
+  - gd-thm:lower
+  - gd-lem:lpr
+  - gd-lem:close
+  - gd-lem:taperc
+  status: proved
+  checked: AI referee (earlier sessions), fixes applied; restructured version refereed (fixes 5cb5608, b1e1a6f)
+- id: thm:main1(b)
+  kind: Theorem
+  labels:
+  - thm:genlan
+  - thm:genmle
+  name: 'Any design: the conditions of Theorem efficiency hold under Assumption info (and, for maximum likelihood, Assumption ident), smoothness known; hence LAN, the efficiency bound, efficient one-step and maximum likelihood estimators and Wald intervals'
+  parts: LAN with Gamma_n and nuisance invariance and contiguity (formerly (b)); one-step, maximum likelihood with the nuisance fixed or joint, information at the estimate and plug-in Wald intervals with the nuisance fixed at eta* (formerly (c)(i)-(iii)); field statements in Corollary cor:field
+  where:
+  - S:sec:gdconditional
+  - S:sec:toollik
+  depends:
+  - thm:efficiency
+  - ass:info
+  - ass:ident
+  - thm:lk-main
+  - thm:lk-verify
+  - thm:lk-field
+  - lem:gdhs
+  - gd-thm:bound
+  - lem:tr-sigma
+  - lem:proj
+  - lem:condexp
+  - lem:mixing
+  - lem:kl-main
+  - prop:kl-ID
+  status: proved-reduction (information at the estimate from thm:lk-main(b),(c1),(c4))
+  checked: former (b) AI referee, fixes applied; restructured version refereed (fixes 5cb5608, b1e1a6f); referee r1 2026-12-10. Former (c) the same, and referee r2 2026-12-10. Merge assembled r5, not separately refereed
+- id: thm:main1(c)
+  kind: Theorem
+  name: 'Any design: unknown smoothness (assembled from Theorem main1(b), Corollary verify(d) and Proposition qumle)'
+  where:
+  - S:sec:gdconditional
+  - S:sec:quasi
+  depends:
+  - thm:main1(b)
+  - cor:verify
+  - prop:quorders
+  - prop:qumle
+  status: proved-reduction (LAN and one-step under Assumption info in centred coordinates; maximum likelihood on quasi-uniform designs with separation under Assumption nlbeta)
+  checked: assembly of refereed results (2026-12-10 restructure); the assembly itself not separately refereed; referee r1 2026-12-10; adversarial proof review 2026-12-10 (5 areas; no errors; one gap closed by restricting cor:closedform(b) to c<1)
+- id: cor:field
+  kind: Corollary
+  name: The field on D and the estimated nuisance (designs dense in D; stated in the supplement)
+  where:
+  - S:sec:gdconditional
+  - S:sec:toollik
+  depends:
+  - thm:lk-field
+  - lem:proj
+  - lem:condexp
+  status: proved-reduction (known smoothness for the estimated nuisance; subsequence form for general designs)
+  checked: as Theorem main1(b)-(c) (AI referee, fixes applied; restructured version refereed, fixes 5cb5608, b1e1a6f); moved without change of content
+- id: thm:main2
+  kind: Theorem
+  labels:
+  - thm:grid
+  name: 'Regular grids: Theorems 1 and 2 apply; (a) Whittle approximation of the Fisher information for every nuisance value, asymptotic variances computable explicitly; (b) one scoring step from the spectral
+    moment estimator; (c) unknown smoothness. Maximum likelihood on grids: Theorem main1(b) (known smoothness) and thm:globalmle (unknown smoothness, stated after the theorem)'
+  where:
+  - S:sec:pc-grids
+  - S:sec:known
+  - S:sec:unknown
+  - S:sec:nuisance
+  - S:sec:globalmle
+  - S:sec:onestep
+  - S:sec:gridglobal
+  - S:sec:proofthm2
+  - S:sec:gdperiodic
+  - S:sec:gdlattice
+  depends:
+  - thm:info
+  - thm:lan
+  - thm:mle
+  - thm:lk-verify
+  - thm:infoS
+  - thm:lanS
+  - prop:quorders
+  - thm:nuislan
+  - thm:jointmle
+  - thm:globalmle
+  - thm:jointbeta
+  - thm:onestep
+  - cor:far
+  - thm:far-U
+  status: proved
+  checked: AI referee (earlier sessions), exact-information numerics (checks/known, checks/unknown, checks/nuisance); restructured version refereed (fixes 5cb5608, b1e1a6f); referee r1 2026-12-10; referee r2 2026-12-10
+- id: cor:verify
+  kind: Corollary
+  name: Designs and models covered (stated in the supplement; summarised in words in the main text)
+  parts: (a) leading and boundary jets on designs without large gaps; (b) periodic designs; (c) grids; (d) quasi-uniform designs, all jets, unknown smoothness and MLE
+  where:
+  - S:sec:verify
+  - S:sec:designslik
+  - S:sec:gdperiodic
+  - S:sec:known
+  - S:sec:quasi
+  depends:
+  - thm:main1(a)
+  - lem:gdkl
+  - prop:far
+  - thm:gdperiodic
+  - thm:main2
+  - lem:quL2
+  - lem:quclose
+  - prop:quorders
+  - prop:quident
+  - prop:qumle
+  status: proved
+  checked: AI referee (earlier sessions) for (a)-(c); AI referee, fixes applied, for (d); exact-information numerics (checks/general); restructured version refereed (fixes 5cb5608, b1e1a6f); referee r1 2026-12-10; referee r2 2026-12-10
+- id: cor:matern
+  kind: Corollary
+  name: Matern model on grids
+  where:
+  - S:sec:proofs-cor
+  status: proved
+  checked: AI referee (earlier sessions); restructured version refereed (fixes 5cb5608, b1e1a6f); referee r2 2026-12-10
+- id: cor:reml
+  kind: Corollary
+  name: Unknown mean (REML and profile likelihood) (stated in the supplement; summarised in words in the main text)
+  where:
+  - S:sec:remlbvm
+  - S:sec:toollik
+  - S:sec:quasi
+  depends:
+  - lem:remlfin
+  - lem:far-contrast
+  - thm:lk-main
+  - thm:main1(b)
+  - thm:main3
+  - prop:qureml
+  - thm:far-U
+  status: proved (known smoothness; unknown smoothness on grids, quasi-uniform designs and with noise)
+  checked: AI referee; known smoothness revised before commit 6700548 (which added the section); unknown smoothness (Proposition~\ref{prop:qureml}) fixes applied in commit 6f2a788; restructured version
+    refereed (fixes 5cb5608, b1e1a6f)
+- id: thm:bvm
+  kind: Corollary
+  name: Bernstein-von Mises (stated in the supplement; summarised in words in the main text)
+  where:
+  - S:sec:remlbvm
+  - S:sec:toollik
+  - S:sec:quasi
+  depends:
+  - thm:lk-main
+  - prop:far
+  - thm:main1(b)
+  - thm:main3
+  - prop:reml
+  - thm:globalmle
+  - thm:jointbeta
+  - prop:nlbeta
+  - prop:qumle
+  status: proved (known smoothness, Theorem lk-main(f)); unknown smoothness on grids, quasi-uniform designs and with noise in the closing remark of the REML and posterior section, from the far-region clause
+    of Theorem lk-main(f) and Corollary far
+  checked: AI referee; revised before commit 6700548 (which added the section); restructured version refereed (fixes 5cb5608, b1e1a6f)
+- id: thm:semipar
+  kind: Corollary
+  name: Only the jet needs to be modelled (misspecification beyond relative order d/2; stated in the supplement; summarised in words in the main text)
+  where:
+  - S:sec:semipar
+  depends:
+  - lem:semiaug
+  - thm:main1(b)
+  - thm:main3
+  - thm:main2
+  status: proved-reduction ((b) in the form stated - the bound with h_star known, attained by estimators not using h_star; regularity over perturbations of h_star not proved)
+  checked: AI referee, fixes applied (commit 8bc6d30); simulation (checks/general/misspec.py); restructured version refereed (fixes 5cb5608, b1e1a6f); referee r1 2026-12-10
+- id: cor:closedform
+  kind: Corollary
+  name: Efficiency of the closed-form estimator (grids; (b) with the band |k| <= c pi/h, 0<c<1 fixed, as in Theorem 5(a) of Castruccio2026)
+  where:
+  - S:sec:proofs-cor
+  status: proved
+  checked: AI referee (earlier sessions); restructured version refereed (fixes 5cb5608, b1e1a6f); referee r1 2026-12-10; adversarial proof review 2026-12-10 (5 areas; no errors; one gap closed by restricting cor:closedform(b) to c<1)
+- id: cor:quad
+  kind: Corollary
+  name: Maximum likelihood against the quadrature (closed-form) estimator on independent and stratified random designs (stated in the supplement; summarised in words in the main text)
+  parts: 'limit of Theorem 3 of Castruccio2026 on bands N=h^-a, a<a_iid or a_strat; (a) leading and one boundary coefficient: information loss of order n^(1-a), variance factor 1/(a eff(chi)); (b) intermediate
+    orders: loss n^((1-a)(1-2gamma/d)) (stratified, efficient information; independent points, diagonal information up to n^o(1)); sharpness of the thresholds for the mean shift (J=0)'
+  where:
+  - S:sec:quad
+  depends:
+  - lem:quadleak
+  - lem:quadcoup
+  - prop:quad
+  - thm:gdlan
+  - thm:gdmle
+  - gd-cor:rates
+  - gd-cor:intermediate
+  - thm:main1(a)
+  - prop:quorders
+  - prop:quident
+  - cor:verify
+  status: proved (known smoothness; failure of the estimator beyond the thresholds not proved, only divergence of the standardised mean shift for J=0; prewhitened full-band estimator open, Remark rem:quadopen)
+  checked: refereed (sec:quad, 11 fixes applied); prop:quorders known-smoothness sentence added
+- id: thm:main3(a)(i)
+  kind: Theorem
+  labels:
+  - thm:part2
+  name: Measurement error, information upper bounds and minimax bound for every design
+  where:
+  - S:sec:nuggetgeneral
+  depends:
+  - gd-lem:christ
+  - gd-lem:bessel
+  - lem:nlmass
+  status: proved
+  checked: AI referee, fixes applied (commit 19e2ef9); restructured version refereed (fixes 5cb5608, b1e1a6f); referee r1 2026-12-10
+- id: thm:main3(a)(ii)
+  kind: Theorem
+  name: Measurement error, noise variance and decoupling, every design
+  where:
+  - S:sec:nuggetlower
+  depends:
+  - lem:nlmass
+  - prop:nlnoise
+  status: proved
+  checked: AI referee, fixes applied (commit 19e2ef9); restructured version refereed (fixes 5cb5608, b1e1a6f); referee r1 2026-12-10
+- id: thm:main3(a)(iii)
+  kind: Theorem
+  name: Measurement error, exact orders, identifiability, boundary constant
+  where:
+  - S:sec:nuggetlower
+  depends:
+  - prop:nlorders
+  - prop:nlboundary
+  - prop:nlkl
+  - prop:nlregular
+  - lem:nllpr
+  - lem:nliid
+  status: proved
+  checked: AI referee (three passes), fixes applied (commits 19e2ef9, 09472d6, 20055e8); restructured version refereed (fixes 5cb5608, b1e1a6f)
+- id: thm:main3(b)
+  kind: Theorem
+  name: Measurement error, the conditions of Theorem efficiency under Assumption infoeps (and identeps for maximum likelihood); LAN, one-step, maximum likelihood and information at the estimate (nuisance fixed)
+  where:
+  - S:sec:nuggetlan
+  depends:
+  - ass:infoeps
+  - ass:identeps
+  - thm:lk-main
+  - thm:lk-verify
+  - lem:kl-main
+  - prop:kl-ID
+  - lem:nlmass
+  status: proved-reduction
+  checked: AI referee, fixes applied (contiguity and nuisance stability proved directly; commit 20055e8); restructured version refereed (fixes 5cb5608, b1e1a6f); referee r1 2026-12-10
+- id: thm:main3(c)
+  kind: Theorem
+  name: Measurement error, unknown smoothness
+  where:
+  - S:sec:nuggetbeta
+  - S:sec:quasi
+  depends:
+  - prop:nlbeta
+  - cor:far
+  - lem:tr-sigma
+  - lem:nlsparse
+  - lem:nlaffinity
+  - lem:nlbrackets
+  - prop:qucommute
+  - thm:far-U
+  status: proved (boundary constant with unknown smoothness via Proposition~\ref{prop:qucommute}, under Assumption design)
+  checked: AI referee, fixes applied (commit e6fb413); restructured version refereed (fixes 5cb5608, b1e1a6f); referee r1 2026-12-10; adversarial proof review 2026-12-10 (5 areas; no errors; one gap closed by restricting cor:closedform(b) to c<1)
+- id: thm:main4
+  kind: Theorem
+  labels:
+  - thm:gridnoise
+  name: 'Regular grids with measurement error (single statement): Theorems 1 and 4 apply; the noisy Whittle information approximates the Fisher information (smoothness known, no nuisance); asymptotic variances computable explicitly; orders of the information. Proved in thm:nugget'
+  where:
+  - S:sec:pb-grid
+  depends:
+  - thm:nugget
+  status: proved
+  checked: AI referee (earlier sessions), exact-information numerics (checks/known, checks/unknown, checks/nuisance); restructured version refereed (fixes 5cb5608, b1e1a6f); referee r1 2026-12-10; referee r2 2026-12-10
+- id: prop:density
+  kind: Proposition
+  name: 'Designs with a density, with measurement error: the information about the jet is bracketed by the noisy Whittle informations with the local density and with the largest density; exact for a uniform density'
+  where:
+  - S:sec:nuggetlower
+  depends:
+  - prop:densitycounter
+  status: proved
+  checked: 'numerics (checks/nugget: out/nugget_designs.txt and out/nugget_density.txt, reported in the numerical appendix of the complete supplement); restructured version refereed (fixes 5cb5608, b1e1a6f)'
+- id: prop:random
+  kind: Proposition
+  name: 'Random designs without noise: the normalised information converges almost surely if and only if its mean converges; its liminf and limsup are almost surely deterministic'
+  where:
+  - S:sec:gdperiodic
+  status: proved (existence, value and positivity of the limit not asserted)
+  checked: numerics (checks/design); restructured version refereed (fixes 5cb5608, b1e1a6f)
+- id: prop:secondlimit
+  kind: Proposition
+  labels:
+  - conj:secondorder
+  name: Second-order limit in the boundary coordinate (grids, without noise)
+  where:
+  - S:sec:pb-second
+  depends:
+  - prop:secondorder
+  status: proved
+  checked: numerics; restructured version refereed (fixes 5cb5608, b1e1a6f)
+# 2026-12-08: whole-paper hypothesis-matching referee pass (5 reviewers): 0 errors, 13 gaps, 25 imprecisions; all fixed (cor:closedform(a) restricted to the linear jet model; lem:nliid almost surely; envelope comparisons two-sided; see git log).
+# 2026-12-10: supplement reorganization (prop:kl-ID, thm:far-U, lem:foldgen, lem:tr-sigma merge, thm:lk-verify) refereed; 2 gaps and 5 imprecisions fixed. New small claims added by the fixer, not yet re-refereed: c_p bounded in prop:nlbeta (K) step; lem:semiaug supplies Assumption nlbeta(i); grid norming bound in thm:far-U(d) applications.
+# 2026-12-10: main text restructured around four headline theorems (thm:main1-4); former theorems absorbed as parts (labels kept), thm:bvm and thm:semipar now corollaries, conj:density and rem:finite moved to the supplement. Status entries unchanged except thm:main1(d) (new assembly).
+# 2026-12-10 (cuts): main text shortened to about 25 pages. Moved to the supplement without change of content: Corollaries verify, reml, bvm, semipar, quad (statements in S:sec:verify, S:sec:remlbvm,
+#   S:sec:semipar, S:sec:quad), the field statements of Theorem main1(b)(ii),(c)(ii) as Corollary field, Assumptions global and globalbeta (S:sec:gridglobal), Remarks raw and part2status (as paragraphs of
+#   S:sec:complements), the numerical subsections on the quadrature estimator and scattered designs (S:sec:num:more), and the shortened prose (S:sec:complements). Status entries unchanged; the
+#   moved corollaries are kept in this file (and in the status table) with their status.
+# 2026-12-10 (r5): one general efficiency theorem (thm:efficiency, Theorem 1, a restatement of thm:lk-main) followed by the four case theorems (Theorems 2-5, ids thm:main1-4 kept). Parts renamed: main1 (b)+(c) -> (b), (d) -> (c); main2 (b),(c)(i),(c)(ii),(d) -> (b),(b)(i),(b)(ii),(c); main3 (b)-(c) -> (b), (d) -> (c); main4 (b)+(c) -> (b), (d) -> (c).
+# 2026-12-18: superseding the r5 renaming above: Theorem 3 (main2) has parts (a) information, (b) one-step, (c) unknown smoothness; maximum likelihood on grids is Theorem 2(b)
+#   (main1(b)) and the paragraph after Theorem 3 (thm:globalmle). Theorem 5 (main4) is a single statement. conj:density, conj:random and conj:secondorder replaced by the proved
+#   Propositions prop:density, prop:random and prop:secondlimit. Historical notes removed from the names; the column 'checked' is no longer printed.

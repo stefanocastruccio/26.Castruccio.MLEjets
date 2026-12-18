@@ -1,0 +1,53 @@
+\section{Simulation study}\label{sec:numerics}\label{sec:comp-numerics}
+This section asks how the asymptotic statements behave at practical sample sizes, in controlled simulations without measurement error; the application of Section~\ref{M-sec:application}
+of the main text is a simulation study with known truth on real station layouts, with measurement error. It draws three practical conclusions: one or two Fisher-scoring steps from the
+spectral moment estimator are enough on a grid (Section~\ref{sec:num:onestep}); in finite samples the range in $d\le3$ is better estimated jointly than fixed at a guess, which biases the leading coefficient, although its
+estimate does not concentrate (Section~\ref{sec:num:joint}); and off the grid the quadrature version of the spectral moment estimator should not be used as a final estimate
+(Section~\ref{sec:num:quad}). Section~\ref{sec:guidance} gives the practical guidance that the closing paragraph of Section~\ref{M-sec:application} shortens.
+
+\subsection{One-step estimation with unknown smoothness}\label{sec:num:onestep}
+We illustrate Theorems~\ref{M-thm:main1} and~\ref{M-thm:main2} with the Mat\'ern model in $d=2$, where the range cannot be estimated consistently. The field has
+$\nu=1/2$ (so $\beta_0=3/2$), inverse range $\alpha=4$ and $\phi=\sigma^2\alpha^{2\nu}=1$, and is observed on $m\times m$ grids of $[0,1)^2$ ($n=m^2$, $h=1/m$), $m=16,24,32,40$; it is
+simulated exactly by a Cholesky factorisation. The full results are in Section~\ref{F-app:numerics}.
+The fitted model holds the inverse range at $\alpha_b=6$ and estimates $(\tau,\beta)$. We compare, on the same replicates, the spectral moment estimator of
+\citet{Castruccio2026} with unknown smoothness (a Whittle profile over a grid of values of $\nu$ followed by Gauss--Newton steps, with one
+Laplacian prewhitening step, a smooth taper and the frequencies $|k|\le0.8\pi/h$), one Fisher-scoring step on the exact likelihood from it, and
+the maximum likelihood estimator. The bound is the inverse of the exact Fisher information at the truth, a finite-$m$ version of $\Gamma^{-1}$.
+
+Figure~\ref{fig:onestep} shows the standard deviations of $\hat\beta$ and of the centred leading coefficient $\hat\tau^{\mathrm c}=\hat\tau-2(\hat\beta-\beta_0)\log m$. The spectral moment
+estimator is less precise than maximum likelihood by a factor between $2.5$ and $3$ in the standard deviation of $\hat\beta$. One scoring step
+removes most of this gap, and, from $m=32$ on, a second step makes the estimator agree with maximum likelihood to within $2\%$, with correlation above $0.99$. Maximum likelihood is within about $10\%$ of the bound. On the $16\times16$ grid the scoring steps fail: after one step the standard deviation of $\hat\beta$ is $0.21$,
+against $0.07$ for maximum likelihood, presumably because the quadratic approximation of the log-likelihood is not yet accurate over the
+spread of the spectral moment estimator; the figure therefore starts at $m=24$.
+The efficient estimators of $\beta$ have a positive bias of about one standard deviation at $m=24$ and $0.8$ at $m=40$, which comes from the
+wrong range and decreases slowly. In this simulation the spectral moment pilot uses smoothness parameters in $[0.2,0.8]$ (at $m=16$ a quarter of the replicates sit at the
+boundary of this range), and maximum likelihood is computed with $\beta$ within $0.4$ of $\beta_0$.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\textwidth]{figures/onestep_d2}
+\caption{Mat\'ern, $d=2$, $\nu=1/2$ unknown, inverse range held at a wrong value: standard deviation of (a) $\hat\beta$ and (b) the centred leading
+coefficient, for the spectral moment estimator, one Fisher-scoring step from it, and maximum likelihood (connected markers), and the bound given
+by the exact information (dashed); from $m=24$.}\label{fig:onestep}
+\end{figure}
+
+\subsection{Maximum likelihood with the range estimated}\label{sec:num:joint}
+With $\nu=1/2$ known, we maximise the likelihood jointly over $\tau$ and the inverse range $\alpha\in[1,30]$, and compare with maximum likelihood with
+$\alpha$ fixed at $\alpha_b=6$ (Table~\ref{F-tab:jointmle}). As Theorem~\ref{M-thm:efficiency}(c) predicts, the standard deviation of $\hat\tau$ from joint
+maximisation is within $3$--$8\%$ of the bound $(2/n)^{1/2}$ on every grid, and the estimate of the range does not concentrate: its interquartile
+range is about $[3.3,5.2]$ for every $m$. Fixing the range at the wrong value gives a slightly smaller standard deviation, but a bias in $\hat\tau$ of
+$0.8$, $0.5$, $0.4$ and $0.4$ standard deviations at $m=16,24,32,40$, while the joint estimator is nearly unbiased. The same finite-sample
+effect keeps $\hat\tau$ and $\hat\alpha$ correlated: the correlation of $\hat\tau$ and $\log\hat\alpha$ is between $0.26$ and $0.41$ at all four grid sizes, with no clear trend. The
+asymptotic independence of Corollary~\ref{cor:field} is not yet visible here; the dependence of $\hat\tau$ on the range is of relative order
+$h\log(1/h)$ in $d=2$, which decreases slowly.
+
+\paragraph{Further studies} Off the grid, in $d=1$ on four designs, maximum likelihood is within $4\%$ of the bound $(2/n)^{1/2}$ for $n\ge400$, whereas the quadrature version of the spectral moment estimator loses a
+factor that grows like $n^{(1-a)/2}$, with $a$ the band exponent of Section~\ref{M-sec:closedformgrid}, up to $26$ in standard deviation at $n=1600$ (Section~\ref{sec:num:quad}). For scattered designs, unknown smoothness, REML and misspecification beyond the jet, the
+information has the predicted orders and the normalised maximum likelihood error is close to standard normal (Section~\ref{sec:num:general}).
+
+\subsection{Practical guidance}\label{sec:guidance}
+This subsection completes the closing paragraph of Section~\ref{M-sec:application}. Wald intervals with the information at the estimate and the nuisance fixed at any value have asymptotic coverage $1-\alpha$ and are as short as possible
+(Theorem~\ref{M-thm:efficiency}(b)); with the nuisance estimated jointly this plug-in is covered only when $\tau$ is the only jet coordinate. For the Mat\'ern model in $d=4$ the standard error of $\hat\alpha^2$ is of order $(\log n)^{-1/2}$, so quadrupling $n$ barely helps. On a grid every asymptotic variance is explicit, from $\tilde I_h$, before the data are collected. With
+measurement error the standard error of the leading coefficient, of order $n^{-d/(4\beta)}$, is $n^{-1/4}$ for the Ornstein--Uhlenbeck process, whose $n^{1/4}(\hat\phi-\phi)$ has asymptotic variance
+$2^{5/2}\sigma_\epsilon\phi^{3/2}$ at equally spaced points of $[0,1]$ with the range known, and $n^{-1/3}$ for the Mat\'ern model with $\nu=1/2$ in $d=2$; the rougher the field, the smaller the loss.
+On a grid the spectral moment estimator of \citet{Castruccio2026} is a good pilot, and one or two Fisher-scoring steps from it suffice (Section~\ref{sec:num:onestep}). In finite samples the range in $d\le3$ is better
+estimated jointly than fixed at a guess (Section~\ref{sec:num:joint}).

@@ -1,0 +1,52 @@
+\section{Introduction}\label{sec:intro}
+
+For stationary Gaussian random fields, the standard practice is to estimate the covariance parameters by maximum likelihood and to report their
+uncertainty through the inverse Fisher information. Infill asymptotics \citep{Cressie1993}, also called fixed-domain asymptotics \citep{Stein1999}, where the field is observed ever
+more densely in a fixed bounded region, is the most natural asymptotic regime for spatial data. The question of what can be learned about a covariance
+function from a single realisation observed on a bounded region dates back at least to Matheron's notion of microergodicity \citep{Matheron1978,Matheron1989}
+and to the theory of equivalent Gaussian measures \citep{IbragimovRozanov1978,Grenander1981}, and was developed as infill or fixed-domain asymptotics from the mid-1980s
+\citep{YakowitzSzidarovszky1985,Stein1988,Stein1990a,Stein1990b,Cressie1993}. Denser sampling need not improve an estimate \citep{MorrisEbey1984}, and under infill some familiar estimators are inconsistent \citep{Lahiri1996}; least squares variogram estimators and weighted sums have been studied under designs with an infill component \citep{LahiriLeeCressie2002,Lahiri2003}, and infill and increasing-domain asymptotics are combined in mixed-domain asymptotics \citep{Lahiri1999,LahiriKaiserCressieHsu1999}. As in any inference problem, this regime poses two
+fundamental questions. The first is \emph{identification}: which parameters can be estimated consistently; following \citet{Matheron1978,Matheron1989} and \citet{Stein1999}, these are called
+\emph{microergodic}. The second is \emph{estimation}: how
+precisely the microergodic parameters can be learned, and by which estimators.
+
+Answers to both questions have been given sporadically over more than four decades, model by model, each with its own technique \citep[see][for a survey]{Bachoc2021}. On identification, \citet{Stein1987MINQ} found that, for quadratic estimators of the variogram in one dimension, only its behaviour at the origin can be estimated consistently, and \citet{Ying1991} showed for the Ornstein--Uhlenbeck process that the variance and
+the range cannot both be estimated consistently, but their product can; \citet{Zhang2004} showed for the Mat\'ern model in $d\le3$ with known smoothness that only
+$\phi=\sigma^2\alpha^{2\nu}$ can; the Mat\'ern range can be estimated consistently for $d>4$ \citep{Anderes2010}, and Mat\'ern fields with different ranges
+are mutually singular in $d=4$ \citep{Pillai2026}. On estimation, \citet{Stein1989MINQ} derived the limiting distribution of minimum norm quadratic estimators, \citet{ZimmermanZimmerman1991} compared maximum likelihood, REML and least squares by simulation, and \citet{Ying1991} proved that the maximum likelihood estimator of the microergodic
+parameter of the Ornstein--Uhlenbeck process is asymptotically normal at rate $n^{-1/2}$. For the Mat\'ern model with known smoothness,
+\citet{DuZhangMandrekar2009} proved the same for $\phi$ with the range fixed in $d=1$, \citet{WangLoh2011} extended this to $d\le3$, and
+\citet{KaufmanShaby2013} obtained the same limit with the range estimated over a bounded interval. With measurement error the rate drops, to $n^{-1/4}$
+for the Ornstein--Uhlenbeck process \citep{ChenSimpsonYing2000} and to $n^{-1/(2+4\nu/d)}$ for the Mat\'ern model in $d\le3$, on regular grids with the
+range fixed and under an assumption on the eigenvalues of the covariance matrix \citep{TangZhangBanerjee2021}; concurrently, \citet{QaqishBanerjeeLi2026b}
+prove minimax rates for the Mat\'ern model with a nugget. \citet[p.~101]{Cressie1993} noted that no general results were available for maximum likelihood or REML under infill asymptotics, and none has appeared since: each of these results stands alone, for one model, with its own argument.
+
+The identification problem has very recently been settled for a broad class of models in one framework \citep{Castruccio2026}: for any stationary model
+whose spectral density has a power-law expansion at high frequencies, the microergodic parameters are exactly the functions of its \emph{$d$-jet}, the
+expansion truncated at relative order $d/2$ (for the Mat\'ern model, $\phi$ when $d\le3$, and $\phi$ together with the range when $d\ge4$). The same work
+gave a spectral moment estimator of the whole jet, a tapered quadratic form of the data in the spirit of
+quadratic variations, with a central limit theorem for every coefficient at the rate set by its relative order. This was a first answer to the
+estimation problem, but nothing guaranteed that it was optimal. Maximum likelihood, efficient in classical settings, was the natural
+candidate; whether it remains so under infill asymptotics across this broad class of models was
+unknown, with evidence only for a few specific models.
+
+This paper develops one coherent theory for the same broad class of models. In particular, we provide a unifying efficiency result, Theorem~\ref{thm:efficiency}. It applies to every Gaussian model of this kind,
+with or without measurement error and on any design, as long as the information about each estimable parameter grows with the sample size,
+the parameters do not become confounded with one another, and mild regularity conditions hold. The theorem states that maximum likelihood is then asymptotically efficient:
+no estimator has a smaller asymptotic variance.
+For special cases of this class, efficiency was at best suggested before: for the leading term of the jet of the Ornstein--Uhlenbeck and
+Mat\'ern models in $d\le3$ with known smoothness the published asymptotic variance is the inverse Fisher information \citep{Ying1991,DuZhangMandrekar2009,WangLoh2011,KaufmanShaby2013}, and, concurrently,
+\citet{SimasWallin2026} prove local asymptotic normality on regular grids for the leading term and the smoothness jointly; with measurement error, \citet{QaqishBanerjeeLi2026b} give minimax rates.
+Theorems~\ref{thm:main1}--\ref{thm:main4} give the rates and the asymptotic variances in four cases of practical interest: without and with measurement error, on any design and on a regular grid. Without measurement error, the
+leading term of the jet ($\phi$ for the Mat\'ern model) is learned at the usual rate $n^{-1/2}$ on every design, while the coefficients that describe finer
+features of the covariance are learned progressively more slowly, the last ones only at a logarithmic rate (Theorem~\ref{thm:main1}). On a regular grid the
+asymptotic variances can be computed explicitly, which settles a question left open in \citet{Castruccio2026} (Theorem~\ref{thm:main2}). The parameters are learned from the small-scale variation of the field, and measurement error masks that variation once the field's fluctuations become smaller than the noise. Every rate therefore slows down, by an amount that depends on the smoothness (Theorem~\ref{thm:main3}); on grids they can again be computed explicitly (Theorem~\ref{thm:main4}). In the first three cases the smoothness can also be estimated jointly with the other coefficients.
+A large part of the maximum likelihood results under infill asymptotics from the past four decades follow as corollaries of this theory, some entirely and others in part. Where an earlier result gives only a rate or a limiting distribution, the theory adds the exact asymptotic variance and shows that no estimator can do better.
+Section~\ref{S-sec:coverage} lists each result with the one that contains it, or the hypothesis that fails. Maximum likelihood also improves on the quadratic-variation estimator of
+\citet{Castruccio2026}: on grids both converge at the same rate, but maximum likelihood has a smaller variance, and on irregular designs it
+converges faster. The theory applies to every stationary, possibly anisotropic,
+Gaussian random field whose spectral density has a jet expansion of the kind assumed here; excluded are separable models, smoothness that depends on the direction, spectral densities that decay faster than any power,
+and some oscillating remainders (Section~\ref{sec:discussion}).
+
+Section~\ref{sec:setting} gives the setting, Section~\ref{sec:efficiency} the efficiency theorem, Sections~\ref{sec:partI} and~\ref{sec:part2} the four cases, Section~\ref{sec:application} an application to daily temperature, and Section~\ref{sec:discussion} the scope of the theory and where it breaks; proofs and simulations are in the Supplementary Material.
+The results have been verified with the Lean proof assistant.

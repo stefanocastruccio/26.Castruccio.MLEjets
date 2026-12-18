@@ -1,0 +1,213 @@
+\section{General designs}\label{sec:part1}
+This part treats an arbitrary design $T_n\subset D$ without measurement error. Theorem~\ref{thm:designs} bounds the information about each jet
+coordinate for every design; Theorems~\ref{thm:genlan} and~\ref{thm:genmle} give local asymptotic normality, the efficiency bound and efficient
+estimators for every design whose information has the right order; and Corollary~\ref{cor:verify} lists designs and models for which this is
+proved. Throughout, $H$ is a compact set of nuisance values containing $\eta_0$ ($H=\{\eta_0\}$ if there is no nuisance), $P_{\vartheta,\eta}$ is the law of
+$(Y(t))_{t\in T_n}$, $I_n^{\mathrm{eff}}(\theta_J)=\{(I_n^{-1})_{JJ}\}^{-1}$ is the information about $\theta_J$ when the other jet coordinates are estimated, and $Z_n(\eta)=\Delta_n\nabla_\vartheta\ell_n(\vartheta_0,\eta)$
+is the normalized score of the log-likelihood $\ell_n$.
+
+\subsection{How much information any design carries}\label{sec:part1info}
+\begin{theorem}[Information under general designs]\label{thm:designs}
+Let Assumptions~\ref{ass:ellip}--\ref{ass:score} hold with the smoothness known and no nuisance coordinates, let $|\nabla_\omega\log f|\le Cw_1$ at the truth, let $T_n\subset D$ be any set of
+$n$ points, and let $\theta_j$ be a jet coordinate of order
+$\gamma_j$ whose unfolded score symbol satisfies $|\omega|^{2\gamma_j}s_j(\omega)^2\to A_j>0$ as $|\omega|\to\infty$.
+\begin{enumerate}[label=(\alph*)]
+\item For the leading coefficient, $(I_n)_{\tau\tau}=n/2$ for every design.
+\item If $0<\gamma_j<d/2$, then $(I_n)_{jj}\le\kappa_j\,n^{1-2\gamma_j/d}\{1+o(1)\}$ for every design, with
+$\kappa_j=\frac{|D|A_j|S^{d-1}|}{2(2\pi)^d(d-2\gamma_j)}\{(2\pi)^d/(|D||B_1|)\}^{1-2\gamma_j/d}$; under Assumption~\ref{ass:design}, $(I_n)_{jj}\ge n^{1-2\gamma_j/d-o(1)}$.
+\item If $\gamma_J=d/2$, then $(I_n)_{JJ}\le\kappa_J\log n\,\{1+o(1)\}$ for every design, with $\kappa_J=|D|A_J|S^{d-1}|/\{2d(2\pi)^d\}$; under
+Assumption~\ref{ass:design}, $(I_n)_{JJ}$ and $I_n^{\mathrm{eff}}(\theta_J)$ are both $\kappa_J\log n\,\{1+o(1)\}$, provided each other jet coordinate $\theta_k$ has order $\gamma_k<d/2$ with
+$\int_{|\omega|\le K}s_k^2\ge cK^{d-2\gamma_k}$, and the normalized Gram matrix of the constant function $1$ and these score symbols in $L^2(\{1\le|\omega|\le K\})$ has eigenvalues bounded away from zero
+(Assumption~\ref{S-gd-ass:boundary}).
+\item If the bounds of Assumption~\ref{ass:score} and the bound $|\nabla_\omega\log f|\le Cw_1$ hold at every point of a neighborhood of the truth, then for
+every design and every estimator the local asymptotic minimax risk for $\theta_J$, $\gamma_J=d/2$, is at least $1/(\kappa_J\log n)$, whether or not the other
+coordinates are known.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Sketch of proof} (Sections~\ref{S-sec:tooltrace}, \ref{S-sec:tooltest} and~\ref{S-sec:designs}). By Bessel's inequality the information is at most $\frac12\int s^2\,d\mu_T$. The measure $\mu_T$ has
+total mass $n$, and a Paley--Wiener argument shows that its density is at most $|D|/(2\pi)^d$ at high frequencies, for every set of points in $D$; this
+is a quantitative form of Landau's density theorem \citep{Landau1967}. The bound is largest when the mass fills the frequencies where $s^2$ is largest,
+a ball of volume $(2\pi)^dn/|D|$; this gives the upper bounds, and (d) follows by the van Trees inequality \citep{GillLevit1995}. For the lower bounds, a
+design without large gaps contains a well-separated subset, on which observations can be combined with weights that reproduce polynomials of
+degree $m$ locally \citep{Wendland2005}; the resulting vectors behave like tapered complex exponentials up to the frequency $n^{(1-2d/(m+1+d))/d}$, and
+testing $\Pi S\Pi$ against them gives the lower bounds. A boundary coefficient's information accumulates evenly over all frequency scales, so
+letting $m\to\infty$ loses nothing; for coefficients of intermediate order, whose information comes from frequencies near the sampling rate, it
+gives the rate up to a factor $n^{o(1)}$.
+
+\noindent For the leading coefficient and the boundary coefficients the information therefore depends, to first order and for designs without
+large gaps, only on $n$ and $|D|$, and to first order no design does better. For the Mat\'ern range in $d=4$, $A_J=\beta^2$ and $|S^3|=2\pi^2$, so every such
+design has information $|D|\beta^2\log n\{1+o(1)\}/(64\pi^2)$ about $\alpha^2$, and no design has a local asymptotic minimax bound below $64\pi^2/\{|D|\beta^2\log n\}$.
+For coefficients of intermediate order the constant depends on the design: on a grid it is the folded Whittle constant of Theorem~\ref{thm:grid};
+for periodic designs it is the multivariate Whittle constant of the vector-valued process they observe (Theorem~\ref{S-thm:gdperiodic}); for random designs
+we conjecture that it is the limit of the constants of random periodic patterns with large periods (Conjecture~\ref{S-conj:random}). The grid is not
+the best design for such coefficients: in an example in $d=1$, patterns of close pairs carry $42\%$ more information than a grid once the leading
+coefficient is estimated, and more the closer the pairs, and in an exact computation independent uniform points carry $15$--$29\%$ more
+(Section~\ref{F-sec:numerics:designs}).
+
+\subsection{Local asymptotic normality and the efficiency bound}\label{sec:part1lan}
+\begin{theorem}[Local asymptotic normality]\label{thm:genlan}
+Let Assumptions~\ref{ass:ellip}--\ref{ass:score} and~\ref{ass:info} hold, with the smoothness known or unknown (in centered coordinates).
+\begin{enumerate}[label=(\alph*)]
+\item For every $u$, $\log\{dP_{\vartheta_0+\Delta_nu,\eta_0}/dP_{\vartheta_0,\eta_0}\}=u^\top Z_n-\frac12u^\top\Gamma_nu+o_P(1)$, and $\Gamma_n^{-1/2}Z_n\Rightarrow\mathcal N(0,I)$. Consequently, along every subsequence on which $\Gamma_n$ converges to $\Gamma$, no estimator
+sequence $T_n$ has local asymptotic minimax risk for $\Delta_n^{-1}(T_n-\vartheta_0)$ below that of $\mathcal N(0,\Gamma^{-1})$, and the convolution theorem holds.
+\item If a nuisance $\eta$ changes $\log f$ only at relative order $|\omega|^{-\gamma'}$, $\gamma'>d/2$, then
+$\Gamma_n(\eta)-\Gamma_n(\eta_0)\to0$ and $Z_n(\eta)-Z_n(\eta_0)\to0$ in probability under $P_{\vartheta_0,\eta_0}$, and $P_{\vartheta_0,\eta}$ and $P_{\vartheta_0,\eta_0}$ are mutually contiguous. If, moreover, the points
+of $T_n$ become dense in $D$, then $Z_n(\eta_0)$ is asymptotically independent of every fixed functional of the field on $D$; along every subsequence on which $\Gamma_n$ converges to $\Gamma$, the experiments converge to the product of $\mathcal N(u,\Gamma^{-1})$ and the experiment given by the
+field on $D$.
+\end{enumerate}
+\end{theorem}
+\noindent\emph{Sketch of proof} (Sections~\ref{S-sec:toollik} and~\ref{S-sec:gdconditional}). The argument is proved once, for every design with or without
+measurement error, as an abstract likelihood theorem (Theorem~\ref{S-thm:lk-main}) whose hypotheses are verified for each setting. The log-likelihood ratio is a function of the eigenvalues of $\Pi r\Pi$, with $r$ the relative change of the
+spectral density. Its operator norm is at most $\sup|r|$, which tends to zero, and the Hilbert--Schmidt norm of its second-order part is at most
+$\int\varrho^2\,d\mu_T$, which tends to zero because $\mu_T$ obeys the bounds of Theorem~\ref{thm:designs} and Assumption~\ref{ass:info} fixes the order of $\Delta_n$; a second-order
+expansion and the central limit theorem for Gaussian quadratic forms give (a). The score is an element of the second Wiener chaos of the field,
+and by the multivariate fourth-moment theorem of \citet{PeccatiTudor2005} a sequence in a fixed chaos that is asymptotically normal becomes
+independent of every fixed element of the first chaos, and hence of every fixed functional of the field; with the convergence of the
+likelihood ratio of a nuisance change to that of the whole field, this gives (b).
+
+\noindent The bound is $\Gamma_n^{-1}$ on the scale $\Delta_n$; it is the inverse of the normalized information of the design itself, and it does not depend on the
+nuisance. Part~(b) explains why: in the limit the data consist of a Gaussian observation of the local jet parameter and an independent copy of
+the whole field, whose law depends on the nuisance but not on the jet. The nuisance is therefore no better known from the data than from the
+whole path, and knowing it would not help with the jet.
+
+\subsection{Efficient estimators}\label{sec:part1est}
+\begin{theorem}[Efficient estimators]\label{thm:genmle}
+Let Assumptions~\ref{ass:ellip}--\ref{ass:score} and~\ref{ass:info} hold.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{One-step estimator.} If $\Delta_n^{-1}(\tilde\vartheta-\vartheta_0)=O_P(1)$, $\eta^*\in H$, and $\hat\vartheta=\tilde\vartheta+I_n(\tilde\vartheta,\eta^*)^{-1}\nabla_\vartheta\ell_n(\tilde\vartheta,\eta^*)$, then under every
+$P_{\vartheta_0,\eta}$, $\eta\in H$, $\Delta_n^{-1}(\hat\vartheta-\vartheta_0)=\Gamma_n^{-1}Z_n(\eta)+o_P(1)$.
+\item \emph{Maximum likelihood.} With the smoothness known and under Assumption~\ref{ass:ident}, every maximizer $(\hat\vartheta,\hat\eta)$ of the likelihood over $\Theta\times\{\eta^*\}$ or
+over $\Theta\times H$ satisfies $\Delta_n^{-1}(\hat\vartheta-\vartheta_0)=\Gamma_n^{-1}Z_n(\eta_0)+o_P(1)$ under $P_{\vartheta_0,\eta_0}$; in the joint case, if the points of $T_n$ become dense in $D$, $\hat\eta$ converges in probability to the set of
+maximizers over $H$ of the log-likelihood ratio of the field on $D$, and hence to the maximizer when it is almost surely unique.
+\end{enumerate}
+In both cases the estimator of $\vartheta$ is efficient.
+\end{theorem}
+\noindent\emph{Sketch of proof} (Sections~\ref{S-sec:toollik} and~\ref{S-sec:gdconditional}; both parts are cases of Theorem~\ref{S-thm:lk-main}). (a) Le~Cam's argument needs the normalized score to be linear in the local parameter, and the normalized
+information to be stable, uniformly in a neighborhood of size $O(\Delta_n)$. The random part of the score is small in mean square and has a
+derivative with bounded Hilbert--Schmidt norm, so an interpolation inequality makes it small uniformly, without discretizing the pilot.
+(b) By Assumption~\ref{ass:ident} the Kullback--Leibler divergence grows quadratically in the local parameter, uniformly in the nuisance, while the
+random part of the log-likelihood ratio grows at most linearly, by hypercontractivity; so the maximizer is $O_P(1)$ on the local scale. On
+compact sets the log-likelihood ratio is $u^\top Z_n(\eta_0)-\frac12u^\top\Gamma_nu+L_n(\eta)+o_P(1)$, where $L_n(\eta)$ is the log-likelihood ratio of a change of the nuisance;
+since $L_n(\eta)$ does not depend on $u$, the jet part of every maximizer is $\Gamma_n^{-1}Z_n(\eta_0)+o_P(1)$, whatever the nuisance part.
+
+\subsection{Unknown mean and Bayesian inference}\label{sec:part1reml}
+Two features of practice are not yet in the theorems: the mean is usually modeled by regressors with unknown coefficients, and the model is often
+fitted in a Bayesian way, with a prior on the parameters, including those, like the Mat\'ern range in $d\le3$, that the data cannot determine.
+Neither changes the conclusions. Suppose the data are $M\xi+Y$, with $M$ a known $n\times r_0$ matrix of fixed rank $r_0$ and $\xi$ unknown.
+
+\begin{corollary}[Unknown mean]\label{cor:reml}
+Under the hypotheses of Theorem~\ref{thm:genmle}(b) with the smoothness known, the REML estimator, based on the contrasts that annihilate $M$, and the profile maximum likelihood
+estimator, which maximizes over $\xi$ as well, satisfy $\Delta_n^{-1}(\hat\vartheta-\vartheta_0)=\Gamma_n^{-1}Z_n(\eta_0)+o_P(1)$, with the nuisance fixed or maximized jointly: they are efficient, with the same bound
+as when the mean is known. The same holds with measurement error under the hypotheses of Theorem~\ref{thm:part2}(b) and Assumption~\ref{ass:identeps}, and with unknown smoothness on grids, on quasi-uniform designs and with measurement error, under the
+conditions of Theorem~\ref{thm:grid}(c), Corollary~\ref{cor:verify}(d) and Theorem~\ref{thm:part2}(e) (Proposition~\ref{S-prop:qureml}).
+\end{corollary}
+
+\begin{theorem}[Bernstein--von Mises]\label{thm:bvm}
+Under the hypotheses of Theorem~\ref{thm:genmle}(b) with the smoothness known, let the prior on $\vartheta$ have a bounded density that is continuous and positive at $\vartheta_0$, and let the
+prior on the nuisance be any probability measure on $H$. Then the posterior distribution of $\Delta_n^{-1}(\vartheta-\vartheta_0)$ is, in total variation and in probability,
+asymptotically $\mathcal N(\Gamma_n^{-1}Z_n(\eta_0),\Gamma_n^{-1})$. The same holds with an unknown mean, for the restricted likelihood or a flat prior on $\xi$; and with measurement error under
+the hypotheses of Theorem~\ref{thm:part2}(b) and Assumption~\ref{ass:identeps}, with a prior on $\sigma_\epsilon^2$ as well and $\sigma_\epsilon^2$ included in the local parameter.
+\end{theorem}
+\noindent With unknown smoothness and known mean, the same argument applies in centered coordinates on grids (Theorem~\ref{thm:grid}(c)), on quasi-uniform designs
+(Corollary~\ref{cor:verify}(d)) and with measurement error (Theorem~\ref{thm:part2}(e)), using the bounds on the likelihood far from the true smoothness proved there; this extension
+is given in Section~\ref{S-sec:remlbvm} only at the level of a remark.
+\noindent\emph{Sketch of proof} (Section~\ref{S-sec:remlbvm}). The contrasts remove a subspace of fixed dimension $r_0$ from the span of the observations, which changes every
+trace in the proofs by $O(r_0)$ times the squared operator norm of the score, negligible after normalization; profiling over $\xi$ adds a term that is bounded and has vanishing
+derivatives on the local scale. For the posterior, the log-likelihood ratio is $u^\top Z_n(\eta_0)-\frac12u^\top\Gamma_nu$ plus a term that depends on the nuisance but not on $u$, uniformly on compacts,
+and falls quadratically outside them; the nuisance term cancels between numerator and denominator, whatever its prior.
+
+\noindent Credible sets for the jet are therefore asymptotically confidence sets with the nominal coverage, and the posterior mean is efficient, although the
+posterior of the range in $d\le3$ need not concentrate.
+
+\subsection{Only the jet needs to be modeled}\label{sec:part1semi}
+A spectral density used in practice is never exactly right. The next result says that, for the jet, it only has to be right to relative order $d/2$: whatever the true
+spectral density does beyond that order, maximum likelihood in the working family estimates the jet efficiently, and no estimator can do better even if the true
+spectral density were known up to the jet. Let $\{f_{\vartheta,\eta}\}$ be the working family, and let the data have spectral density
+\[
+f_\star=f_{\vartheta_0,\eta_0}(1+h_\star),\qquad |h_\star|\le Cw_{\gamma'},\quad|\nabla_\omega h_\star|\le Cw_{\gamma'}w_1,\quad1+h_\star\ge c,\qquad\gamma'>d/2,
+\]
+for some $(\vartheta_0,\eta_0)$: the working family contains a member with the jet of $f_\star$, and $h_\star$ is otherwise arbitrary.
+
+\begin{theorem}[Only the jet needs to be modeled]\label{thm:semipar}
+Suppose that the working family satisfies the hypotheses of Theorem~\ref{thm:genmle}(b), with Assumption~\ref{ass:info} for the model $\vartheta\mapsto f_{\vartheta,\eta_0}(1+h_\star)$ at the truth (its other nuisance values then follow) and Assumption~\ref{ass:ident}
+for that model; or those of Theorem~\ref{thm:part2}(b), with Assumption~\ref{ass:identeps} for the model $\vartheta\mapsto f_{\vartheta,\eta_0}(1+h_\star)$; or those of Theorem~\ref{thm:part2}(d) or~(f), or of
+Theorem~\ref{thm:grid}(b) or~(c), which transfer automatically. Then, under $f_\star$:
+\begin{enumerate}[label=(\alph*)]
+\item the model is locally asymptotically normal in $\vartheta$ with the same $\Delta_n$ and, to first order, the same $\Gamma_n$ as the working family at $(\vartheta_0,\eta_0)$;
+\item the local asymptotic minimax bound for $\vartheta$ in the model with $h_\star$ known is $\Gamma_n^{-1}$ on the scale $\Delta_n$ (in the sense of Theorem~\ref{thm:genlan}(a)), and it is attained by estimators that do not use $h_\star$ (part~(c)), so
+knowing the spectral density beyond the jet does not help;
+\item the maximum likelihood estimator of the working family, with the nuisance fixed at any $\eta^*\in H$ or maximized over $H$, the one-step estimator, and, with the smoothness known and under the conditions of
+Theorem~\ref{thm:bvm}, the posterior distribution of the working family, all behave as if the working family were correct: for example
+$\Delta_n^{-1}(\hat\vartheta-\vartheta_0)\Rightarrow\mathcal N(0,\Gamma^{-1})$ along every subsequence on which $\Gamma_n\to\Gamma$.
+\end{enumerate}
+\end{theorem}
+\noindent\emph{Sketch of proof} (Section~\ref{S-sec:semipar}). The family $f_{\vartheta,\eta}(1+th_\star)$, $t\in[0,1]$, contains both the truth ($t=1$) and the working family ($t=0$), and $t$ is a nuisance
+parameter that changes the spectral density at relative order $\gamma'>d/2$. By the abstract likelihood theorem (Theorem~\ref{S-thm:lk-main}(c) and~(d)), applied to this family, holding the nuisance
+at the wrong value $t=0$ costs nothing.
+
+\noindent For the Mat\'ern family with $\nu$ known and $d\le3$, the jet is the microergodic parameter alone, and Theorem~\ref{thm:semipar} says that its Mat\'ern maximum likelihood
+estimate is efficient for every stationary field whose spectral density is $C_\nu\phi(1+|\omega|^2)^{-\beta}(1+h_\star)$ with $h_\star$ as above, Mat\'ern or not: relative to the Mat\'ern density with the
+same $\phi$ and $\beta$, the deviation is of relative order $\min\{\gamma',2\}>d/2$. The condition $\gamma'>d/2$ cannot be
+weakened: a deviation of relative order $\gamma\le d/2$ changes the jet, and then, for some such deviations, the score of the working family has a mean that does not vanish on the scale
+$\Delta_n$; on grids, for the leading coefficient, it is of order $\Delta_{n,\tau\tau}\int_{|\omega|\le n^{1/d}}(1+|\omega|)^{-\gamma}$, bounded away from zero when $\gamma=d/2$ and tending to infinity when $\gamma<d/2$
+(Proposition~\ref{F-prop:nuisbias}(b), whose proof does not use $\gamma'>d/2$).
+
+\subsection{Where the conditions hold}\label{sec:part1verify}
+\begin{corollary}[Designs and models covered]\label{cor:verify}
+Assumptions~\ref{ass:info} and~\ref{ass:ident} hold, and Theorems~\ref{thm:genlan} and~\ref{thm:genmle} apply, in the following cases.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Leading and boundary coefficients.} The smoothness is known, every jet coordinate other than $\tau$ has the boundary order, with
+$s_j(\omega)=\sigma_j(\omega/|\omega|)|\omega|^{-d/2}+o(|\omega|^{-d/2})$ and $\mathcal A_{jk}=\int_{S^{d-1}}\sigma_j\sigma_k$ positive definite, a change of these coordinates is visible at high frequencies
+(Assumption~\ref{S-ass:L}(iv)), Assumption~\ref{S-ass:L}(i)--(ii) holds on a neighborhood $\Theta'$ of $\Theta$ (bounds on the $\omega$-gradients at every parameter), with a nuisance on a neighborhood $\Theta'\times H'$ of $\Theta\times H$, with constants uniform in $\eta$ (as in Theorem~\ref{S-thm:gdmle}(b)), and $T_n$ satisfies Assumption~\ref{ass:design}. Then $\Gamma_n\to\Gamma$, block diagonal with $1$ for $\tau$ and the normalized Gram matrix of $(\sigma_j)$, the same for
+every design, with $\Delta_n=\diag((n/2)^{-1/2},(\kappa_j\log n)^{-1/2})$ and $\kappa_j=|D|\mathcal A_{jj}/\{2d(2\pi)^d\}$. If $\tau$ is the only jet coordinate, it suffices that the points of $T_n$
+become dense in $D$.
+\item \emph{Periodic designs}, under the nondegeneracy and identifiability conditions of Theorem~\ref{S-thm:gdperiodic}, with $\Gamma_n$ converging to the normalized
+multivariate Whittle information.
+\item \emph{Grids}, under the conditions of Theorem~\ref{thm:grid}, with $\Gamma_n$ converging to the normalized Whittle information.
+\item \emph{Quasi-uniform designs}, whose fill distance is at most $Cn^{-1/d}$, for every jet satisfying the nondegeneracy condition of Assumption~\ref{S-ass:nlnondeg} (Proposition~\ref{S-prop:quorders}),
+including coefficients of intermediate order, Assumption~\ref{ass:info} holds, and Assumption~\ref{ass:ident} holds under the high-frequency identifiability condition of
+Assumption~\ref{S-ass:nlglobal} (Proposition~\ref{S-prop:quident}); with unknown smoothness, Assumption~\ref{ass:info} holds if moreover the points are at least $cn^{-1/d}$ apart and
+Assumption~\ref{S-ass:nlbeta}(i)--(ii) holds, and maximum likelihood, which is not covered by Theorem~\ref{thm:genmle}(b), is then efficient in centered coordinates by Proposition~\ref{S-prop:qumle}, under the conditions of Assumption~\ref{S-ass:nlbeta} on how a change of smoothness changes the spectral density; the constants
+depend on the design.
+\end{enumerate}
+\end{corollary}
+\noindent\emph{Proof} (Sections~\ref{S-sec:designslik}, \ref{S-sec:gdperiodic} and~\ref{S-sec:quasi}). In case (a), Theorem~\ref{thm:designs} gives the order of every diagonal entry, the off-diagonal
+entries between $\tau$ and a boundary coordinate are $O(n^{1/2})$ by the bound on $\mu_T$, and a lower bound on the Kullback--Leibler divergence follows from the
+test vectors of Theorem~\ref{thm:designs}. Cases (b) and (c) are the periodic and grid information theorems. In case (d), the test vectors of Theorem~\ref{thm:designs} are shown to remain accurate,
+with a small relative error, up to a fixed fraction of the sampling rate, by bounding their error in $L^2$ over bands of frequencies instead of pointwise.
+
+\noindent For the Mat\'ern family with $\nu$ known and $d\le4$, case~(a) applies: in $d\le3$, maximum likelihood of $\log\phi$ has variance $2/n$ whatever the range, fixed
+(for any design) or estimated (for designs whose points become dense in $D$); in $d=4$, maximum likelihood of $(\log\phi,\alpha^2)$ has asymptotic variances $2/n$ and
+$64\pi^2/\{|D|\beta^2\log n\}$ for every design without large gaps, the grid value of Part~3 written in terms of $n$, and the two are asymptotically uncorrelated,
+although only slowly. This contains the results of \citet{Ying1991}, \citet{Zhang2004}, \citet{DuZhangMandrekar2009}, \citet{WangLoh2011} and \citet{KaufmanShaby2013}
+on the microergodic parameter of the Mat\'ern model in $d\le3$, and adds efficiency, the limit experiment and the behavior of the estimated range.
+For jets with coefficients of intermediate order, or with the smoothness unknown, the conditions are proved for grids, periodic designs and quasi-uniform designs; for
+independent random points without noise, only the orders of the information are proved, up to logarithmic factors (Section~\ref{sec:discussion}).
+
+\noindent Off the grid, maximum likelihood also gains over the closed-form estimator of \citet{Castruccio2026} computed by quadrature: in the rate for the leading and intermediate coefficients, and by the factor $1/\{a\,\eff(\chi)\}$ for a boundary coefficient. Let the hypotheses of Theorem~3 of \citet{Castruccio2026}
+hold with the smoothness known, write its jet in the coordinates $\tau=\log\mu_0$ and $\theta_j=\mu_j/\mu_0$, of orders $\gamma_j$, and replace the integrals $\int\chi(t)e^{-ik\cdot t}Y(t)\,dt$ of its estimator by the
+sums $\sum_{t\in T_n}w_t\chi(t)e^{-ik\cdot t}Y(t)$, on (I) $n$ independent points with a density $p$ bounded below on $D$, $w_t=1/\{np(t)\}$, $h=n^{-1/d}$, or (II) stratified points, one independent uniform point in each cube of
+side $h$ contained in $D$, $w_t=h^d$. Let $a_{\mathrm{iid}}=d/(2\beta+d/2)$ and $a_{\mathrm{strat}}=\min\{(d+2)/(2\beta+2+d/2),(d+s)/(2\beta+d/2)\}$, $s=\min(2\beta-d,2)$; both are smaller than one.
+
+\begin{corollary}[Maximum likelihood against the quadrature estimator]\label{cor:quad}
+Use the frequencies $K_0\le|k|\le N=h^{-a}$, with $0<a<a_{\mathrm{iid}}$ on design~(I) and $0<a<a_{\mathrm{strat}}$ on design~(II). Then the quadrature estimator has the limit of Theorem~3 of \citet{Castruccio2026} with
+this $N$, also conditionally on the design, and its asymptotic variance $V_j$ for a coordinate of order $\gamma_j$ is of order $N^{-(d-2\gamma_j)}$ ($1/\log N$ if $\gamma_j=d/2$), with an explicit constant. Compared with the efficient information:
+\begin{enumerate}[label=(\alph*)]
+\item if there are no nuisance coordinates, the jet consists of $\tau$ and at most one coefficient of the boundary order, and Assumption~\ref{S-ass:L} holds in the coordinates $\tau$, $\theta_1=\mu_1/\mu_0$, with $\sigma_1=\tilde e_1$ ($\tilde e_1=e_1/e_0$, from the direction functions of the basis), then maximum likelihood is efficient on both designs (almost surely on design~(I)), $I_n^{\mathrm{eff}}(\tau)V_\tau$ is of exact order
+$n/N^d\asymp n^{1-a}$, and $I_n^{\mathrm{eff}}(\theta_J)V_J\to1/\{a\,\eff(\chi)\}$ for the boundary coefficient;
+\item if $f=e^\tau g_\theta$ without nuisance coordinates, Assumptions~\ref{ass:ellip}--\ref{ass:score} hold with the smoothness known, $|\nabla_\omega\log f|\le Cw_1$ at the truth, and Assumption~\ref{S-ass:nlnondeg} holds, then for
+a coordinate of order $\gamma_j<d/2$, $(I_n)_{jj}\le Cn^{1-2\gamma_j/d}$ for every design, so $(I_n)_{jj}V_j\le C(n/N^d)^{1-2\gamma_j/d}$ on designs~(I) and~(II); on design~(II), under the conditions of Corollary~\ref{cor:verify}(d),
+$I_n^{\mathrm{eff}}V_j$ is of exact order $(n/N^d)^{1-2\gamma_j/d}\asymp n^{(1-a)(1-2\gamma_j/d)}$ and maximum likelihood attains $I_n^{\mathrm{eff}}$; on design~(I), almost surely, $(I_n)_{jj}V_j=n^{(1-a)(1-2\gamma_j/d)+o(1)}$.
+\end{enumerate}
+\end{corollary}
+\noindent\emph{Sketch of proof} (Section~\ref{S-sec:quad}). Given the field, the quadrature error is centred, and its variance, of order $1/n$ on independent points and at most
+$h^d\{(h|k|)^2+h^{\min(2\beta-d,2)}\log(1/h)\}$ on stratified points, carries the low-frequency power of the field into every coefficient. Weighted by $|k|^{2\beta}$, as in the normalized coefficients, and summed over the band, it is
+negligible against the standard deviation of the estimator when $a$ is below the threshold, so the quadrature estimator is coupled with the continuous-path one; Theorem~\ref{thm:designs} and Corollary~\ref{cor:verify} give
+the information. When the leading coefficient is the only jet coordinate, the standardized bias of its estimator diverges above the threshold.
+
+\noindent For the Mat\'ern family in $d=4$ with $\nu$ known, case~(a) applies: the quadrature estimator of $\alpha^2$ has a variance larger than the maximum likelihood variance $64\pi^2/\{|D|\beta^2\log n\}$
+by the factor $1/\{a\,\eff(\chi)\}$, where $1/a>1/a_{\mathrm{iid}}=(\nu+3)/2$ on independent points and $1/a>1/a_{\mathrm{strat}}=(\nu+4)/3$ on stratified points ($\nu\ge(\sqrt{13}-3)/2\approx0.303$); for $\nu=\frac12,1,\frac32,\frac52$ these
+bounds are $1.75$, $2$, $2.25$, $2.75$ and $1.5$, $1.67$, $1.83$, $2.17$. The rate $(\log n)^{-1/2}$ is kept, but for the leading coefficient the information loss is of order $n^{1-a}$, whereas on a grid the closed-form
+estimator loses only a constant factor (Corollary~\ref{cor:closedform}). Whether a prewhitened version of the quadrature estimator attains the grid rates on the full band of frequencies is open
+(Remark~\ref{F-rem:quadopen}).

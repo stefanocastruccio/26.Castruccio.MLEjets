@@ -1,0 +1,55 @@
+\section{Unknown mean and Bayesian inference}\label{sec:remlbvm}
+This section proves the known-smoothness parts of Corollary~\ref{cor:reml} and Corollary~\ref{thm:bvm} and, in the closing remark, Corollary~\ref{thm:bvm} with unknown smoothness on grids,
+quasi-uniform designs and with measurement error. Both results are parts~(e) and~(f) of the likelihood theorem (Theorem~\ref{thm:lk-main}), which hold as soon as its hypotheses do; the work done
+here is to point to the verification of those hypotheses (Lemma~\ref{pa-lem:verify} without noise, Section~\ref{sec:nuggetlan} with noise) and, for unknown smoothness, to Theorem~\ref{thm:far-U}. The unknown-smoothness part of Corollary~\ref{cor:reml} is Proposition~\ref{prop:qureml}.
+
+\emph{Setting.} The data are $X=M\xi+Y$ (plus measurement error), with $M$ a known $n\times r_0$ matrix of rank $r_0$, $r_0$ fixed, and $\xi\in\R^{r_0}$ unknown. Let $A$ be an $n\times(n-r_0)$ matrix of rank $n-r_0$
+with $A^\top M=0$. The REML log-likelihood is that of $A^\top X=A^\top Y$, and the profile log-likelihood is the supremum over $\xi$ of the log-likelihood of $X$. We write $u=\Delta_n^{-1}(\tjet-\tjetz)$ (with
+$\sigma_\epsilon^2$ included when there is noise), $\Delta_n=\diag(I_n)^{-1/2}$, and $L_n(u,\trem)$ for the log-likelihood ratio of $(\tjetz+\Delta_nu,\trem)$ against the truth.
+
+
+\paragraph{The corollaries} The main text summarises the following two corollaries in words (Section~\ref{M-sec:part1cons}).
+The mean is usually modelled by regressors with unknown coefficients, and the model is often
+fitted in a Bayesian way, with a prior on the parameters, including those, like the Mat\'ern range in $d\le3$, that the data cannot determine.
+Neither changes the conclusions. Suppose the data are $M\xi+Y$, with $M$ a known $n\times r_0$ matrix of fixed rank $r_0$ and $\xi$ unknown.
+
+\begin{corollary}[Unknown mean]\label{cor:reml}
+Under the hypotheses of Theorem~\ref{M-thm:main1}(b) with Assumption~\ref{ass:ident}, the restricted maximum likelihood (REML) estimator, based on the contrasts that annihilate $M$, and the profile maximum likelihood
+estimator, which maximises over $\xi$ as well, satisfy $\Delta_n^{-1}(\htjet-\tjetz)=\Gamma_n^{-1}Z_n(\tremz)+o_P(1)$, with the nuisance fixed or maximised jointly, under every value of $\xi$. Hence, along every subsequence on which $\Gamma_n\to\Gamma$, their rescaled error has the limit $\mathcal N(0,\Gamma^{-1})$ whatever $\xi$, the
+efficiency bound of the model with known mean; regularity, as required by the definition of efficiency in Section~\ref{M-sec:efficiency}, is not claimed. The same holds with measurement error under the hypotheses of Theorem~\ref{M-thm:part2}(b) and Assumption~\ref{ass:identeps}, and with unknown smoothness on grids, on quasi-uniform designs and with measurement error, under the
+conditions of Theorem~\ref{thm:globalmle}, Theorem~\ref{M-thm:main1}(c) and Theorem~\ref{M-thm:part2}(c) (Proposition~\ref{prop:qureml}).
+\end{corollary}
+
+\begin{corollary}[Bernstein--von Mises]\label{thm:bvm}
+Under the hypotheses of Theorem~\ref{M-thm:main1}(b) with Assumption~\ref{ass:ident}, let the prior on $\tjet$ have a bounded density that is continuous and positive at $\tjetz$, and let the
+prior on the nuisance be any probability measure on $H$. Then the posterior distribution of $\Delta_n^{-1}(\tjet-\tjetz)$ is, in total variation and in probability,
+asymptotically $\mathcal N(\Gamma_n^{-1}Z_n(\tremz),\Gamma_n^{-1})$. The same holds with an unknown mean, for the restricted likelihood or a flat prior on $\xi$. It also holds with measurement error under
+the hypotheses of Theorem~\ref{M-thm:part2}(b) and Assumption~\ref{ass:identeps}, with a prior on $\sigma_\epsilon^2$ as well and $\sigma_\epsilon^2$ included in the local parameter.
+\end{corollary}
+\noindent\emph{Proofs.} Propositions~\ref{prop:reml} and~\ref{prop:bvm} below, and Proposition~\ref{prop:qureml}.
+
+\noindent Credible sets for the jet are therefore asymptotically confidence sets with the nominal coverage, although the
+posterior of the range in $d\le3$ need not concentrate. With unknown smoothness and known mean, the same argument applies in centred coordinates under the conditions of
+Theorem~\ref{thm:globalmle}, Theorem~\ref{M-thm:main1}(c) and Theorem~\ref{M-thm:part2}(c); this extension is given only at the level of a remark (Remark~\ref{F-rb-rem:beta}).
+
+
+\begin{proposition}\label{prop:reml}
+Let the smoothness be known, and let the hypotheses of Theorem~\ref{M-thm:main1}(b) with Assumption~\ref{ass:ident} hold, or those of Theorem~\ref{M-thm:part2}(b) together with Assumption~\ref{ass:identeps}. Then the REML estimator and
+the profile maximum likelihood estimator of $\tjet$ (with any nuisance fixed or maximised jointly) satisfy $\Delta_n^{-1}(\htjet-\tjetz)=\Gamma_n^{-1}Z_n(\tremz)+o_P(1)$, where $Z_n(\tremz)$ is the normalised
+score of the model with known mean (which is not a statistic, but has the same law under every value of $\xi$).
+\end{proposition}
+\noindent\emph{Proof.} In Section~\ref{F-sec:remlbvm} of the complete supplement.
+
+
+\begin{proposition}\label{prop:bvm}
+Let the hypotheses of Theorem~\ref{M-thm:main1}(b) with Assumption~\ref{ass:ident} hold, or those of Theorem~\ref{M-thm:part2}(b) with Assumption~\ref{ass:identeps}. Let the prior be $\pi(d\tjet)\,\pi_H(d\trem)$, where $\pi$ has a density on $\Theta$ that is
+bounded and continuous and positive at $\tjetz$, and $\pi_H$ is any probability measure on $H$ (a point mass if the nuisance is fixed). Then, in $P_{\tjetz,\tremz}$-probability,
+\[
+\big\|\Pi_n(u\in\cdot\mid\text{data})-\mathcal N\big(\Gamma_n^{-1}Z_n(\tremz),\Gamma_n^{-1}\big)\big\|_{\mathrm{TV}}\to0 .
+\]
+The same holds for the posterior based on the restricted likelihood, which is also the marginal posterior under a flat prior on the mean coefficients, under the hypotheses of Proposition~\ref{prop:reml}. Moreover,
+the posterior mean of $u$ is $\Gamma_n^{-1}Z_n(\tremz)+o_P(1)$ (no moment condition on the prior is needed).
+\end{proposition}
+\noindent\emph{Proof.} In Section~\ref{F-sec:remlbvm} of the complete supplement.
+
+

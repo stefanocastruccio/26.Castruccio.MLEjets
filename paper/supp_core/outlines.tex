@@ -1,0 +1,60 @@
+\section{Proof outlines}\label{sec:outlines}
+This section gives, in the order of the main text, the outline of the proof of each theorem and corollary of the main text; each outline says where the complete proof is.
+
+\subsection{\texorpdfstring{Theorem~\ref{M-thm:efficiency} (efficiency)}{Theorem 1 (efficiency)}}\label{sec:outline-thm1}
+Under (R2)--(R4) the log-likelihood is locally quadratic in the rescaled parameter $\Delta_n^{-1}(\tjet-\tjetz)$, with linear term given by the rescaled score
+$Z_n$, approximately $\mathcal N(0,\Gamma_n)$, and quadratic term given by $\Gamma_n$ (local asymptotic normality). The H\'ajek--Le~Cam theory then gives the bound of~(a), and the estimators of~(b) and~(c) are
+asymptotically equivalent to the efficient one, whose rescaled error is $\Gamma_n^{-1}Z_n$. The precise statements are Theorem~\ref{thm:lk-main}(a)--(e) with $\Delta=\Delta_n$, and Section~\ref{sec:lk-mainthm}
+matches them with the parts of the theorem. If $\Gamma_n$ does not converge, its eigenvalues stay in a compact subset of $(0,\infty)$ by (R4), and the theorem holds along every subsequence on which it converges.
+
+\subsection{\texorpdfstring{Theorem~\ref{M-thm:main1} (any design)}{Theorem 2 (any design)}}\label{sec:outline-thm2}
+\emph{Centring.} At high frequencies $\log f_\theta(\omega)\approx\tau-2\beta\log|\omega|$, and the data carry information mainly at frequencies near the sampling rate
+$n^{1/d}$, where $\log|\omega|$ is close to $\Lsc=\frac1d\log n$. Raising $\beta$ therefore lowers the spectral density by almost the same amount at every frequency the data see,
+as lowering $\tau$ does, so the estimates of $\tau$ and $\beta$ are almost perfectly correlated. The centred coordinate $\tau^{\mathrm c}=\tau-2(\beta-\beta_0)\Lsc$, the level of the
+spectral density at the sampling rate, is not confounded with $\beta$ (with measurement error, $\Lsc=\log N_n$; on a grid, $\Lsc=\log(1/h)$; Section~\ref{sec:setting}).
+
+The information is a trace of products of multiplication operators by the score symbols, compressed to the span of the data (Section~\ref{sec:tooltrace}). In~(a) it is bounded above
+by Bessel's inequality and a Christoffel-function bound on the spectral measure of the design (Theorem~\ref{gd-thm:bound} and Corollaries~\ref{gd-cor:rates} and~\ref{gd-cor:minimax}), with
+$\kappa_j=|D|A_j|S^{d-1}|\{(2\pi)^d/(|D||B_1|)\}^{1-2\gamma_j/d}/\{2(2\pi)^d(d-2\gamma_j)\}$ if $\gamma_j<d/2$ and $\kappa_J=|D|A_J|S^{d-1}|/\{2d(2\pi)^d\}$ if $\gamma_J=d/2$, and below by tapered test vectors on designs without large gaps (Theorem~\ref{gd-thm:lower} and
+Corollary~\ref{gd-cor:intermediate}); the condition of~(ii) at the boundary order is that each other jet coordinate $\theta_k$ has order $\gamma_k<d/2$ with $\int_{|\omega|\le K}s_k^2\ge cK^{d-2\gamma_k}$, and that the normalised Gram matrix of
+the constant $1$ and these score symbols in $L^2(\{1\le|\omega|\le K\})$ has eigenvalues bounded away from zero, and the resulting constant is the same for every such design (Corollary~\ref{gd-cor:universal}); (iii) is a van Trees argument on that upper bound. Parts~(b) and~(c) verify (R1)--(R6) of
+Theorem~\ref{M-thm:efficiency} with $\Delta_n=\diag(I_n)^{-1/2}$ (Lemma~\ref{pa-lem:verify}, Section~\ref{sec:gdconditional}); with the smoothness unknown, $\Lsc=\frac1d\log n$, they hold on the near region
+$|\beta-\beta_0|<C_0/\Lsc$, and on quasi-uniform designs the far region is excluded (Proposition~\ref{prop:qumle} and Corollary~\ref{cor:verify}(d); Section~\ref{sec:quasi}).
+For designs dense in $D$, the score is asymptotically independent of the field on $D$, and the estimated nuisance converges to the maximisers of the field likelihood ratio (Corollary~\ref{cor:field}).
+
+\subsection{\texorpdfstring{Theorem~\ref{M-thm:main2} (regular grids)}{Theorem 3 (regular grids)}}\label{sec:outline-thm3}
+\emph{Setting.} On the grid we centre the leading coefficient at $\Lsc=\log(1/h)$. Under Assumption~\ref{ass:nondeg}, $\Delta_h$ is of
+order $h^{d/2-\gamma_j}$ for $\theta_j$, $(\log(1/h))^{-1/2}$ if $\gamma_j=d/2$, and $h^{d/2}$ for $\tau$, $\tau^{\mathrm c}$ and $\beta$.
+Maximum likelihood on grids (Theorem~\ref{M-thm:main1}(b) with the smoothness known; with it unknown, the paragraph after the theorem) needs a global condition: Assumption~\ref{ass:global} (the grid form of Assumption~\ref{ass:ident}) with the smoothness known, and
+Assumption~\ref{ass:globalbeta} with it unknown, which adds a \emph{band condition}: at frequencies of order $1/h$ a change of the smoothness changes the shape of the spectral density, not only its level.
+
+Section~\ref{sec:pc-grids} proves the theorem from the tools of Sections~\ref{sec:tooltrace}--\ref{sec:toolfar}, and Section~\ref{F-sec:proofthm2} checks the hypotheses and assembles
+it. Part~(a) compares the trace form of the information with its Whittle approximation (Sections~\ref{F-sec:proofinfo}, \ref{F-app:unknown} and~\ref{sec:nuisance}). In~(b) the step with the Whittle information rests on the uniformity of Proposition~\ref{prop:uniform}, and for the spectral moment pilot the conditions are those of
+\citet[Theorem~5(a)]{Castruccio2026} with known smoothness and of its Theorem~5(b) with unknown smoothness, and the pilot condition of Section~\ref{sec:onestep}, on the map from the basis coordinates
+estimated in closed form to the jet coordinates. Maximum likelihood with the smoothness known, which is Theorem~\ref{M-thm:main1}(b) on grids, is proved in Sections~\ref{sec:known} and~\ref{sec:jointmle}, where Assumption~\ref{ass:global} gives Assumption~\ref{ass:ident} and the conditions of
+Theorem~\ref{M-thm:efficiency}(c); maximum likelihood with the smoothness unknown, stated after the theorem, is proved in Section~\ref{sec:globalmle}, the maximisation being over $\Theta\times\{\tremu{*}\}$ or $\Theta\times H$ and the band condition excluding the region far from $\beta_0$.
+
+\subsection{\texorpdfstring{Corollary~\ref{M-cor:matern} (Mat\'ern model on grids)}{Corollary 1 (Matern model on grids)}}\label{sec:outline-cor1}
+Part~(a) is Theorem~\ref{M-thm:main2} with the range as a nuisance, (b) the Whittle information of the folded score symbol of $\alpha^2$, and~(c) Theorem~\ref{M-thm:main2}(a) with the
+limit of Theorem~\ref{thm:gammaS}. The assumptions and constants are verified in Examples~\ref{F-ex:matern}, \ref{F-ex:materndle3} and~\ref{F-ex:globalmatern} and Theorem~\ref{thm:gammaS}; the band condition in Lemma~\ref{lem:bandmatern}, for every $d$ and $\nu$. The one-step estimators of~(a) with $\nu$ unknown and of~(b) are Corollaries~\ref{cor:onestepdle3} and~\ref{cor:onestepmatern}.
+
+\subsection{\texorpdfstring{Corollary~\ref{M-cor:closedform} (spectral moment estimator on grids)}{Corollary 2 (spectral moment estimator on grids)}}\label{sec:outline-cor2}
+Part~(a) is proved for the linear jet model $f=\sum_j\mu_jb_j$ (Example~\ref{F-ex:linear}) and extends to the Mat\'ern range in $d=4$ by the delta method.
+The spectral moment estimator and the hypotheses of its central limit theorem are those of \citet[Theorem~5]{Castruccio2026} (Theorem~5(b) if the smoothness is unknown); part~(a) also holds with $b_j=b_j(\cdot\,;\beta)$ when the smoothness is unknown.
+Both variances are computed from the Whittle information $\tilde I_h$: in~(a) the variance of the spectral moment estimator is $1/\{\eff(\chi)\tilde I_{h,JJ}\}$ to first order and $\mu_J$ decouples from
+the other coordinates (the corresponding entries of $\Gamma$ vanish), so the bound is $1/\tilde I_{h,JJ}$; in~(b) the estimator uses only the frequencies in the ball, a fraction of the cell $C_h$ (Section~\ref{F-sec:proofs-cor}).
+
+\subsection{\texorpdfstring{Theorem~\ref{M-thm:main3} (any design, with measurement error)}{Theorem 4 (any design, with measurement error)}}\label{sec:outline-thm4}
+Each noisy observation is represented in $L^2(f)\oplus\R^n$, where the tools of Part~I apply (Sections~\ref{sec:nuggetgeneral}--\ref{sec:nuggetbeta}). The bounds of~(a)(i)
+come from the design-free bound $I_{n,aa}\le C\int_{|\omega|<R}s_a^2+\frac12\int_{|\omega|\ge R}s_a^2\min\{(1+\varepsilon)|D|/(2\pi)^d,\,nf/\sigma_\epsilon^2\}$, for every $\varepsilon>0$ and $R$ depending on $\varepsilon$ but
+not on the design, and a van Trees argument (Section~\ref{sec:nuggetgeneral}); (a)(ii)--(iii) use tapered test vectors with noise components (Section~\ref{sec:nuggetlower}): designs with fill distance at most $Cn^{-1/d}$ on a
+compact subset of $D^\circ$ with nonempty interior, locally regular designs (Proposition~\ref{prop:nlregular}), for which the conclusions hold conditionally on $T_n$ for almost every sequence of designs, and, for the boundary constant, designs
+satisfying Assumption~\ref{ass:design}. Part~(b) verifies (R1)--(R6) with norming $\Delta_n=\diag(I_n)^{-1/2}$ and maximisation over $\Theta\times\{\tremu{*}\}$ or $\Theta\times H$ (Section~\ref{sec:nuggetlan}).
+In~(c) the locally regular designs have degree $m$ with $2m+2+d>2(\beta_++1)$, $\beta_+$ the largest smoothness in the parameter set; the statements are those of Theorem~\ref{M-thm:efficiency}(a), of its part~(b) on the
+one-step estimator, and, under Assumption~\ref{ass:design} with one boundary coordinate, of the sharp boundary constant (Proposition~\ref{prop:qucommute}); a bound far from $\beta_0$ replaces Assumption~\ref{ass:identeps}
+(Section~\ref{sec:nuggetbeta}).
+
+\subsection{\texorpdfstring{Theorem~\ref{M-thm:main4} (regular grids, with measurement error)}{Theorem 5 (regular grids, with measurement error)}}\label{sec:outline-thm5}
+Section~\ref{sec:pb-grid}: the noisy grid data have the folded density $f_h+\sigma_\epsilon^2(h/2\pi)^d$, and the proof of Theorem~\ref{M-thm:main2}(a) applies to it. In
+Assumption~\ref{ass:nondeg} for $\tilde I^\epsilon_h$ the envelopes of the jet coordinates are $w_{\gamma_a}\varphi_h$, where $\varphi_h=f_h/\{f_h+\sigma_\epsilon^2(h/2\pi)^d\}$ is the signal fraction of the noisy folded density, and
+that of $\sigma_\epsilon^2$ is constant. Off the grid the constants for the leading coefficient and for intermediate orders are bracketed by Proposition~\ref{prop:density}, and exact for a uniform design density.

@@ -1,0 +1,262 @@
+\section{Test vectors}\label{sec:tooltest}
+This section proves, once, the lower bound on $\tr(\Pi S\Pi S)$ behind all lower bounds on the information and all identifiability bounds. It is $\sum_k\langle SU_k,U_k\rangle^2/\|G_U\|_{\mathrm{op}}$
+for unit vectors $U_k\in V$ (Lemma~\ref{lem:lower}); for $U_k$ close to tapered exponentials at lattice frequencies $k$, $\langle SU_k,U_k\rangle\approx s(k)$ and the sum is a Riemann sum for $\int s^2$
+(Lemmas~\ref{lem:tv-generic}, \ref{lem:tv-sum}). Sections~\ref{sec:taper}--\ref{sec:tv-small} give four constructions, each accurate up to a stated cutoff.
+
+\subsection{The generic lower bound}\label{sec:tv-generic}
+$\mathcal H=\mathcal H_1\oplus\mathcal H_2$ and $V$ are as in Section~\ref{sec:tr-rep}: $\mathcal H_1=L^2(f_0)$ (on grids, $L^2(C_h)$ as in Section~\ref{sec:operator}), on which symbols act by multiplication,
+and $\mathcal H_2=\ell^2(T_n)$ with noise, $\{0\}$ without; $w=(w_1,w_2)$. For vectors $x_k$, $k\in\mathcal K$ finite, $X:c\mapsto\sum_kc_kx_k$ and $G_X=X^*X$ is their Gram matrix.
+
+\begin{lemma}[Hilbert--Schmidt test]\label{lem:lower}
+Let $U_k\in V$, $k\in\mathcal K$, be unit vectors, $S$ a self-adjoint multiplication operator with $SV\subset\mathcal H$, $\sigma_k=\langle SU_k,U_k\rangle$ and
+$g\ge\min\{\|G_U\|_{\mathrm{op}},\max_k\sum_l|\langle U_k,U_l\rangle|^2\}$. Then $\tr(\Pi S\Pi S)=\|\Pi S\Pi\|_\HS^2\ge g^{-1}\sum_{k\in\mathcal K}\sigma_k^2$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tv-generic} of the complete supplement.
+
+
+The test vectors below have a first component close to a \emph{model vector} $\tilde u_k$ (a tapered exponential at $k$) and a small noise component.
+
+\begin{lemma}[Test vectors with a model]\label{lem:tv-generic}
+Let $\mathcal K$ be finite, and assume:
+\begin{enumerate}
+\item (Structure) $U_k=(r_k^{1/2}u_k,w_k)\in V$ are unit vectors with $u_k\in\mathcal H_1$ unit, $r_k\in(0,1]$, and $|\sum_kc_kr_k^{-1/2}w_k|\le\varepsilon_W|c|$ for all $c\in\ell^2(\mathcal K)$
+(without noise, $w_k=0$, $r_k=1$, $\varepsilon_W=0$).
+\item (Model) $\tilde u_k\in\mathcal H_1$ are unit vectors with Gram matrix $\tilde G$, $\varepsilon_U=\|U-\tilde U\|_{\mathrm{op}}$ for the maps $U:c\mapsto\sum c_ku_k$, $\tilde U:c\mapsto\sum c_k\tilde u_k$, and $\delta_k=u_k-\tilde u_k$.
+\item (Symbol) $g$ is real and measurable with $\int g^2f_0<\infty$, $gu_k,g\tilde u_k\in\mathcal H_1$, $g(k)$ its value at $k$, and
+$e_k(g)=|\langle(g-g(k))\tilde u_k,\tilde u_k\rangle|$, $d_k(g)=\|(g-g(k))\delta_k\|+\|(g-g(k))\tilde u_k\|\,\|\delta_k\|$ (subadditive, absolutely homogeneous, zero for constant $g$).
+\end{enumerate}
+Then:
+\begin{enumerate}[label=(\alph*)]
+\item $r_k\ge(1+\varepsilon_W^2)^{-1}$ and $\|G_U\|_{\mathrm{op}}\le(\|\tilde G\|_{\mathrm{op}}^{1/2}+\varepsilon_U+\varepsilon_W)^2$;
+\item for $G=g\oplus cI$, $\langle GU_k,U_k\rangle=r_k\sigma_k(g)+c(1-r_k)$ with $\sigma_k(g)=\langle gu_k,u_k\rangle$, $1-r_k\le\varepsilon_W^2$, and $|\sigma_k(g)-g(k)|\le e_k(g)+d_k(g)$;
+\item for every $\eta\in(0,1]$, with $\kappa_U=(1+\varepsilon_W^2)^{-2}(\|\tilde G\|_{\mathrm{op}}^{1/2}+\varepsilon_U+\varepsilon_W)^{-2}$,
+\[
+\tr\{\Pi(g\oplus0)\Pi(g\oplus0)\}\ge\kappa_U\Big\{(1-\eta)\sum_{k\in\mathcal K}g(k)^2-\eta^{-1}\sum_{k\in\mathcal K}\big(\sigma_k(g)-g(k)\big)^2\Big\},\qquad|\sigma_k(g)-g(k)|\le e_k(g)+d_k(g).
+\]
+\end{enumerate}
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tv-generic} of the complete supplement.
+
+
+\subsection{Tapered exponentials}\label{sec:tv-taper}
+Fix a real $\chi\in C_c^\infty(D^\circ)$, $\chi\not\equiv0$, supported in a cube $Q_L$ of side $L$; let $\Lambda=(2\pi/L)\Z^d$, $\varpi=(2\pi/L)^d$, $r_L=\sqrt d\,2\pi/L$, and $\hat c(m)=\int\chi^2e^{-i\langle m,x\rangle}dx$.
+With $\mathcal Fg(\omega)=\int g(x)e^{i\langle\omega,x\rangle}dx$ and $\check\chi=\mathcal F\chi$, let $q_k=\mathcal F(\chi e^{-i\langle k,\cdot\rangle})=\check\chi(\cdot-k)$ and $\tilde u_k=q_k/\|q_k\|$ in $L^2(f)$. By Parseval
+$\int q_l\overline{q_k}\,d\omega=(2\pi)^d\hat c(l-k)$. Let $\tau_R=(\int_{|\zeta|>R}(1+|\zeta|)^{2M_f+2d}|\check\chi(\zeta)|^2d\zeta)^{1/2}$, which decays faster than any power of $R$.
+
+\begin{lemma}[Tapered exponentials]\label{gd-lem:taperc}
+Let $f$ satisfy Assumption~\ref{ass:tr-density}(i). Then, for all $k,l\in\R^d$, $\|q_k\|^2\ge cf(k)$, the first bound of~(2) holds, and~(4) holds. Under Assumption~\ref{ass:tr-density}(ii)
+as well, (1), the second claim of~(2) and~(3) hold uniformly in $k,l$ in $\mathcal K\subset\Lambda\cap\{|k|\ge\rho\}$ as $\rho\to\infty$:
+\begin{enumerate}
+\item $\|q_k\|^2=(2\pi)^d\|\chi\|_2^2f(k)\{1+o(1)\}$;
+\item $|\langle\tilde u_l,\tilde u_k\rangle|\le C_M(1+|k-l|)^{-M}$ for every $M$, and $\langle\tilde u_l,\tilde u_k\rangle=\hat c(l-k)/\hat c(0)+o(1)$ for $|k-l|\le R'$, each fixed $R'$;
+\item $\|\tilde G\|_{\mathrm{op}}\le L^d\sup\chi^2/\int\chi^2+o(1)$ for the Gram matrix $\tilde G$ of $(\tilde u_k)_{k\in\mathcal K}$;
+\item if $W\ge0$, $W(\omega)\le C_W(1+|\omega-k|)^AW(k)$ with $A\le d$, then $\int Wf|\tilde u_k|^2\le CW(k)$; in particular $\|g\tilde u_k\|\le CBw_\gamma(k)$ if $|g|\le Bw_\gamma$, $\gamma\in[0,d/2]$.
+\end{enumerate}
+Under the gradient bound $|\nabla\log f|\le C_gw_1$, the $o(1)$ in (1) is at most $C(R/|k|+\tau_R)$ for every $R\le|k|/2$, and that in (2) at most $C((R+|k-l|)/|k|+\tau_R)$ for $R+|k-l|\le|k|/2$;
+the constants depend only on $C_f$, $M_f$, $C_g$, $d$, $\chi$, and in~(4) also on $C_W$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tv-taper} of the complete supplement.
+
+
+\paragraph{Envelope systems} Let $\mathcal K=\Lambda\cap\{\rho\le|k|\le K\}$ with $\rho\ge\max\{2R,2r_L,1\}$. An \emph{envelope system} for $g=c+g'$ ($c$ constant) on $\mathcal K$ is a pair of measurable
+$m,o\ge0$ such that, for all $\omega,k\in\R^d$ with $|\omega-k|\le|k|/2$, $C_*^{-1}m(k)\le m(\omega)\le C_*m(k)$ and $C_*^{-1}o(k)\le o(\omega)\le C_*o(k)$, and, for $k\in\mathcal K$:
+\begin{enumerate}[label=(S\arabic*)]
+\item $|g'(\omega)|\le m(\omega)$ for $|\omega|\ge1$, and $|g'(\omega)-g'(k)|\le(1+|\omega-k|)^{d/2}m(k)$ for all $\omega$;
+\item $|g'(\omega)-g'(k)|\le|\omega-k|\,o(k)$ for $|\omega-k|\le|k|/2$.
+\end{enumerate}
+\emph{Power envelopes}: if $|g'|\le\sum_aB_aw_{\gamma_a}$ and $|\nabla g'|\le\sum_aB_aw_{\gamma_a}w_1$, $\gamma_a\in[0,d/2]$, take $m=C\sum_aB_aw_{\gamma_a}$, $o=C\sum_aB_aw_{\gamma_a}w_1$. \emph{Logarithmic envelope}: if
+$|\nabla g'|\le Bw_1$ and $|g'(\omega)-2b\log\{K/(1+|\omega|)\}|\le B$ with $|b|\le B$ (the score of the smoothness centred at $K$, times $B$), take $m=CB(1+|\log\{(1+|\omega|)/K\}|)$, $o=CBw_1$, as
+$|g'(\omega)-g'(k)|\le2B+2B\log(1+|\omega-k|)$. Sums of envelope systems are envelope systems.
+
+\begin{lemma}[Integral form]\label{lem:tv-sum}
+Let $f$ satisfy Assumption~\ref{ass:tr-density}(i), $\mathcal K=\Lambda\cap\{\rho\le|k|\le K\}$, $(m,o)$ an envelope system for $g=c+g'$ on $\mathcal K$, where $g$ satisfies hypothesis~(3) of Lemma~\ref{lem:tv-generic}, $U_k$, $u_k$, $\tilde u_k=q_k/\|q_k\|$ as in
+Lemma~\ref{lem:tv-generic}, and $d_k(g)\le\varepsilon'm(k)$ for $k\in\mathcal K$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $|\sigma_k(g)-g(k)|\le C(R\,o(k)+\tau_Rm(k))+\varepsilon'm(k)$ for $k\in\mathcal K$;
+\item $\varpi\sum_{k\in\mathcal K}(\sigma_k(g)-g(k))^2\le E_{\mathrm{diag}}:=C\int_{\rho/2\le|\omega|\le2K}\{R^2o^2+(\tau_R^2+\varepsilon'^2)m^2\}$;
+\item $\varpi\sum_{k\in\mathcal K}g(k)^2\ge\int_{\rho\le|\omega|\le K}g^2-E_{\mathrm{lat}}$, $E_{\mathrm{lat}}=C\int_{\rho/2\le|\omega|\le2K}o\,(|c|+m)+C\int_{N}(c^2+m^2)$, where $N=\{\omega:||\omega|-\rho|\le r_L\text{ or }||\omega|-K|\le r_L\}$;
+\item for every $\eta\in(0,1]$, with $\kappa_U$ as in Lemma~\ref{lem:tv-generic},
+\[
+\tr\{\Pi(g\oplus0)\Pi(g\oplus0)\}\ge\kappa_U\varpi^{-1}\Big\{(1-\eta)\Big(\int_{\rho\le|\omega|\le K}g^2-E_{\mathrm{lat}}\Big)-\eta^{-1}E_{\mathrm{diag}}\Big\},
+\]
+and $\kappa_U\varpi^{-1}\ge\frac{\int\chi^2}{(2\pi)^d\sup\chi^2}\{1-C(\varepsilon_U+\varepsilon_W)-o(1)\}$ as $\rho\to\infty$ under Assumption~\ref{ass:tr-density}(ii).
+\end{enumerate}
+The constants depend only on $C_f$, $M_f$, $C_*$, $d$, $\chi$. For power envelopes and $K\ge2$, with $b_a(K)^2=\int_{1\le|\omega|\le K}w_{\gamma_a}^2$ and $\vartheta_a(K)=\int_{1\le|\omega|\le2K}w_{\gamma_a}^2w_1^2$ (bounded if
+$\gamma_a=d/2$, $o(b_a(K)^2)$ if $\gamma_a<d/2$), $E_{\mathrm{diag}}\le Cq\sum_aB_a^2\{R^2\vartheta_a(K)+(\tau_R^2+\varepsilon'^2)b_a(K)^2\}$, $q$ the number of terms.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tv-taper} of the complete supplement.
+
+
+\subsection{Construction 1: tapered exponentials on grids}\label{sec:taper}
+On a grid the tapered exponentials lie in $V$, so there is no model error. We use the folded representation of Section~\ref{sec:operator} with an even periodic $F>0$ such that
+(i) $F(\omega+\xi)\le C(1+|\xi|)^{2\beta}F(\omega)$; (ii) $|\nabla\log F|\le Cm_1$; (iii) $F\ge ch^{2\beta}$ on $C_h$; (iv) $\int_{C_h}F\le C$. These hold for $F=f_{\theta,h}$ uniformly in $\theta\in\Theta'$
+under Assumptions~\ref{ass:A}--\ref{ass:B}, for a single density with the two-sided and gradient bounds (Lemma~\ref{lem:fold}), and for $F=g_h=f_h+\sigma_\epsilon^2(h/2\pi)^d$ (adding a constant
+decreases $|\nabla\log|$, keeps the ratio bound, and $\int_{C_h}g_h=\int f+\sigma_\epsilon^2$).
+
+For $k\in\R^d$ let $a^k_t=h^d\chi(t)e^{ik\cdot t}$, $t\in G_h$; by Poisson summation $\widehat{a^k}(\omega)=\sum_{q\in\Z^d}\hat\chi(\omega-k+2\pi q/h)$, $\hat\chi(\xi)=\int\chi e^{-i\xi\cdot x}dx$. Let
+$C_h^\delta=[-(1-\delta)\pi/h,(1-\delta)\pi/h]^d$, $u_k=\Phi a^k/\|\Phi a^k\|\in V$ for $k\in C_h^\delta$, $K=K(h,\delta,\rho)=\{k\in\Lambda\cap C_h^\delta:|k|\ge\rho\}$ and $\nu=\varpi$.
+
+\begin{lemma}\label{lem:taper}
+Let $F$ satisfy (i)--(iv) and fix $\delta$. Let $o(1)$ denote a quantity whose $\lim_{\rho\to\infty}\limsup_{h\to0}$ of the supremum over $k,\ell\in K$ (and $\theta\in\Theta'$ for $F=f_{\theta,h}$) is zero;
+$M$ is arbitrary and $C_M$ may change between lines (absorbing powers $h^{-2\beta}$ from (iii)). Then $\|\Phi a^k\|>0$ for $h\le h_0(\delta,\chi)$, and:
+\begin{enumerate}
+\item $\|\Phi a^k\|^2=(2\pi)^d\|\chi\|_2^2F(k)\{1+o(1)\}$;
+\item $|\langle u_k,u_\ell\rangle|\le C_M(1+|k-\ell|)^{-M}+C_Mh^M$, and $\langle u_k,u_\ell\rangle=\hat c(\ell-k)/\hat c(0)+o(1)$ for $|k-\ell|\le R'$, any fixed $R'$;
+\item $\sum_{\ell\in K}|\langle u_k,u_\ell\rangle|^2\le L^d\int\chi^4/(\int\chi^2)^2+o(1)$;
+\item if $s$ is real, periodic, bounded, $|s|\le\bar m$ with $\bar m$ periodic and $\bar m(\omega+\xi)\le C_*(1+|\xi|)^{A}\bar m(\omega)$ for a fixed $A$, then for $R\le\delta\pi/h$ and $k\in K$,
+\[
+|\langle Su_k,u_k\rangle-s(k)|\le\osc_R(s)(k)+C\tau'_{R,A}\bar m(k)+C_M\|s\|_\infty h^M,\qquad\osc_R(s)(k)=\sup_{|\xi|\le R}|s(k+\xi)-s(k)|,
+\]
+with $\tau'_{R,A}=\int_{|\xi|>R}(1+|\xi|)^{A+2\beta}|\hat\chi(\xi)|^2d\xi\to0$ as $R\to\infty$, and $C$ depending only on $C_*$, $\chi$, $\delta$, $\beta$ and (i)--(iv).
+\end{enumerate}
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:taper} of the complete supplement.
+
+
+Here $U_k=u_k=\tilde u_k$ ($\varepsilon_W=\varepsilon_U=0$, $d_k=0$), the Gram bound is $\max_k\sum_\ell|\langle u_k,u_\ell\rangle|^2$, and the accuracy is (4). Lattice sums are compared with integrals over
+$C_h^\delta\setminus B(0,\rho)$ as follows.
+
+\begin{lemma}[Integral form on grids]\label{lem:tv-gridsum}
+Let $F$ satisfy (i)--(iv), $\delta\in(0,\frac12]$, $s$ real periodic bounded, and $\bar m,\bar o\ge0$ periodic with $|s|\le\bar m$, $\bar m(\omega+\xi)\le C_*(1+|\xi|)^A\bar m(\omega)$, $C_*^{-1}\bar o(k)\le\bar o(\omega)\le C_*\bar o(k)$
+for all $\omega,k$ with $|\omega-k|\le r_L$, and, for every $R$, $\osc_R(s)(k)\le C_R\,\bar o(k)$ for $k\in C_h^\delta$, $|k|\ge2R$. Let $\rho\ge\max\{2R,2r_L\}$, $\sigma_k=\langle Su_k,u_k\rangle$. Then, for $h$ small,
+\begin{enumerate}[label=(\alph*)]
+\item $\nu\sum_{k\in K}(\sigma_k-s(k))^2\le C\big(C_R^2\int_{C_h}\bar o^2+\tau'^2_{R,A}\int_{C_h}\bar m^2+C_Mh^{2M-d}\|s\|_\infty^2\big)$;
+\item $\nu\sum_{k\in K}s(k)^2\ge\int_{C_h^\delta\setminus B(0,\rho)}s^2-CC_{r_L}(\int_{C_h}\bar o^2)^{1/2}(\int_{C_h}\bar m^2)^{1/2}-C\int_{N}\bar m^2$, $N$ the union of the lattice cells meeting
+$\partial(C_h^\delta\setminus B(0,\rho))$;
+\item $\tr(S\Pi S\Pi)\ge\frac{|D|\eff(\chi)}{(2\pi)^d}\{1+o(1)\}\{(1-\eta)\nu\sum_{k\in K}s(k)^2-\eta^{-1}\nu\sum_{k\in K}(\sigma_k-s(k))^2\}$ for $\eta\in(0,1]$, $\eff(\chi)=(\int\chi^2)^2/(|D|\int\chi^4)$, $o(1)$ as
+in Lemma~\ref{lem:taper}.
+\end{enumerate}
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:taper} of the complete supplement.
+
+\noindent As $|\partial D|=0$, $0\le\chi\le1$ with $\chi=1$ on a compact $K'\subset D^\circ$ gives $\eff(\chi)\ge|K'|^2/|D|^2$, arbitrarily close to $1$.
+
+\subsection{Construction 2: local polynomial reproduction}\label{sec:tv-lpr}
+For an arbitrary design, observations are combined with weights that reproduce polynomials locally: weights $u_j$, $j=1,\dots,n$ (locations $t_j$, possibly repeated), such that, for a
+compact $K_1\subset D^\circ$, a scale $h\in(0,1]$, a degree $m$ and every $x\in K_1$:
+\begin{enumerate}[label=(W\arabic*)]
+\item $x\mapsto u_j(x)$ is Borel, and $u_j(x)=0$ if $|t_j-x|>C_Wh$;
+\item $\sum_j|u_j(x)|\le C_W$;
+\item $\sum_ju_j(x)P(t_j)=P(x)$ for every polynomial $P$ of degree at most $m$;
+\item for $g\in L^2$ supported in $K_1$, $a_j(g)=\int u_j(x)g(x)\,dx$ satisfies $\sum_j|a_j(g)|^2\le\kappa\|g\|_2^2$, and
+$\kappa\cdot\max\#\{j':u_{j'}\not\equiv0,\ |t_{j'}-t_j|\le\varrho\}\le C_W(h^d+\varrho^d)$ for every $\varrho>0$, the maximum over $j$ with $u_j\not\equiv0$.
+\end{enumerate}
+Lemmas~\ref{gd-lem:lpr} ($\kappa=Ch^d$) and~\ref{lem:nllpr} ($\kappa=C/n$) give such weights. For $g\in L^2$ supported in $K_1$ let $\mathcal Mg=\sum_ja_j(g)e^{i\langle t_j,\cdot\rangle}$ and
+$P(g)=\sum_ja_j(g)v_j=(\mathcal Mg,\sigma_\epsilon a(g))\in V$ ($=\mathcal Mg$ without noise).
+
+\paragraph{Weights on a separated subset} Fix compacts $K_1\subset K_2\subset D^\circ$ with $\dist(K_1,\partial K_2)>0$, let $h=h_n(K_2)=\sup_{x\in K_2}\min_j|x-t_j|$, and let $T'\subset T_n\cap K_2^+$ ($K_2^+$ the
+$h$-neighbourhood of $K_2$) be a maximal set of distinct locations with $|t-t'|\ge h$, with one observation assigned to each $t\in T'$. Then $T'$ has fill distance at most $2h$ on $K_2$ and separation
+at least $h$, so $N(x,\varrho)=\#\{t\in T':|t-x|\le\varrho\}\le(1+2\varrho/h)^d$.
+
+\begin{lemma}[Local polynomial reproduction]\label{gd-lem:lpr}
+For every integer $m\ge0$ there are $c_m>0$, $C_m$ such that, with $r=2h/c_m$ and $h$ small, every $x\in K_1$ has weights $u_t(x)$, $t\in T'$, Borel in $x$, with $u_t(x)=0$ if $|t-x|>r$,
+$\sum_t|u_t(x)|\le C_m$, and $\sum_tu_t(x)P(t)=P(x)$ for every polynomial $P$ of degree at most $m$. They satisfy (W1)--(W4) with $\kappa=Ch^d$; in particular $\sum_t|a_t(g)|^2\le Ch^d\|g\|_2^2$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tv-lpr} of the complete supplement.
+
+
+\paragraph{Low and high frequencies} (W3) applied to the Taylor polynomial of degree $m$ of $t\mapsto e^{i\langle\omega,t\rangle}$ at $x$ (remainder at most $(C_Wh|\omega|)^{m+1}/(m+1)!$ on $B(x,C_Wh)$) and
+(W1)--(W2) give $|\sum_ju_j(x)e^{i\langle\omega,t_j\rangle}-e^{i\langle\omega,x\rangle}|\le C\min\{1,(h|\omega|)^{m+1}\}$; integrating against $g$,
+\begin{equation}\label{gd-eq:low}
+|\mathcal Mg(\omega)-\mathcal Fg(\omega)|\le C\|g\|_1\min\{1,(h|\omega|)^{m+1}\}.
+\end{equation}
+
+\begin{lemma}[High frequencies]\label{gd-lem:high}
+Under (W1)--(W4): (a) $\int_{|\omega|\le\varrho}|\mathcal Mg|^2\le C(1+\varrho h)^d\|g\|_2^2$ for $\varrho\ge1$. (b) Let $f\le C(1+|\omega|)^{-2\beta}$, $2\beta>d$, $\Omega\ge1$. Then
+$\int_{|\omega|\ge\Omega}Wf|\mathcal Mg|^2\le C\,\Psi\,\|g\|_2^2$ in the cases
+\begin{enumerate}[label=(\roman*)]
+\item $W=(1+|\omega|)^{-2\gamma}$, $0\le\gamma\le d/2$, $\Omega\le1/h$: $\Psi=W(\Omega)\Omega^{-2\beta}$;
+\item $W=\log^2(2+|\omega|)$, $\Omega\le1/h$: $\Psi=\log^2(2+\Omega)\Omega^{-2\beta}$;
+\item $W=(1+|\omega|)^{2\epsilon}$, $2\beta-2\epsilon-d\ge\epsilon_0>0$, any $\Omega\ge1$: $\Psi=(1+\Omega h)^d\Omega^{2\epsilon-2\beta}$, $C$ depending on $\epsilon_0$;
+\item $W\ge0$ with $\sup_{2^i\Omega\le|\omega|\le2^{i+1}\Omega}W\le(i+1)^2W_*$ for all $i\ge0$, $\Omega\le1/h$: $\Psi=W_*\Omega^{-2\beta}$.
+\end{enumerate}
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tv-lpr} of the complete supplement.
+
+
+\paragraph{Test vectors} With $\chi\in C_c^\infty(K_1^\circ)$, $0\le\chi\le1$, and $k\in\R^d$, let $g_k=\chi e^{-i\langle k,\cdot\rangle}$, $p_k=\mathcal Mg_k$, $q_k=\mathcal Fg_k=\check\chi(\cdot-k)$, $P_k=P(g_k)$ and
+$U_k=P_k/\|P_k\|=(r_k^{1/2}u_k,w_k)$ with $u_k=p_k/\|p_k\|$, $r_k=\|p_k\|^2/\|P_k\|^2$, $r_k^{-1/2}w_k=\sigma_\epsilon a(g_k)/\|p_k\|$.
+
+\begin{lemma}[The test vectors are close to tapered exponentials]\label{gd-lem:close}
+Let $c(1+|\omega|)^{-2\beta}\le f\le C(1+|\omega|)^{-2\beta}$, $2\beta>d$, the weights satisfy (W1)--(W4) with $2m+2+d>2\beta$, and $K\ge1$, $\lambda\ge2$, $\Omega=\lambda K\le1/h$. Let
+$\epsilon^2=C\{(hK)^{2m+2}\lambda^{2m+2+d}K^{2d}+\lambda^{-2\beta}\}$. Then, for $|k|\le K$:
+\begin{enumerate}[label=(\alph*)]
+\item $\int Wf|p_k-q_k|^2\le\epsilon^2W(k)f(k)$ for $W=(1+|\omega|)^{-2\gamma}$, $0\le\gamma\le d/2$, and $\le C\log^2(2+\Omega)\epsilon^2f(k)$ for $W=\log^2(2+|\omega|)$;
+\item $\|\sum_kc_k(p_k-q_k)/\|q_k\|\|\le\epsilon|c|$ for $c\in\ell^2(\mathcal K)$, $\mathcal K\subset\Lambda\cap\{|k|\le K\}$.
+\end{enumerate}
+The three contributions to the ratios are at most $C(hK)^{2m+2}\lambda^{2m+2+d}K^{2d}$ (frequencies below $\Omega$), $C\lambda^{-2\beta}$ ($p_k$ above $\Omega$) and $C_M\lambda^{-M}$ ($q_k$ above $\Omega$), with
+constants depending only on $c$, $C$, $\beta$, $d$, $m$, $\chi$ and (W1)--(W4). If $m\ge d$ (so that $a<1$), with $K=h^{-1+a}$, $a=2d/(m+1+d)$, $\lambda=\log(1/h)$: $\epsilon^2\le C\lambda^{2m+2+d}h^{2d}+C\lambda^{-2\beta}\to0$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tv-lpr} of the complete supplement.
+
+
+\begin{lemma}[From closeness to the hypotheses of Lemma~\ref{lem:tv-generic}]\label{lem:tv-close}
+Let $f$ satisfy Assumption~\ref{ass:tr-density}(i), $\mathcal K\subset\Lambda$, and for some $\epsilon\le\frac14$: $\|p_k-q_k\|\le\epsilon\|q_k\|$ and $\|\sum_kc_k(p_k-q_k)/\|q_k\|\|\le\epsilon|c|$. Then, with
+$u_k=p_k/\|p_k\|$, $\tilde u_k=q_k/\|q_k\|$: $\|\delta_k\|\le3\epsilon$ and $\varepsilon_U\le2(1+\|\tilde G\|_{\mathrm{op}}^{1/2})\epsilon$. If moreover $\int Wf|p_k-q_k|^2\le\epsilon_W'^2W_*(k)f(k)$ for a weight $W$ with
+$\int Wf|\tilde u_k|^2\le CW_*(k)$, then $\int Wf|\delta_k|^2\le C(\epsilon_W'^2+\epsilon^2)W_*(k)$. Consequently:
+\begin{enumerate}[label=(\alph*)]
+\item if $|g|\le Bw_\gamma$, $\gamma\in[0,d/2]$, and Lemma~\ref{gd-lem:close}(a) holds for $W=w_\gamma^2$, then $d_k(g)\le CB\epsilon w_\gamma(k)$; for a power envelope system, $d_k(g')\le C\epsilon\,m(k)$;
+\item if $|g(\omega)-g(k)|\le B(1+|\log\{(1+|\omega|)/(1+|k|)\}|)$, $|k|\le\Omega$, and $\int\log^2(2+|\omega|)f|p_k-q_k|^2\le C\log^2(2+\Omega)\epsilon^2f(k)$, then $d_k(g)\le CB\epsilon\log(2+\Omega)$.
+\end{enumerate}
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tv-lpr} of the complete supplement.
+
+
+\begin{lemma}[Noise components]\label{lem:tv-noise}
+Under (W4) and $\|p_k\|^2\ge cf(k)$ for $k\in\mathcal K\subset\Lambda$, $|\sum_kc_kr_k^{-1/2}w_k|^2\le\varepsilon_W^2|c|^2$ with $\varepsilon_W^2=C\sigma_\epsilon^2\kappa\max_{k\in\mathcal K}f(k)^{-1}$. If $f\ge c(1+|\omega|)^{-2\beta}$
+and $\mathcal K\subset\{|k|\le K'\}$, then $\varepsilon_W^2\le C\sigma_\epsilon^2M^{-2\beta}$ in each case $\kappa=Ch^d$, $K'=M^{-1}h^{-d/(2\beta)}$ and $\kappa=C/n$, $K'=M^{-1}n^{1/(2\beta)}$ ($K'\ge1$).
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tv-lpr} of the complete supplement.
+
+
+\noindent Thus, under (W1)--(W4) and the hypotheses of Lemma~\ref{gd-lem:close}, the $U_k$, $k\in\Lambda\cap\{\rho\le|k|\le K\}$, satisfy Lemmas~\ref{lem:tv-generic} and~\ref{lem:tv-sum} with the model
+of Lemma~\ref{gd-lem:taperc}, $\varepsilon_U\le C\epsilon$, $d_k\le C\epsilon\,m(k)$ for power envelopes ($\le CB\epsilon\log(2+\Omega)$ for a logarithmic one), and $\varepsilon_W$ of Lemma~\ref{lem:tv-noise} ($0$ without noise). With the default $\lambda=\log(1/h)$ of Lemma~\ref{gd-lem:close},
+$\epsilon$ is of order $\lambda^{-\beta}$, so the logarithmic bound tends to zero only if $\beta>1$; its only use, the proof of Proposition~\ref{prop:nlbeta}(a), takes $\lambda=n^c$, so that $\epsilon\le n^{-c'}$.
+
+\subsection{Construction 3: band-$L^2$ accuracy up to a fraction of the sampling rate}\label{sec:tv-band}
+The pointwise bound \eqref{gd-eq:low} limits Construction~2 to frequencies a power below $1/h$. An $L^2$ bound over bands makes the same vectors accurate, with small relative error, up to a fixed
+fraction of $1/h$. The weights are those of Lemma~\ref{gd-lem:lpr}, with support radius $r=2h/c_m$.
+
+\begin{lemma}[Error in $L^2$ over a band]\label{lem:quL2}
+For $1\le\Omega\le1/h$ and $g\in L^2$ supported in $K_1$, $\int_{|\omega|\le\Omega}|\mathcal Mg-\mathcal Fg|^2d\omega\le C(h\Omega)^{2m+2}\|g\|_2^2$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tv-band} of the complete supplement.
+
+
+\begin{lemma}[Test vectors up to a fraction of the sampling rate]\label{lem:quclose}
+Let $g$ be a spectral density with $c(1+|\omega|)^{-2b}\le g\le C(1+|\omega|)^{-2b}$, $b\in[b_-,b_+]$, $b_->d/2$, $2m+2>2b_++d$; let $\varepsilon\in(0,\frac12]$, $h\le\varepsilon$, and $k\in\Lambda$, $|k|\le\varepsilon/h$.
+Let $W=(1+|\omega|)^{-2\gamma}$, $0\le\gamma\le d/2$, or $W=W_k:=(1+|\log\{(1+|\omega|)/(1+|k|)\}|)^2$; constants depend only on $b_\pm$, $\gamma$ and the constants of $g$, and $\|q\|_g^2=\int g|q|^2$.
+\begin{enumerate}[label=(\alph*)]
+\item $\int Wg|p_k-q_k|^2\le C\varepsilon^{2b}\log^2(e/\varepsilon)\,W(k)g(k)$, uniformly in such $g$.
+\item For $c\in\ell^2$ indexed by such $k$, $\int g|\sum_kc_k(p_k-q_k)/\|q_k\|_g|^2\le C\varepsilon^{2b}|c|^2$.
+\item (Consequence for Construction~3) Let $\epsilon=C\varepsilon^{\beta_0}\log(e/\varepsilon)$, $\mathcal K\subset\Lambda\cap\{|k|\le K\}$, $K=\varepsilon/h$, and $f=f_0$ ($b=\beta_0$), with $\varepsilon$ so small that
+$\epsilon\le\frac14$. Then $u_k=p_k/\|p_k\|$ satisfy Lemma~\ref{lem:tv-close} with this $\epsilon$: $\varepsilon_U\le C\epsilon$; $d_k(g')\le C\epsilon\,m(k)$ for a power envelope system; and, for the logarithmic
+envelope, $d_k(g')\le CB\epsilon\le C\epsilon\,m(k)$ for $k\in\mathcal K$ (with the weight $W_k$ in place of $\log^2(2+|\omega|)$).
+\end{enumerate}
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tv-band} of the complete supplement.
+
+
+\subsection{Construction 4: small weights for locally regular and random designs}\label{sec:tv-small}
+With noise, a separated subset of independent uniform points holds only a fraction of order $1/\log n$ of the observations, too few to average the noise. Using all observations in a ball containing
+many of them gives weights of size $O(1/n)$ per unit volume and $\kappa=C/n$ in (W4).
+
+\begin{lemma}[Local polynomial reproduction with small weights]\label{lem:nllpr}
+Under Assumption~\ref{ass:nlregular} there are weights $u_t(x)$, $t\in T_n$, $x\in K_1$, Borel in $x$, with $u_t(x)=0$ unless $|t-x|\le r_n$, $\sum_tu_t(x)Q(t)=Q(x)$ for every polynomial $Q$ of degree at most $m$,
+$|u_t(x)|\le C/(nr_n^d)$ and $\sum_t|u_t(x)|\le C$. So $\sum_t|a_t(g)|^2\le Cn^{-1}\|g\|_2^2$, the weights satisfy (W1)--(W4) with $h=r_n$, $\kappa=C/n$, and \eqref{gd-eq:low} and Lemma~\ref{gd-lem:high}
+hold with $h=r_n$ (for $1\le\Omega\le1/r_n$).
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tv-small} of the complete supplement.
+
+
+\begin{lemma}[Random designs]\label{lem:nliid}
+Let $T_n$ be $n$ independent points with a density $\rho$ on $D$, $c\le\rho\le C$. For every $m$ there is $L$ such that, with $r_n=(L\log n/n)^{1/d}$, Assumption~\ref{ass:nlregular} holds almost surely, that is, (i)--(ii)
+hold for all large $n$ with probability one; in particular they hold at $n$ with probability tending to one.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tv-small} of the complete supplement.
+
+
+\noindent Under Assumption~\ref{ass:nlregular}, $2d/(m+1+d)<1-d/(2\beta)$ and $r_n\le n^{-1/d+o(1)}$ give $K'=M^{-1}n^{1/(2\beta)}\le r_n^{-1+a}$, $a=2d/(m+1+d)$; so Lemma~\ref{gd-lem:close} applies up to
+$K'$ with $h=r_n$, $\lambda=\log(1/r_n)$, and Lemma~\ref{lem:tv-noise} gives $\varepsilon_W^2\le C\sigma_\epsilon^2M^{-2\beta}$.
+
+\noindent In all uses, limits are taken in the order $n\to\infty$, then $\rho\to\infty$ (or $\rho=\rho_n\to\infty$ slowly), $R\to\infty$, $\eta\to0$, $\chi\uparrow1_D$.

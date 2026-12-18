@@ -1,0 +1,29 @@
+\section{Setting}\label{sec:setting}
+
+Consider a real, mean-zero, stationary Gaussian random field $Y$ on $\R^d$ with spectral density $f_\theta$, so that
+$\Cov\{Y(s),Y(t)\}=\int e^{i\omega\cdot(s-t)}f_\theta(\omega)\,d\omega$, observed at $n$ distinct points of a fixed bounded domain $D$, the \emph{design}, with a regular boundary (for example a
+rectangle, a disc or a polygon; precisely, its boundary has Lebesgue measure zero and $D$ lies in the closure of its interior); in Part~II (Section~\ref{sec:part2}) the observations also carry independent Gaussian measurement errors. Asymptotics are as the observations get denser in $D$, that is, as $n\to\infty$ with $D$ fixed. We write $f$ for $f_\theta$ when the parameter is clear from the context, and $f_{\tjet,\trem}$ when its coordinates (defined below) matter. Throughout, $c$ and $C$ denote
+positive constants, which may change from one occurrence to the next.
+
+As in \citet{Castruccio2026}, the spectral densities have a power-law expansion at high frequencies, whose leading part is called the $d$-\emph{jet}, or simply the \emph{jet}: there are exponents
+$0=\gamma_0<\gamma_1<\dots<\gamma_J\le d/2<\gamma_{J+1}$ such that, for $|\omega|\ge1$,
+\begin{equation}\label{eq:jet}
+f_\theta(\omega)=\sum_{j=0}^{J}c_j(\theta,\omega/|\omega|)\,|\omega|^{-2\beta-\gamma_j}+R_\theta(\omega),\qquad|R_\theta(\omega)|\le C|\omega|^{-2\beta-\gamma_{J+1}},
+\end{equation}
+with $c_0>0$ and coefficients that may depend on the direction $\omega/|\omega|$. Precisely, the $d$-jet is the vector of coefficients $(c_0,\dots,c_J)$, the expansion
+truncated at relative order $d/2$; a function of $\theta$ can be estimated consistently if and only if it is a function of the $d$-jet \citep[Theorem~1]{Castruccio2026}.
+For the Mat\'ern model, $f_\theta(\omega)=C_\nu\sigma^2\alpha^{2\nu}(\alpha^2+|\omega|^2)^{-\beta}$, with $\beta=\nu+d/2$ and $C_\nu$ a normalising constant;
+expanding, $c_0=C_\nu\phi$ with $\phi=\sigma^2\alpha^{2\nu}$, $\gamma_1=2$ and $c_1=-\beta\alpha^2c_0$, so the jet amounts to $\phi$ for $d\le3$, and to $\phi$ and $\alpha$ for $d\ge4$.
+
+At high frequencies $f_\theta(\omega)\approx c_0|\omega|^{-2\beta}$ by \eqref{eq:jet}: the coefficient $c_0$ sets how much
+variation the field has at small scales, and we write $\tau=\log c_0$ (if $c_0$ depends on the direction, $\tau$ is the logarithm of its overall scale). For the Mat\'ern model, $\tau$ is $\log\phi$ up to a known constant. The parameter splits into three groups; the first two can be estimated consistently, the third cannot.
+\begin{itemize}[itemsep=0pt,topsep=2pt]
+\item The \emph{coordinates of the expansion}: $\tau$ and further coordinates $\theta_1,\dots,\theta_p$, which determine the coefficients $c_0,\dots,c_J$. A coordinate $\theta_j$ has \emph{order}
+$\gamma_j\in[0,d/2]$ if the first coefficient of \eqref{eq:jet} that it changes has relative order $\gamma_j$, so that it changes $\log f_\theta(\omega)$ by an amount decaying like $|\omega|^{-\gamma_j}$; coordinates of higher order are estimated more slowly. We call $\tau$ the \emph{leading term} of the jet and $\theta_1,\dots,\theta_p$ its \emph{higher-order terms}. The coordinate $\tau$ has order $0$; if $c_0$ depends on the direction, $\tau$ is the logarithm of a scale factor of $c_0$, and its dependence on the direction is described by other coordinates of order $0$.
+\item The \emph{smoothness} $\beta$, which sets the power in \eqref{eq:jet}, when it is unknown.
+\item The \emph{nuisance coordinates} $\trem$, which change only the remainder $R_\theta$, of order $\gamma'>d/2$.
+\end{itemize}
+We call the first two groups together the \emph{jet terms} and write $\tjet=(\tau,\theta_1,\dots,\theta_p,\beta)$, with $\beta$ omitted when the smoothness is known (when it is unknown, $\tau$ is replaced by a centred version $\tau^{\mathrm c}$,
+defined in Section~\ref{sec:partI}), and $\tjetz,\tremz$ for the true values. For the Mat\'ern model, the coordinates are obtained by reparametrising $(\sigma^2,\alpha)$ as $(\log\phi,\alpha)$, with $\phi=\sigma^2\alpha^{2\nu}$. When $d\le3$, $\log\phi$ is the only jet term and the range $\alpha$ is a nuisance: changing $\alpha$ with $\phi$ held fixed affects only the remainder. When $d\ge4$, both are jet terms.
+
+Our results hold under five conditions, stated precisely as Assumptions~\ref{S-ass:ellip}--\ref{S-ass:ident} in Section~\ref{S-sec:mainass} of the Supplementary Material. First, the spectral density decays like the same power $|\omega|^{-2\beta}$ in every direction, with $\beta>d/2$. Second, at high frequencies each jet term changes the spectral density by at most the amount its order allows, and the nuisance coordinates by less than any jet term. Third, the design has no large gaps: every point of the domain is within distance about $n^{-1/d}$ of an observation, which holds for grids, jittered grids and, almost surely, independent uniform points. Fourth, each jet term is learned at the fastest possible rate, which can fail if the observations are clustered, and no term is asymptotically a combination of the others. Fifth, the likelihood has no distant near-maximisers: parameter values many standard errors from the truth are clearly distinguishable from it. The first two conditions concern the model, the third the design, and the last two the model and the design together. For the Mat\'ern model, all five hold on grids; with the smoothness known they also hold on jittered grids and, for $d\le4$, on independent uniform points (Supplementary Material). A few parts of the theorems use further conditions, stated where they are used.

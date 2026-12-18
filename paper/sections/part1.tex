@@ -1,0 +1,104 @@
+\section{Part I: without measurement error}\label{sec:partI}\label{sec:part1}\label{sec:part3}
+This part treats data observed without error: Theorem~\ref{thm:main1} for any design, Theorem~\ref{thm:main2} for regular grids, their consequences (Section~\ref{sec:part1cons}) and the
+comparison with the spectral moment estimator of \citet{Castruccio2026} (Section~\ref{sec:closedformgrid}).
+By Theorem~\ref{thm:efficiency}, efficient estimators have asymptotic variance equal to the inverse of the Fisher information, so our aim is to characterize it: its order gives the convergence rate of each
+coordinate, and its value the asymptotic variance.
+Throughout, the notation is that of Section~\ref{sec:efficiency}.
+
+\paragraph{Summary of Theorem~\ref{thm:main1} (any design)} The theorem answers three questions in turn. Part~(a): how much can any design of $n$ points
+tell us about each jet term? About the leading term $\tau$ every design carries the same information, $n/2$; about a term of
+higher order $\gamma$ no design carries more than order $n^{1-2\gamma/d}$, or $\log n$ at the boundary order $d/2$, and designs without large gaps reach
+these bounds, exactly at the boundary order and below it up to a factor that grows more slowly than any power of $n$. The asymptotic variance is therefore explicit for the leading term, $2/n$ on every
+design, and at the boundary order, $1/(\kappa_j\log n)$; for the other terms only a bound on the information is explicit, and the variance is the inverse of the exact information of the design at hand,
+computed numerically. Part~(b): when the information has these orders, Theorem~\ref{thm:efficiency} applies, so the one-step estimator and
+maximum likelihood are efficient. Part~(c): the same holds when the smoothness is estimated as well. In that case $\tau$ and $\beta$ are almost
+indistinguishable at the frequencies the data see, and the theorem is stated for the level of the spectral density at the sampling frequency,
+$\tau^{\mathrm c}=\tau-2(\beta-\beta_0)\frac1d\log n$, instead of $\tau$ (Section~\ref{S-sec:outline-thm2}).
+
+\begin{theorem}[Any design]\label{thm:main1}
+Let the conditions of Section~\ref{sec:setting} hold, and consider any design of $n$ points in $D$.
+\begin{enumerate}[label=(\alph*),ref=\thetheorem(\alph*)]
+\item\label{thm:designs} \emph{Information.}
+\begin{enumerate}[label=(\roman*)]
+\item every design gives the same information about the leading term of the jet, $(I_n)_{\tau\tau}=n/2$;
+\item for a jet term $\theta_j$ of order $\gamma_j$, no design gives information of more than order $n^{1-2\gamma_j/d}$ if $\gamma_j<d/2$, or more than $\kappa_j\log n\{1+o(1)\}$ at the boundary order $\gamma_j=d/2$, with explicit constants $\kappa_j$. Designs without large gaps come close to these bounds: below the boundary order they reach them up to a factor that grows more slowly than any power of $n$, and at the boundary order they reach them exactly. At the boundary order this remains true when the other terms are estimated too, provided they are of lower order and cannot be confused with it asymptotically;
+\item since information limits precision, no estimator of a term $\theta_J$ of the boundary order, on any design, can have mean squared error below $1/(\kappa_J\log n)$, the inverse of this bound, uniformly near the truth, whether or not the other terms are known.
+\end{enumerate}
+\item\label{thm:genlan}\label{thm:genmle} \emph{Efficiency: known smoothness.} Let the smoothness be known, and suppose that the information about each jet term grows as fast as~(a) allows and that no term is asymptotically a combination of the others. Then no estimator does better than the bound of Theorem~\ref{thm:efficiency}, whatever the value of the nuisance,
+and the one-step estimator attains it. So does maximum likelihood, with the nuisance fixed or maximised jointly, when the likelihood has no distant near-maximisers.
+\item \emph{Efficiency: unknown smoothness.} With the smoothness unknown and $\tau$ replaced by its centred version $\tau^{\mathrm c}$, the conclusions of~(b) for the one-step estimator hold under the same conditions. On designs whose points are evenly spread, maximum likelihood, with the nuisance fixed or maximised jointly, is efficient too, provided a change of the smoothness changes the shape of the
+spectral density in every band of frequencies.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Precise conditions and proof.} Section~\ref{S-sec:outline-thm2} of the Supplementary Material.
+
+\noindent For the leading term and the boundary coefficients the information therefore depends, to first order and for designs without
+large gaps, only on $n$ and $|D|$; for coefficients of intermediate order it also depends on the design (Section~\ref{S-sec:gdperiodic}).
+
+\paragraph{Summary of Theorem~\ref{thm:main2} (regular grids)} The theorem answers three questions in turn: (a) what the information is on a grid: to first order it has an explicit form, given below; (b) how to attain the bound without maximising the likelihood: one scoring step from the spectral moment estimator of \citet{Castruccio2026}; (c) the same when the smoothness is estimated.
+The grid has spacing $h$, so it has $n\asymp h^{-d}$ points in $D$. Grid data cannot distinguish frequencies that differ by a multiple of $2\pi/h$, so the relevant spectral density is the \emph{folded} one, $f_h(\omega)=\sum_{q\in\Z^d}f(\omega+2\pi q/h)$, on the cell $C_h=[-\pi/h,\pi/h)^d$.
+On a grid the Fisher information is approximated by the \emph{Whittle information}
+\[
+\tilde I_h(\theta)=\frac{|D|}{2(2\pi)^d}\int_{C_h}s_{\theta,h}(\omega)s_{\theta,h}(\omega)^\top d\omega,\qquad s_{\theta,h}=\nabla_\theta\log f_{\theta,h},
+\]
+where $f_{\theta,h}$ is the folded density with parameter $\theta$. It is the Fisher information the data would have if their Fourier coefficients were independent with variances $f_{\theta,h}$. Theorem~\ref{thm:main2}(a) shows that, as $n\to\infty$, the Fisher information equals the Whittle information to first order.
+The theorem asks that $\tilde I_h$ grow as fast as the second condition of Section~\ref{sec:setting} allows and be nondegenerate once normalised: with $\Delta_h=\diag(\tilde I_h)^{-1/2}$ for the jet terms, $\Delta_h\tilde I_h\Delta_h$ tends to a
+positive definite limit $\Gamma$.
+
+\begin{theorem}[Regular grids]\label{thm:main2}\label{thm:grid}
+Let the conditions of Section~\ref{sec:setting} hold, with the Whittle information nondegenerate and $\log f$ varying slowly in frequency for every $\trem$, and let $I_h(\trem)$ be the
+Fisher information at $(\tjetz,\trem)$, in centred coordinates if the smoothness is unknown. Theorems~\ref{thm:efficiency} and~\ref{thm:main1} apply. In addition:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Information.} As $h\to0$, the Whittle information at the truth approximates the Fisher information for every $\trem$:
+$\Delta_h\{I_h(\trem)-\tilde I_h(\tjetz,\tremz)\}\Delta_h\to0$. Therefore the asymptotic variances of Theorems~\ref{thm:efficiency} and~\ref{thm:main1} can be computed explicitly.
+\item \emph{An efficient estimator without maximising the likelihood.} One scoring step from the spectral moment estimator of \citet[Theorem~5]{Castruccio2026}, with the Whittle information in place of the Fisher information, is efficient under the conditions of that theorem.
+\item \emph{Unknown smoothness.} Parts~(a) and~(b) hold with the smoothness unknown.
+\end{enumerate}
+\end{theorem}
+\noindent\emph{Precise conditions and proof.} Section~\ref{S-sec:outline-thm3} of the Supplementary Material.
+
+\noindent Further results are in Sections~\ref{S-sec:designs}, \ref{S-sec:pc-grids} and~\ref{S-sec:complements} of the Supplementary Material. Part~(a) extends to other lattices and, with the smoothness known, to periodic designs. With the smoothness unknown, maximum likelihood on grids is efficient under a weaker condition than in Theorem~\ref{thm:main1}(c): a change of the smoothness need only change the shape of the spectral density at the highest frequencies the grid sees (Theorem~\ref{S-thm:globalmle} of the Supplementary Material). When the smoothness is unknown, the error of $\hat\tau$ is of order $n^{-1/2}\log n$ and asymptotically perfectly correlated with that of $\hat\beta$, as found by \citet{SimasWallin2026}.
+
+For the Mat\'ern range in $d=4$, the Whittle information about $\alpha^2$ is $\tilde I_h=|D|\beta^2\log n\{1+o(1)\}/(64\pi^2)$. This is the same as for every design without large gaps (Theorem~\ref{thm:designs}), so for this parameter the grid is as informative as any such design. This gives the asymptotic variance explicitly, as Corollary~\ref{cor:matern}(b) below states.
+
+\subsection{Implications for the Mat\'ern model and beyond}\label{sec:part1cons}
+Theorems~\ref{thm:main1}--\ref{thm:main2} have several consequences, stated in full in Sections~\ref{S-sec:remlbvm}--\ref{S-sec:coverage} of the Supplementary Material. Here we report only some of the most important. In particular, for the Mat\'ern model on grids, the case most used in practice, we have the following.
+
+\begin{corollary}[Mat\'ern model on grids]\label{cor:matern}
+Let $f=C_\nu\sigma^2\alpha^{2\nu}(\alpha^2+|\omega|^2)^{-\nu-d/2}$, with $\nu$ known or unknown, and $\phi=\sigma^2\alpha^{2\nu}$.
+\begin{enumerate}[label=(\alph*)]
+\item If $d\le3$, the range cannot be estimated consistently (it is a nuisance), but it does not affect the bounds below.
+With $\nu$ known, the bound for $\log\phi$ is $2/n$ whatever the true range. It is attained by the one-step estimator and by maximum likelihood, whether the range is fixed at any value or, as is common in practice, the likelihood is also maximised over the range; in the latter case the fitted range converges to a random limit that depends on the particular realisation of the field, not to the true range.
+With $\nu$ unknown, the estimates of $\log\phi$ and $\nu$ are almost perfectly correlated, so we use a reparametrisation of $\log\phi$ that removes this collinearity (Theorem~\ref{thm:main1}(c)). Both the reparametrised $\log\phi$ and $\nu$ are learned at rate $n^{-1/2}$; their bound is again the same for every range, and the same estimators attain it.
+\item If $d=4$, the best possible variance of an estimator of $\alpha^2$ is $16\pi^2/\{|D|\beta^2\log(1/h)\}$, with $\nu$ known or unknown, and the
+one-step estimator from the spectral moment estimator and maximum likelihood attain it.
+\item If $d\ge5$, all parameters are jet terms, $\alpha^2$ is learned at rate $h^{d/2-2}$, and $\Gamma$ is the normalised Gram matrix of
+explicit functions on $[-\pi,\pi)^d$.
+\end{enumerate}
+\end{corollary}
+\noindent\emph{Proof.} Section~\ref{S-sec:outline-cor1} of the Supplementary Material.
+
+\noindent For the Mat\'ern family, the spectral moment estimator is within a few standard errors of the truth, as the one-step estimator requires, in dimension $d\le6$.
+
+\paragraph{Off the grid} For the Mat\'ern family with $\nu$ known, maximum likelihood of $\log\phi$ in $d\le3$ has variance $2/n$ whatever the range, fixed or estimated, for any design, which contains the results of
+\citet{Ying1991}, \citet{Zhang2004}, \citet{DuZhangMandrekar2009}, \citet{WangLoh2011} and \citet{KaufmanShaby2013} and adds efficiency and the behaviour of the estimated range.
+
+\paragraph{Beyond the Mat\'ern model} Some other important consequences are not specific to the Mat\'ern model: they hold for every model the theory covers. With an unknown mean, restricted (REML) and profile maximum likelihood have the same limit as maximum likelihood with a known mean, and the posterior distribution is asymptotically normal around the efficient estimator. Moreover, only the jet needs to be modelled correctly: if the model differs from the true spectral density only in terms beyond the jet, maximum likelihood and the one-step estimator behave as if the model were correct, and knowing those terms would not help; errors that reach into the jet do matter. The generalised Wendland covariance of \citet{BevilacquaFaouziFurrerPorcu2019} is covered in $d\le3$ when its shape parameter exceeds an explicit threshold, assuming that its spectral density is positive, which we checked numerically.
+
+
+\subsection{Gain over the spectral moment estimator}\label{sec:closedformgrid}\label{sec:closedformquad}
+On a grid, the spectral moment estimator of \citet{Castruccio2026}, a tapered quadratic form of the data, converges at the same rate as maximum likelihood but is suboptimal; the precise statements and the numerical illustrations are in Sections~\ref{S-sec:quad}, \ref{S-sec:numerics} and~\ref{S-sec:num:more} of the Supplementary Material. Corollary~\ref{cor:closedform} identifies the two sources of the loss: the taper and the frequencies it uses.
+
+\begin{corollary}[Spectral moment estimator on grids]\label{cor:closedform}
+On a grid, under the conditions of Theorem~\ref{thm:main2} and those under which the spectral moment estimator of \citet{Castruccio2026} has a central limit theorem, the spectral moment estimator converges at the same rate as maximum likelihood, but it is suboptimal: its efficiency (the bound divided by its asymptotic variance) is below one. The loss has two sources.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{The taper.} The taper $\chi$ down-weights the data near the boundary of $D$ to avoid edge effects. For the Mat\'ern range in $d=4$, and for the coefficient of the boundary order whenever the spectral density depends linearly on its coefficients, the taper is the only loss, and the efficiency is the taper efficiency $\eff_{\mathrm{tap}}=(\int\chi^2)^2/(|D|\int\chi^4)\le1$, equal to one only for a flat taper.
+\item \emph{The frequencies used.} The frequencies observed on a grid of spacing $h$ fill a cube of side $2\pi/h$. For the leading term, with the smoothness known and the estimator using only the frequencies in a ball of radius $c\pi/h$, $0<c<1$, a second factor enters, the frequency efficiency $\eff_{\mathrm{freq}}=|\{u\in\R^d:|u|\le c\pi\}|/(2\pi)^d<1$, the fraction of the cube covered by the ball, and the efficiency is $\eff_{\mathrm{tap}}\eff_{\mathrm{freq}}$.
+\end{enumerate}
+\end{corollary}
+\noindent\emph{Proof.} Section~\ref{S-sec:outline-cor2} of the Supplementary Material.
+
+\noindent The taper efficiency $\eff_{\mathrm{tap}}$ can be taken arbitrarily close to one \citep[Remark~4]{Castruccio2026}, but the frequency efficiency cannot: even as $c\to1$, $\eff_{\mathrm{freq}}$ tends to $|B_1|/2^d<1$ for $d\ge2$, with $|B_1|$ the volume of the unit ball. In the simulation of \citet[Section~4.3]{Castruccio2026}, in $d=2$ with frequencies used up to $80\%$ of the grid's highest frequency, the efficiency is $\eff_{\mathrm{tap}}\eff_{\mathrm{freq}}\approx0.36\times0.50\approx0.18$, which matches the observed loss: maximum likelihood was about $2.4\approx1/\sqrt{0.18}$ times more precise in standard deviation. One Fisher-scoring step from the spectral moment estimator recovers this loss, with known or unknown smoothness. 
+
+\paragraph{Off the grid} On irregular designs the integrals in the spectral moment estimator cannot be computed exactly from the data and must be approximated by sums over the observation points. For random points this approximation adds noise, so the estimator can use only a narrower band of frequencies than on a grid, and it then converges more slowly than maximum likelihood: for the leading term the gap grows with $n$, and for a term of the boundary order the variance is larger by a constant factor that also reflects the narrower band.

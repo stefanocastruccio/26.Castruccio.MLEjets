@@ -1,0 +1,46 @@
+\section{Guide to the supplementary material}\label{sec:guide}
+\paragraph{Three levels} The main text states the results, explains why they matter and says where each is proved: after each theorem and corollary it points to Section~\ref{sec:outlines} of this supplement, which outlines the proof and says where the complete proof is. The journal supplement states, with their exact hypotheses, the
+five tools on which all proofs rest and their application to general designs, regular grids, measurement error, an unknown mean, posterior distributions and
+misspecification. It states the efficiency theorem of the main text (Theorem~\ref{M-thm:efficiency}) as the likelihood theorem of Section~\ref{sec:toollik}, and proves the four case theorems from the tools: Sections~\ref{sec:designs}, \ref{sec:pc-grids} and~\ref{sec:nugget} contain these proofs. The proofs of
+the tools themselves (Sections~\ref{sec:tooltrace}--\ref{sec:toolfar}) and of the results on an unknown mean, posterior distributions and misspecification (Sections~\ref{sec:remlbvm}--\ref{sec:semipar}) are replaced by
+pointers to the sections of the complete supplement that contain them, and remarks, examples and numerical discussion are left to the complete supplement. The \emph{complete supplement} (\texttt{supplement\_full.pdf}, available in the public repository of the paper,
+\url{https://github.com/stefanocastruccio/26.Castruccio.MLEjets}) contains, in addition, these proofs, the remarks and examples, and all numerical checks;
+its sections, results and equations are numbered with the prefix F, and references to it carry that prefix.
+
+\paragraph{The five tools} The same arguments recur for grids, for general designs and with measurement error. Each is stated once, with its
+hypotheses listed, and proved once.
+\begin{enumerate}
+\item \emph{The trace representation} (Section~\ref{sec:tooltrace}). The observations span an $n$-dimensional subspace $V$ of a Hilbert space
+$\mathcal H$ ($L^2(f_0)$, or $L^2(f_0)\oplus\ell^2$ with measurement error); covariances become compressions $\Pi G\Pi$ of multiplication operators, the
+Fisher information a trace, and the likelihood ratio a Gaussian quadratic form. The spectral measure $\mu$ of the design, with density the
+Christoffel function times $f_0$, controls every trace; a Landau-type bound shows that this density is at most $(1+\varepsilon)|D|(2\pi)^{-d}$ at high
+frequencies, for every design.
+\item \emph{Test vectors} (Section~\ref{sec:tooltest}). A single lemma turns approximately orthonormal vectors in $V$, concentrated near
+frequencies $k$, into a lower bound on the information. Four constructions supply such vectors: tapered exponentials on grids, local polynomial
+reproduction on designs without large gaps, a band-$L^2$ estimate on quasi-uniform designs, and small-weight reproduction on locally regular and
+random designs.
+\item \emph{Identifiability} (Section~\ref{sec:toolkl}). A lower bound on the Kullback--Leibler divergence, from test vectors in signal directions and
+from the noise directions of $V$; one proposition reduces every identifiability bound to a band lower bound and a test-vector inequality.
+\item \emph{The likelihood theorem} (Section~\ref{sec:toollik}). From a short list of facts about $\Pi$ and the multiplication operators (two-sided
+bounds, small operator norms on the local scale, Hilbert--Schmidt bounds through $\mu$, normalisation, low frequencies) and an identifiability
+bound, it proves local asymptotic normality, the minimax bound, stability in the nuisance and contiguity, the one-step estimator, maximum
+likelihood with the nuisance fixed or maximised, REML and profile likelihood, and the Bernstein--von Mises theorem; and, for designs dense in $D$,
+the statements about the field on $D$. Theorem~\ref{M-thm:efficiency} of the main text is this theorem with the norming $\diag(I_n)^{-1/2}$ (Section~\ref{sec:lk-mainthm} gives the correspondence of its conditions and parts). One verification theorem derives these facts from pointwise bounds on the symbols and the norming, in every setting.
+\item \emph{The far region} (Section~\ref{sec:toolfar}). With the smoothness unknown, the likelihood ratio is unbounded far from the true smoothness;
+brackets, a sparse statistic and a Hellinger affinity bound show that the likelihood there is smaller than at the truth, on grids, on quasi-uniform
+designs and with measurement error. One theorem combines this with the likelihood theorem on the near region, for maximum likelihood, REML and profile
+likelihood and the posterior.
+\end{enumerate}
+
+\paragraph{Applications} Each application states its results with their exact assumptions, verifies the hypotheses of the tools, and plugs in.
+They follow the order of the main text, first without and then with measurement error. The main text is organised around one efficiency theorem, Theorem~\ref{M-thm:efficiency}, and four case theorems, each of which verifies its conditions and computes the limit information: Theorem~\ref{M-thm:main1} (any design) and Theorem~\ref{M-thm:main2} (regular grids) without measurement error, Theorem~\ref{M-thm:main3} (any design) and Theorem~\ref{M-thm:main4} (regular grids) with it; every other result is a corollary of one of them. The main text states two corollaries, on the Mat\'ern model and the spectral moment estimator on grids (Corollaries~\ref{M-cor:matern} and~\ref{M-cor:closedform}); the others, which it describes in words, are stated here with their exact hypotheses (Corollaries~\ref{cor:verify}, \ref{cor:field}, \ref{cor:reml}, \ref{thm:bvm}, \ref{thm:semipar} and~\ref{cor:quad}), as are the global conditions for maximum likelihood on grids (Section~\ref{sec:gridglobal}). Without measurement error, Section~\ref{sec:designs} proves Theorem~\ref{M-thm:main1}: information bounds (part~(a)), the conditions of Theorem~\ref{M-thm:efficiency} for general designs (part~(b)), the statements about the field on $D$ (Corollary~\ref{cor:field}), the designs and models covered (Corollary~\ref{cor:verify}), periodic
+designs, quasi-uniform designs (part~(c) and Corollary~\ref{cor:verify}(d)), and the comparison with the quadrature version of the spectral moment estimator on random designs (Corollary~\ref{cor:quad}); Section~\ref{sec:pc-grids} proves
+Theorem~\ref{M-thm:main2} and the comparison with the spectral moment estimator on grids (Corollary~\ref{M-cor:closedform}). With measurement error, Section~\ref{sec:nugget} proves Theorems~\ref{M-thm:main3} and~\ref{M-thm:main4}, and bounds the constants off the grid by the local density of the design (Proposition~\ref{prop:density}).
+For both, Section~\ref{sec:remlbvm} treats an unknown mean and posterior distributions, and Section~\ref{sec:semipar} misspecification beyond the jet. Section~\ref{sec:coverage} lists earlier results, with the theorem of this paper that contains each of them or the hypothesis that fails. Section~\ref{sec:numerics} contains the simulation study (without measurement error, with unknown smoothness and with the range estimated) and the practical guidance that the main text shortens, Section~\ref{sec:num:more} two further numerical studies that it summarises in one sentence each, and Section~\ref{sec:complements} gives in full the passages that the main text shortens (explanations of the conditions, comments on the results, practical meaning and the discussion of the scope of the theory). Section~\ref{app:numerics} contains exact information computations and simulation tables.
+
+\paragraph{Status of the results} Table~\ref{tab:status} lists every result of the main text (each headline theorem by part) and the corollaries moved from it to this supplement, where it is proved and its status. The same information, with the dependencies between results, is in the machine-readable file \texttt{status/results.yaml} of the repository.
+
+\paragraph{How the paper was prepared} The use of artificial intelligence tools is described in the Acknowledgements of the main text.
+
+\begin{center}\captionof{table}{Status of the results of the main text.}\label{tab:status}\end{center}
+\input{supp/status_table}

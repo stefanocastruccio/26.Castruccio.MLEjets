@@ -1,0 +1,479 @@
+\section{The likelihood theorem}\label{sec:toollik}
+Theorem~\ref{thm:lk-main} proves once the likelihood theory used throughout: local asymptotic normality and efficiency, the one-step estimator, nuisance parameters and contiguity, maximum
+likelihood, REML and profile likelihood, and Bernstein--von Mises. The proofs are computations with Gaussian quadratic forms in the representation of Section~\ref{sec:tooltrace}; the design enters only
+through the hypotheses of Section~\ref{sec:lk-hyp}, which the applications verify. Section~\ref{sec:lk-field} treats the field on $D$.
+
+\subsection{Setting and notation}\label{sec:lk-setting}
+The parameter is $p=(\tjet,\trem)$. The vector $\tjet\in\R^q$ collects the coordinates learned at a rate: the jet coordinates (centred if the smoothness is unknown) and, with measurement
+error, $\sigma_\epsilon^2$, whose index we write $\epsilon$; the other indices $a$ are \emph{jet coordinates}. The nuisance is $\trem\in\R^r$. The truth is $p_0=(\tjetz,\tremz)$, $P_p$ is the law of the $n$
+observations, $P_0=P_{p_0}$, and $\Sigma_p$ is their covariance matrix.
+
+\emph{Representation} (Section~\ref{sec:tooltrace}). Let $\mathcal H=L^2(f_0)$ without noise and $\mathcal H=L^2(f_0)\oplus\ell^2(T_n)$ with noise, $f_0=f_{p_0}$, $V\subset\mathcal H$ the span of the observation vectors,
+$\Pi$ the orthogonal projection onto $V$, and $Z=\Sigma_0^{-1/2}Y\sim\mathcal N(0,I_n)$, identified with a standard Gaussian vector on $V$. Frequencies range over $\R^d$, or, for grids in the folded representation,
+over the cell $C_h$, with $|\omega|$ the distance to the dual lattice. A \emph{symbol} is an operator $G=g\oplus c$ on $\mathcal H$, multiplication by a real even function $g$ on the first summand and by a constant $c$ on the
+second (absent without noise); symbols commute, and $\Pi G\Pi$ is a real symmetric matrix in the coordinates of $Z$. For every $p$,
+\[
+\Sigma_0^{-1/2}\Sigma_p\Sigma_0^{-1/2}=I+E_p,\qquad E_p=\Pi R_p\Pi|_V,\qquad R_p=r_p\oplus r_{\mathrm n},\quad r_p=\frac{f_p}{f_0}-1,\quad r_{\mathrm n}=\frac{\sigma_\epsilon^2}{\sigma_{\epsilon,0}^2}-1,
+\]
+and the derivatives of $\Sigma_0^{-1/2}\Sigma_p\Sigma_0^{-1/2}$ are represented by $\Pi(\partial R_p)\Pi$ wherever the bounds (E), (N) below hold (differentiation under the integral). The noise part $r_{\mathrm n}$ is affine
+in $\sigma_\epsilon^2$ and does not depend on the other coordinates; $r_p$ does not depend on $\sigma_\epsilon^2$.
+
+\emph{Local coordinates.} Fix a diagonal norming matrix $\Delta=\Delta_n$ with positive entries (in the applications $\Delta_n=\diag(I_n)^{-1/2}$ at $p_0$), let $u=\Delta^{-1}(\tjet-\tjetz)$, write $R_{u,\trem}$, $E_{u,\trem}$,
+$P_{u,\trem}$ for the quantities at $(\tjetz+\Delta u,\trem)$, and $\partial_{u_a}=\Delta_{aa}\partial_{\tjets{a}}$. Let $L_n(u,\trem)=\log(dP_{u,\trem}/dP_0)$, $L_n(\trem)=L_n(0,\trem)$, $I_n(\trem)$ the Fisher information for $\tjet$
+at $(\tjetz,\trem)$, $\Gamma_n(\trem)=\Delta I_n(\trem)\Delta$ and $\Gamma_n=\Gamma_n(\tremz)$. With $B_a=\Pi(\partial_{u_a}R_{0,\tremz})\Pi$ and $B_u=\sum_au_aB_a$, the normalised score $Z_n=\Delta\nabla_{\tjet}\log p_{\tjet,\tremz}|_{\tjetz}$ satisfies
+\begin{equation}\label{eq:lk-score}
+u^\top Z_n=\tfrac12\big\{Z^\top B_uZ-\tr B_u\big\},\qquad u^\top\Gamma_nu=\tfrac12\|B_u\|_\HS^2=\tfrac12\tr(\Pi S_v\Pi S_v),\quad v=\Delta u,
+\end{equation}
+where $S_v=\sum_av_a\partial_aR_{p_0}$ (Lemma~\ref{lem:lk-quad}). $Z_n(\trem)$ is the normalised score at $(\tjetz,\trem)$, with the same $\Delta$.
+
+\emph{Norms.} For a symbol $G=g\oplus c$, $\sigma(G)=\sup\{\|Gw\|:w\in V,\|w\|=1\}=\|G\Pi\|_{\mathrm{op}}$ and $\|G\|_\mu^2=\int g^2\,d\mu+c^2n$, with $\mu$ the measure of (F3). We use: $\|\Pi G\Pi\|_{\mathrm{op}}\le\sigma(G)\le\max\{\sup|g|,|c|\}$;
+$\sigma$ is a seminorm and $\sigma(\int_0^1G_t\,dt)\le\int_0^1\sigma(G_t)\,dt$; $\|\Pi G\Pi\|_\HS\le\|G\Pi\|_\HS$; for self-adjoint $X,Y$ on $V$, $|\tr(XY)|\le\|X\|_\HS\|Y\|_\HS$ and $|\tr(XY)|\le\|X\|_{\mathrm{op}}\|Y\|_1$; and
+$\|\Pi G\Pi\|_1\le\tr(\Pi|G|\Pi)$, since $\Pi G\Pi=\Pi G_+\Pi-\Pi G_-\Pi$.
+
+\begin{lemma}[Likelihood algebra]\label{lem:lk-quad}
+Let $I+E=I+E_p$ be invertible on $V$, with eigenvalues $1+\lambda_i$, $N=E(I+E)^{-1}$ and $\psi(\lambda)=\log(1+\lambda)-\lambda/(1+\lambda)$. Then
+\[
+\log\frac{dP_p}{dP_0}=\mathcal V(p)-\mathcal K(p),\qquad\mathcal V(p)=\tfrac12\{Z^\top NZ-\tr N\},\qquad\mathcal K(p)=\tfrac12\sum_i\psi(\lambda_i)=\E_0\log\frac{dP_0}{dP_p},
+\]
+and $\E_p\log(dP_p/dP_0)=\frac12\sum_i\{\lambda_i-\log(1+\lambda_i)\}$. If the $1+\lambda_i$ lie in $[c,C]$, both divergences lie between $c'\|E\|_\HS^2$ and $C'\|E\|_\HS^2$; for $\mathcal K=\frac12\sum_i\psi(\lambda_i)$, $c'=c_\psi/2$ and $C'=C_\psi/2$, where
+$c_\psi\lambda^2\le\psi(\lambda)\le C_\psi\lambda^2$ on $[c-1,C-1]$. With $B_a(p)=\Pi(\partial_{u_a}R_p)\Pi$ and $W_a=(I+E)^{-1}B_a(p)(I+E)^{-1}$,
+\begin{equation}\label{eq:lk-scorep}
+\partial_{u_a}\log p_p=\tfrac12\{Z^\top W_aZ-\tr W_a\}-\tfrac12\tr(W_aE),\qquad(\Delta I_n(p)\Delta)_{ab}=\tfrac12\tr\big((I+E)^{-1}B_a(p)(I+E)^{-1}B_b(p)\big).
+\end{equation}
+For real symmetric $N$, $\E(Z^\top NZ-\tr N)=0$ and $\E(Z^\top NZ-\tr N)^2=2\|N\|_\HS^2$; for $X$ in the second Wiener chaos of $Z$ and $s\ge2$, $\E|X|^s\le C_s(\E X^2)^{s/2}$ \citep[Theorem~5.10]{Janson1997}.
+\end{lemma}
+\begin{proof}
+The log-likelihood ratio is $-\frac12\log\det(I+E)-\frac12Z^\top\{(I+E)^{-1}-I\}Z=-\frac12\log\det(I+E)+\frac12Z^\top NZ$, and $\frac12\tr N-\frac12\log\det(I+E)=-\frac12\sum_i\psi(\lambda_i)$; $\E\mathcal V=0$. The other divergence
+is $\frac12\{\tr(I+E)-n-\log\det(I+E)\}$. Both $\psi(\lambda)$ and $\lambda-\log(1+\lambda)$ vanish to second order at $0$ and are positive elsewhere, which gives the two-sided bounds. The score is
+$\frac12\{Y^\top\Sigma_p^{-1}\partial\Sigma_p\Sigma_p^{-1}Y-\tr(\Sigma_p^{-1}\partial\Sigma_p)\}$; in the coordinates of $Z$, $\Sigma_p^{-1}\partial\Sigma_p\Sigma_p^{-1}$ becomes $W_a$, and $\tr((I+E)^{-1}B_a)=\tr W_a+\tr(W_aE)$ because
+$(I+E)^{-1}-(I+E)^{-2}=(I+E)^{-1}E(I+E)^{-1}$. The information is $\frac12\tr(\Sigma_p^{-1}\partial_a\Sigma_p\Sigma_p^{-1}\partial_b\Sigma_p)$. At $p_0$, $E=0$ and $W_a=B_a$, which gives~\eqref{eq:lk-score}.
+\end{proof}
+
+\subsection{Hypotheses}\label{sec:lk-hyp}
+Constants $c,C,C_0$ do not depend on $n$ or on the parameter. ``For $|u|\le T$'' means for every fixed $T$ and all large $n$.
+\begin{enumerate}[leftmargin=2.2em]
+\item[(P)] \emph{Sets.} $\mathcal U_n\subset\R^q$ is convex and contains $\{|u|\le T\}$. $U_n\subset\R^q$, the set over which the likelihood is maximised, contains $\{|u|\le T\}$, and $U_n^+\subset\mathcal U_n$, where $U_n^+$ is the union of the
+closed unit cubes $k+[0,1]^q$, $k\in\Z^q$, that meet $U_n$. $H\subset\R^r$ is compact, convex and contains $\tremz$; it has nonempty interior in its affine hull, of dimension $r_H$ (it may be a point), and derivatives in $\trem$
+are taken in that affine hull. $H_1\subset H$ is closed and nonempty, the set over which the nuisance is maximised ($H_1=H=\{\tremz\}$ without nuisance).
+\item[(F1)] \emph{Two-sided bounds.} For $(u,\trem)\in\mathcal U_n\times H$, the spectrum of $I+E_{u,\trem}$ on $V$ lies in $[c_1,C_1]$, and $\sigma(R_{u,\trem})\le C_1$.
+\item[(F2)] \emph{Restricted norms.} For every $T$ and every coordinate $a$, $\sup\{\sigma(\partial_{u_a}R_{u,\trem}):|u|\le T,\ \trem\in H\}\to0$.
+\item[(F3)] \emph{Bessel bounds.} There is a measure $\mu$ on the frequency space with $\|G\Pi\|_\HS\le\|G\|_\mu$ and $\tr(\Pi|G|\Pi)\le\int|g|\,d\mu+|c|n$ for every symbol $G=g\oplus c$.
+\item[(F4)] \emph{Normalisation.} The eigenvalues of $\Gamma_n$ lie in $[c,C]$. There are nonnegative functions $M_a$ (\emph{normalised envelopes}) for the jet coordinates with
+$\int M_a^2\,d\mu\le C$, $\int M_a^4\,d\mu\to0$ and $\sup_{|\omega|\le A}M_a\to0$ for every $A$; with noise, $\Delta_{\epsilon\epsilon}^2n\le C$ and $\Delta_{\epsilon\epsilon}\to0$.
+\item[(F5)] \emph{Low frequencies.} For every $A\ge1$ and measurable $g$: $\int_{|\omega|\le A}|g|\,d\mu\le C_0A^d\sup_{|\omega|\le A}|g|$ and $\int_{|\omega|>A}g^2\,d\mu\le C_0\int_{|\omega|>A}g^2\,d\omega$.
+\item[(E)] \emph{Envelopes.} On $\mathcal U_n\times H$, $r_{u,\trem}(\omega)$ is twice continuously differentiable in $(u,\trem)$, with $|\partial_{u_a}r|\le M_a$ and $|\partial_{u_a}\partial_{u_b}r|\le M_aM_b$ for jet coordinates $a,b$;
+the noise part is $r_{\mathrm n}=\Delta_{\epsilon\epsilon}u_\epsilon/\sigma_{\epsilon,0}^2$.
+\item[(N)] \emph{Nuisance.} With $w'=w_{\gamma'}$ (on grids $m_{\gamma'}$) and $2\gamma'>d$, on $\mathcal U_n\times H$: the \emph{first-order bounds} $|\partial_{\trem} r|\le Cw'$ and $|\partial_{u_a}\partial_{\trem} r|\le M_aw'$, and $|\partial_{\trem}^2r|\le Cw'$.
+The nuisance does not act on the noise part.
+\item[(K)] \emph{Identifiability.} For $u\in U_n$, the Kullback--Leibler divergence between $P_{u,\tremz}$ and $P_0$, in either direction, is at least $c|u|^2-C$.
+\item[(B)] \emph{Base point $\trem$.} For the representation at the base point $(\tjetz,\trem)$ (with $f_0$, $\Pi$, $Z$, $\mu$, $R$ those of $P_{\tjetz,\trem}$), (F2)--(F4) except the eigenvalue condition of (F4), and (E),
+hold with $H=\{\trem\}$, $\mathcal U_n=\{|u|\le T\}$, the same constants and the same $\Delta$.
+\end{enumerate}
+The \emph{local hypotheses} are (F2)--(F4) and (E) with $H=\{\tremz\}$ and $\mathcal U_n=\{|u|\le T\}$. \emph{All the hypotheses} are (P), (F1)--(F5), (E), (N), (K) and (B) at every $\trem\in H$; they imply the hypotheses of
+Theorem~\ref{thm:lk-main}(c) at every $\trem\in H$, since $H$ is convex and $0\in\mathcal U_n$.
+
+\begin{theorem}[Verification]\label{thm:lk-verify}
+Let $\mathcal U_n$ be convex and $H$ compact and convex, $\partial_a=\partial_{\tjets{a}}$, and, with constants independent of $n$:
+\begin{enumerate}[label=(V\arabic*),leftmargin=2.6em]
+\item $\mu$ satisfies (F3) and $d\mu/d\omega\le C_0$ (so (F5) holds); e.g.\ $\mu_T$, $\mu^\epsilon_T$ (Lemma~\ref{lem:gdhs}(a)--(b), the base density satisfying Assumption~\ref{ass:tr-density}(i)) or
+$\Pi(\omega,\omega)\,d\omega$ on $C_h$ (Lemma~\ref{lem:pc-facts}).
+\item On $\mathcal U_n\times H$, $r$ is $C^2$ in $(\tjet,\trem)$, does not depend on $\sigma_\epsilon^2$ (or $\sigma_\epsilon^2$ is a jet coordinate of $r$ and there is no second summand), and, for envelopes $m_a\ge0$, $w'=w_{\gamma'}$ ($m_{\gamma'}$ on grids) with $2\gamma'>d$, and a weight $e_n\ge1$,
+$|\partial_ar|\le Cm_ae_n$, $|\partial_a\partial_br|\le Cm_am_be_n$, $|\partial_{\trem} r|,|\partial_{\trem}^2r|\le Cw'e_n$, $|\partial_a\partial_{\trem} r|\le Cm_aw'e_n$. Either \emph{(bounded case)} $e_n=1$ and $1+r\in[c,C]$, or
+\emph{(truncated case)} $e_n=(1+|\omega|)^{\kappa_n}$, $\kappa_n\to0$, $\kappa_n\log n\le C$, $1+r\le Ce_n$, $1+r\in[c_A,C_A]$ for $|\omega|\le n^A$ (every $A$), $f_0\le C(1+|\omega|)^{-2\beta_0}$ with $2\beta_0>d$,
+$\varkappa\le n^C$ (Lemma~\ref{lem:tr-sigma}(c)--(d)) and $m_a\le C\log n+C\log(1+|\omega|)$.
+\item The eigenvalues of $\Gamma_n$ lie in $[c,C]$; for every jet coordinate $\Delta_{aa}^2\int m_a^2\,d\mu\le C$, and $\Delta_{aa}\sup m_a\to0$ or (truncated case) $\Delta_{aa}^4\int m_a^4\,d\mu\to0$ and
+$\Delta_{aa}\sup_{|\omega|\le n^A}m_a\to0$ for every $A$. With noise, $r_{\mathrm n}=\Delta_{\epsilon\epsilon}u_\epsilon/\sigma_{\epsilon,0}^2$, $1+r_{\mathrm n}\in[c,C]$ on $\mathcal U_n$, $\Delta_{\epsilon\epsilon}^2n\le C$, $\Delta_{\epsilon\epsilon}\to0$.
+\end{enumerate}
+Then (F1)--(F5), (E) and (N) hold on $\mathcal U_n\times H$ with $M_a=C_*\Delta_{aa}m_ae_n$ and $w'e_n$ for $w'$ (at most $w_{\gamma''}$, resp.\ $m_{\gamma''}$, for any $\gamma''\in(d/2,\gamma')$). (B) holds at $\trem$ if
+(V1)--(V3), except the eigenvalue bound, hold at the base point $(\tjetz,\trem)$ with the same constants and $\Delta$; in the bounded case, if $f_{\tjetz,\trem}/f_0\in[c,C]$ (folded on grids) and the base density
+at $\trem$ satisfies the hypotheses of (V1).
+\end{theorem}
+\begin{proof}
+(E), (N): $\partial_{u_a}=\Delta_{aa}\partial_a$, and $(1+|\omega|)^{\kappa_n}w_{\gamma'}\le w_{\gamma''}$ for large $n$. (F3), (F5): (V1). \emph{(F1), (F2), bounded case.} The spectrum of $I+E$ on $V$ lies in the range of
+$1+R$, and $\sigma(g\oplus c)\le\max\{\sup|g|,|c|\}$, so $\sigma(R)\le C$ and $\sigma(\partial_{u_a}R)\le C\Delta_{aa}\sup m_a\to0$ (for the noise, $\Delta_{\epsilon\epsilon}/\sigma_{\epsilon,0}^2\to0$). \emph{Truncated case.}
+Let $A=n^{C_2}$. By Lemma~\ref{lem:tr-sigma}(b), $\varkappa\int_{|\omega|>A}g^2f_0\to0$ for $g\in\{r,1+r,\partial_{u_a}r,M_a,M_a^2\}$ when $C_2$ is large (as $\Delta_{aa}\le C$ and $\kappa_n\to0$). For a unit $w\in V$,
+$\langle(I+R)w,w\rangle=\int(1+r)|w_1|^2f_0+\|w_2\|^2(1+r_{\mathrm n})$; the part over $|\omega|\le A$ lies between $c_{C_2}$ and $C_{C_2}$ times $\int_{|\omega|\le A}|w_1|^2f_0$, and the parts over $|\omega|>A$ of
+$\int(1+r)|w_1|^2f_0$ and $\int|w_1|^2f_0$ are at most $\varkappa\int_{|\omega|>A}(1+r)f_0\to0$ and $\varkappa\int_{|\omega|>A}f_0\to0$: (F1). By Lemma~\ref{lem:tr-sigma}(a), $\sigma(g)^2\le\sup_{|\omega|\le A}g^2+\varkappa\int_{|\omega|>A}g^2f_0$,
+which is at most $C$ for $g=r$ and at most $C\Delta_{aa}^2\sup_{|\omega|\le A}m_a^2+o(1)\to0$ for $g=\partial_{u_a}r$ (as $e_n\le C$ there): (F2). \emph{(F4).} $\int M_a^2\,d\mu\le C_*^2\Delta_{aa}^2\int m_a^2e_n^2\,d\mu$ and
+$\int M_a^4\,d\mu$ split at $A$: below $A$, $e_n\le C$, the first is at most $C$ by (V3) and the second at most $C(\Delta_{aa}\sup m_a)^2\Delta_{aa}^2\int m_a^2\,d\mu$, resp.\ $C\Delta_{aa}^4\int m_a^4\,d\mu$, which tends to zero; above
+$A$ both tend to zero (Lemma~\ref{lem:tr-sigma}(a)); $\sup_{|\omega|\le A'}M_a\to0$ by (V3). The noise part and the eigenvalue bound are (V3). Products of envelopes are controlled by
+$\int M_a^2M_b^2\,d\mu\le(\int M_a^4\,d\mu\int M_b^4\,d\mu)^{1/2}$. \emph{(B)} is the theorem at the base point $(\tjetz,\trem)$. In the bounded case, the ratio bound gives $\Sigma_{\tjetz,\trem}\asymp\Sigma_0$, so the
+measure at $(\tjetz,\trem)$ satisfies (V1) and is at most $C\mu$ (on grids, Lemma~\ref{lem:pc-facts} at $F=f_{\tjetz,\trem,h}$), and the symbol bounds relative to $f_{\tjetz,\trem}$ are those relative to
+$f_0$ times a bounded factor.
+\end{proof}
+\noindent \emph{Log-score form.} $|\partial_a\log f|\le Cm_a$, $|\partial_a\partial_b\log f|\le Cm_am_b$ and the analogues in $\trem$ give (V2) with any weight satisfying $1+r\le Ce_n$, as $\partial_ar=(1+r)\partial_a\log f$ and
+$\partial_a\partial_br=(1+r)(\partial_a\partial_b\log f+\partial_a\log f\,\partial_b\log f)$. (K) comes from Section~\ref{sec:toolkl}; with noise, Proposition~\ref{prop:kl-ID} gives divergences at least
+$c'\{Q_n+nr_{\mathrm n}^2\}-C'$ with $r_{\mathrm n}=\Delta_{\epsilon\epsilon}u_\epsilon/\sigma_{\epsilon,0}^2$, and for $\Delta=\operatorname{diag}(I_n)^{-1/2}$, $I_{n,\epsilon\epsilon}\le n/(2\sigma_{\epsilon,0}^4)$
+(Lemma~\ref{gd-lem:bessel}(c)) gives $n\Delta_{\epsilon\epsilon}^2\ge2\sigma_{\epsilon,0}^4$, so $nr_{\mathrm n}^2\ge2u_\epsilon^2$ (for a general diagonal $\Delta$ this lower bound on $n\Delta_{\epsilon\epsilon}^2$, which (F4) does not give, is needed); the eigenvalue bound from Section~\ref{sec:tooltest}, by assumption, or, at other base points,
+from Theorem~\ref{thm:lk-main}(c1).
+
+\begin{lemma}[Consequences of the hypotheses]\label{lem:lk-bounds}
+\begin{enumerate}[label=(\roman*)]
+\item Under the local hypotheses, for $|u|\le T$, $R_u=R_{u,\tremz}=\sum_au_a\partial_{u_a}R_{0,\tremz}+\varrho_u$, where $\varrho_u$ has no noise part and $\|\varrho_u\|_\mu^2\le\frac14q|u|^4\sum_a\int M_a^4\,d\mu\to0$, and
+$\sigma(R_u)\to0$ uniformly.
+\item Under (F4) and (E), at every point where (E) holds: $\|\partial_{u_a}R\|_\mu\le C$ and $\|\partial_{u_a}\partial_{u_b}R\|_\mu\le(\int M_a^4\,d\mu\int M_b^4\,d\mu)^{1/4}\to0$, the second derivatives involving $\epsilon$ being zero.
+\item Under (P), (F4), (F5), (E) and (N), on $\mathcal U_n\times H$: $\|R_{u,\trem}\|_\mu^2\le C(1+|u|^2)$ and $\|\partial_{\trem} R\|_\mu,\|\partial_{u_a}\partial_{\trem} R\|_\mu,\|\partial_{\trem}^2R\|_\mu\le C$.
+\item Under (F4) and (F5), if the first-order bounds of (N) hold on $\{u\}\times[\tremz,\trem]$: $\|R_{u,\trem}-R_{u,\tremz}\|_\mu^2\le C\int w'^2\,d\mu\le C$ (the constant uses $w'\le1$ and the boundedness of $H$). If they hold on $\{0\}\times[\tremz,\trem]$, then, with $r^{\trem}=r_{0,\trem}$,
+$\|\partial_{u_a}R_{0,\trem}-\partial_{u_a}R_{0,\tremz}\|_\mu\to0$, $\int_{|\omega|>A}(r^{\trem})^2\,d\mu\le C\int_{|\omega|>A}w'^2\,d\omega$ and $\int_{|\omega|\le A}|r^{\trem}|\,d\mu\le CA^d$ for $A\ge1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) By Taylor's formula, $\varrho_u=\int_0^1(1-t)\sum_{a,b}u_au_b\partial_{u_a}\partial_{u_b}R_{tu}\,dt$, with no noise part since $r_{\mathrm n}$ is affine in $u_\epsilon$. By (E), $|\varrho_u|\le\frac12(\sum_a|u_a|M_a)^2\le\frac12|u|^2\sum_aM_a^2$,
+and $(\sum_aM_a^2)^2\le q\sum_aM_a^4$. Also $\sigma(R_u)\le\int_0^1\sum_a|u_a|\sigma(\partial_{u_a}R_{tu})\,dt\to0$ by (F2).
+(ii) $\|\partial_{u_a}R\|_\mu^2\le\int M_a^2\,d\mu\le C$ for a jet coordinate, $\|\partial_{u_\epsilon}R\|_\mu^2=\Delta_{\epsilon\epsilon}^2\sigma_{\epsilon,0}^{-4}n\le C$; the second claim is the Cauchy--Schwarz inequality.
+(iv) Integrating $|\partial_{\trem} r|\le Cw'$ along $[\tremz,\trem]$ gives $|r_{u,\trem}-r_{u,\tremz}|\le Cw'$, and the noise parts coincide; by (F5) with $A=1$ and $2\gamma'>d$, $\int w'^2\,d\mu\le C_0+C_0\int w'^2\,d\omega\le C$.
+Integrating $|\partial_{u_a}\partial_{\trem} r|\le M_aw'$ gives $|\partial_{u_a}r_{0,\trem}-\partial_{u_a}r_{0,\tremz}|\le CM_aw'$, and by (F5) and (F4),
+$\int M_a^2w'^2\,d\mu\le C_0A^d\sup_{|\omega|\le A}M_a^2+(1+A)^{-2\gamma'}C$, small for $A$ and then $n$ large. The last two bounds follow from $|r^{\trem}|\le Cw'\le C$ and (F5).
+(iii) Integrating (E) from $0$ to $u$ in $\mathcal U_n$ gives $|r_{u,\tremz}|\le\sum_a|u_a|M_a$ for the jet part, and $r_{\mathrm n}^2n=\Delta_{\epsilon\epsilon}^2u_\epsilon^2n/\sigma_{\epsilon,0}^4\le Cu_\epsilon^2$; with (iv), $\|R_{u,\trem}\|_\mu^2\le C(1+|u|^2)$.
+The derivative bounds follow from (N), $w'\le1$, $\int w'^2\,d\mu\le C$ and $\int M_a^2\,d\mu\le C$.
+\end{proof}
+
+\begin{lemma}[Suprema of chaos fields]\label{lem:lk-sup}
+Let $K$ be a compact convex set with nonempty interior in its affine hull, of dimension $k$, $\nabla$ the gradient along that hull, $s>k$, and $X$ a random field on $K$ with almost surely $C^1$ paths. For $0<\delta\le1$,
+\[
+\E\sup_K|X|^s\le C\delta^{-k}\sup_K\E|X|^s+C\delta^{s-k}\sup_K\E|\nabla X|^s,
+\]
+with $C$ depending on $k$, $s$ and $K$ only, and unchanged when $K$ is translated.
+\end{lemma}
+\begin{proof}
+Morrey's inequality on the convex set $K$ \citep[Chapter~7]{GilbargTrudinger2001} gives $|g(x)-g(y)|\le C|x-y|^{1-k/s}\|\nabla g\|_{L^s(K)}$ for $g\in C^1(K)$. Averaging over $y\in K\cap\{|y-x|\le\delta\}$, of $k$-dimensional volume at least $c\delta^k$,
+$\sup_K|g|\le C\delta^{-k/s}\|g\|_{L^s(K)}+C\delta^{1-k/s}\|\nabla g\|_{L^s(K)}$. Take $g=X$, raise to the power $s$ and use Fubini's theorem.
+\end{proof}
+
+\subsection{The theorem}\label{sec:lk-thm}
+\begin{theorem}[Likelihood theorem]\label{thm:lk-main}
+All limits are as $n\to\infty$; probabilities of events involving maximisers are outer probabilities.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Local asymptotic normality.} Under the local hypotheses, for every bounded sequence $u_n$, under $P_0$, $L_n(u_n,\tremz)=u_n^\top Z_n-\tfrac12u_n^\top\Gamma_nu_n+o_P(1)$;
+$\E Z_n=0$, $\Cov Z_n=\Gamma_n$ and $\Gamma_n^{-1/2}Z_n\Rightarrow\mathcal N(0,I_q)$. Along every subsequence on which $\Gamma_n\to\Gamma$ the model is locally asymptotically normal with norming $\Delta$ and matrix $\Gamma$, so the local
+asymptotic minimax and convolution theorems hold with the bound $\mathcal N(0,\Gamma^{-1})$ for $\Delta^{-1}(T_n-\tjetz)$ (that is, $\mathcal N(0,I_q)$ for $\Gamma^{1/2}\Delta^{-1}(T_n-\tjetz)$).
+\item \emph{Uniform local expansion; one-step estimator.} Under the local hypotheses, for every $T$, under $P_0$,
+\[
+\sup_{|u|\le T}\big|\Delta\nabla_{\tjet}\ell_n(\tjetz+\Delta u,\tremz)-Z_n+\Gamma_nu\big|\to0\ \text{in probability},\qquad\sup_{|u|\le T}\big\|\Delta I_n(\tjetz+\Delta u,\tremz)\Delta-\Gamma_n\big\|\to0,
+\]
+where $\ell_n$ is the log-likelihood and $I_n(p)$ the Fisher information for $\tjet$ at $p$. Let the hypotheses of~(c) hold at $\tremu{*}$, let $\Delta^{-1}(\ttjet-\tjetz)=O_P(1)$ under $P_0$, and
+$\htjet=\ttjet+\hat I^{-1}\nabla_{\tjet}\ell_n(\ttjet,\tremu{*})$, with $\hat I=I_n(\ttjet,\tremu{*})$ or any $\hat I$ with $\Delta\{\hat I-I_n(\ttjet,\tremu{*})\}\Delta\to0$ in $P_0$-probability ($\htjet=\ttjet$ if
+$\ell_n(\cdot,\tremu{*})$ is not differentiable at $\ttjet$ or $\hat I$ is singular). Then $\Delta^{-1}(\htjet-\tjetz)=\Gamma_n^{-1}Z_n(\trem)+o_P(1)$
+under $P_{\tjetz,\trem}$, for every $\trem$ at which the hypotheses of~(c) hold.
+\item \emph{Nuisance.} Let $\trem\in\R^r$, and assume: the local hypotheses and (F5); the spectrum of $I+E_{0,\trem}$ on $V$ lies in $[c_1,C_1]$; on the segment $[\tremz,\trem]$, $r_{0,\tremp}$ and $\partial_{u_a}r_{0,\tremp}$ are
+continuously differentiable in $\tremp$ along the segment with the first-order bounds of (N), $|\partial_{\trem} r_{0,\tremp}|\le Cw'$ and $|\partial_{\trem}\partial_{u_a}r_{0,\tremp}|\le M_aw'$, the nuisance not acting on the noise part; and
+(B) at $\trem$. (No bound on $\partial_{\trem}^2r$ and no convexity of $H$ are needed; (B) is used in (c4)--(c5), and in (c1)--(c2) only to justify the representation of the score and information at $(\tjetz,\trem)$.) Then:
+\begin{enumerate}[label=(c\arabic*)]
+\item $\Gamma_n(\trem)-\Gamma_n\to0$; in particular the eigenvalues of $\Gamma_n(\trem)$ lie in $[c/2,2C]$ for large $n$;
+\item $Z_n(\trem)-Z_n\to0$ in $P_0$-probability;
+\item $P_{\tjetz,\trem}$ and $P_0$ are mutually contiguous; more precisely $\sup_n\E_0e^{(1+\delta)L_n(\trem)}<\infty$ for some $\delta>0$;
+\item (a) and (b) hold at the base point $(\tjetz,\trem)$: $\log(dP_{u_n,\trem}/dP_{\tjetz,\trem})=u_n^\top Z_n(\trem)-\frac12u_n^\top\Gamma_n(\trem)u_n+o_{P_{\tjetz,\trem}}(1)$ for bounded $u_n$, and $Z_n(\trem)-Z_n\to0$ in
+$P_{\tjetz,\trem}$-probability;
+\item if the same hypotheses hold at $\tremu{*}$ and $\Delta^{-1}(T_n-\tjetz)=\Gamma_n^{-1}Z_n(\tremu{*})+o_{P_{\tjetz,\tremu{*}}}(1)$, then $\Delta^{-1}(T_n-\tjetz)=\Gamma_n^{-1}Z_n(\trem)+o_{P_{\tjetz,\trem}}(1)$; such a $T_n$ is regular
+and attains the bound of~(a) at $(\tjetz,\trem)$, along every subsequence on which $\Gamma_n$ converges.
+\end{enumerate}
+\item \emph{Maximum likelihood.} Under all the hypotheses, let $D_n:U_n\times H\to\R$ be deterministic with $\sup|D_n|\le C$ and $\sup_{|u|\le T,\trem\in H}|\nabla_uD_n|\to0$ for every $T$ ($D_n=0$ for the likelihood). Then:
+\begin{enumerate}[label=(d\arabic*)]
+\item every maximiser $(\hat u,\htrem)$ of $L_n+D_n$ over $U_n\times H_1$ satisfies $\hat u=\Gamma_n^{-1}Z_n+o_P(1)$ under $P_0$; the same holds for any $(\hat u,\htrem)$ that is such a maximiser on events of probability tending to one;
+\item (tails) there is $c'>0$ such that for every $\varepsilon>0$ there is $T$ with $P_0\big(L_n(u,\trem)\le-c'|u|^2$ for all $u\in U_n$ with $|u|\ge T$ and all $\trem\in H\big)\ge1-\varepsilon$ for large $n$;
+\item (expansion on compacts) $\sup_{|u|\le T,\trem\in H}\big|L_n(u,\trem)-u^\top Z_n+\frac12u^\top\Gamma_nu-L_n(\trem)\big|\to0$ in $P_0$-probability for every $T$; $\trem\mapsto L_n(\trem)$ is Lipschitz on $H$ with an
+$O_P(1)$ constant, and $\sup_H|L_n(\trem)|=O_P(1)$.
+\end{enumerate}
+\item \emph{Unknown mean: REML and profile likelihood.} Let the data be $M\xi+(\text{data})$, with $M$ a known $n\times r_0$ matrix of rank $r_0$, $r_0$ fixed, and $\xi$ unknown. Under all the hypotheses, every maximiser over
+$U_n\times H_1$ of the restricted (REML) likelihood, and of the profile likelihood (maximised over $\xi$ as well), satisfies $\hat u=\Gamma_n^{-1}Z_n+o_P(1)$ under every $\xi$, where $Z_n$ is the score of the model with the mean
+known (not a statistic, but with the same law for every $\xi$).
+\item \emph{Bernstein--von Mises.} Under all the hypotheses, with $U_n=\Delta^{-1}(\Theta-\tjetz)$ for a compact $\Theta$, let the prior be $\pi(d\tjet)\,\pi_H(d\trem)$, where $\pi$ has a bounded density on $\Theta$, continuous and
+positive at $\tjetz$, and $\pi_H$ is a probability measure on $H_1$. Then $\|\Pi_n(u\in\cdot\mid\text{data})-\mathcal N(\Gamma_n^{-1}Z_n,\Gamma_n^{-1})\|_{\mathrm{TV}}\to0$ in $P_0$-probability, and the posterior mean of $u$ is
+$\Gamma_n^{-1}Z_n+o_P(1)$. The same holds for the posterior based on the restricted likelihood, which is also the marginal posterior under a flat prior on $\xi$. If the hypotheses hold only with
+$U_n=\Delta^{-1}(\Theta_{\mathrm{near}}-\tjetz)$, $\Theta_{\mathrm{near}}\subset\Theta$, and $P_0(\sup\{L_n(\tjet,\trem):\tjet\in\Theta\setminus\Theta_{\mathrm{near}},\trem\in H_1\}\ge-t_n)\to0$ with $t_n+\log\det\Delta\to\infty$,
+the total variation statement still holds for the posterior on $\Theta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Near region]\label{cor:lk-near}
+Let $\Theta_{\mathrm{near}}=\Theta_{\mathrm{near},n}$ be a set of parameter values whose image $U_n=\Delta^{-1}(\Theta_{\mathrm{near}}-\tjetz)$, in centred coordinates, satisfies (P) with a convex $\mathcal U_n\supset U_n^+$ (for unknown
+smoothness, the near region $\{|\beta-\beta_0|<C_0/\Lsc \}$, with $\mathcal U_n$ the image of $\{|\beta-\beta_0|<2C_0/\Lsc \}\cap\Theta'$), and let all the hypotheses hold on it. Then (d1)--(d3), (e) and (f) hold with the maximisation
+(and the posterior) restricted to $\Theta_{\mathrm{near}}\times H_1$. Consequently, if every maximiser over $\Theta\times H_1$ lies in $\Theta_{\mathrm{near}}\times H_1$ with probability tending to one (for unknown
+smoothness: Proposition~\ref{prop:far} with $\mathcal P\supset\Theta\times H$, its bound $P(\sup_{\mathcal P_{\rm far}}L_n\ge-M)\to0$ for every $M$, and $L_n(\tjetz,\trems{1})=O_P(1)$ for some $\trems{1}\in H_1$ by (c3)), every maximiser over $\Theta\times H_1$ satisfies $\hat u=\Gamma_n^{-1}Z_n+o_P(1)$.
+\end{corollary}
+\begin{proof}
+The proofs of (d)--(f) use $U_n$ only through (P) and the hypotheses on $\mathcal U_n\times H$. On the event that every maximiser over $\Theta\times H_1$ lies in $\Theta_{\mathrm{near}}\times H_1$, each is a maximiser over
+$\Theta_{\mathrm{near}}\times H_1$, and (d1), in its form for maximisers on events of probability tending to one, applies.
+\end{proof}
+
+\subsection{Theorem~\ref{M-thm:efficiency} of the main text}\label{sec:lk-mainthm}
+The regularity conditions of Theorem~\ref{M-thm:efficiency}, in words, are:
+\textbf{(R1)} at every parameter value considered, every linear combination of the observations has a variance between fixed multiples $c$ and $C$ of its variance under the true parameter;
+\textbf{(R2)} it changes little when the parameter moves by a multiple of its standard error;
+\textbf{(R3)} the design spreads the information over frequencies in a controlled way;
+\textbf{(R4)} the rescaled information $\Gamma_n=\Delta_nI_n\Delta_n$ stays away from singularity, and the spectral density changes smoothly with the parameter;
+\textbf{(R5)} the nuisance changes the spectral density only beyond the jet, and (R2)--(R4) hold at every nuisance value;
+\textbf{(R6)} the model is identifiable globally: parameter values far from the truth fit the data clearly worse.
+The \emph{local} conditions of the main text are (R2)--(R5), the \emph{global} ones (R1) and (R6). Precisely, part~(a) uses (R2)--(R4), and the fact that the bound does not depend on the true value of the nuisance, used in Theorems~\ref{M-thm:main1} and~\ref{M-thm:main3}, also (R5) and (R1) at $(\tjetz,\trem)$ for every $\trem\in H$; part~(b) uses the conditions of~(a) at every $\trem\in H$; part~(c) uses (R1)--(R6). The conditions of Section~\ref{M-sec:setting} imply them (Theorems~\ref{M-thm:main1} and~\ref{M-thm:main3}), but they can also be checked directly.
+
+Theorem~\ref{M-thm:efficiency} restates Theorem~\ref{thm:lk-main} with $\Delta=\Delta_n=\diag(I_n)^{-1/2}$. Its conditions are those of Section~\ref{sec:lk-hyp}: (R1) is (F1), (R2) is (F2), (R3) is (F3) and (F5), (R4) is (F4) and (E), (R5) is (N) and
+(B), and (R6) is (P) and (K); Theorem~\ref{thm:lk-verify} derives all but (P) and (K) from pointwise bounds on the symbols, and (K) comes from Section~\ref{sec:toolkl}. Part~(a) is Theorem~\ref{thm:lk-main}(a) (the bound ``less spread out in the worst case over a few standard errors'' is the local asymptotic minimax theorem for bowl-shaped losses, and the convolution theorem holds
+too) and, for the independence of the bound from the nuisance, (c1)--(c3) at each $\trem\in H$, whose hypotheses are the local hypotheses, (F5), the spectral bound of (F1) at $(\tjetz,\trem)$, the first-order bounds of (N) and (B) at $\trem$ (these are
+the hypotheses of Theorem~\ref{thm:lk-main}(c); ``all the conditions of~(a)'' means that they hold at every $\trem\in H$). In part~(b), ``error of the order of the standard error'' means $\Delta_n^{-1}(\ttjet-\tjetz)=O_P(1)$ under
+$P_0$; the one-step statement is Theorem~\ref{thm:lk-main}(b) with $\hat I=I_n(\ttjet,\tremu{*})$, and its efficiency (regularity and attainment of the bound at $(\tjetz,\trem)$) is (c5); the information at the
+estimate, $\Delta_nI_n(\htjet,\tremu{*})\Delta_n-\Gamma_n\to0$ in probability whenever $\Delta_n^{-1}(\htjet-\tjetz)=O_P(1)$, and the Wald intervals are proved below. In part~(c), the expansion is (d1) with $D_n=0$, $U_n=\Delta_n^{-1}(\Theta-\tjetz)$, $\Theta$ a compact box containing $\tjetz$ in its interior, and $H_1=\{\tremu{*}\}$ (nuisance fixed) or $H$ (nuisance maximised), efficiency is (c5) with $\tremu{*}=\tremz$, the Wald
+intervals are proved below, and the unknown mean is~(e), which gives the expansion $\hat u=\Gamma_n^{-1}Z_n+o_P(1)$, hence the limit $\mathcal N(0,\Gamma^{-1})$ along subsequences on which $\Gamma_n\to\Gamma$, under every $\xi$
+(regularity is not claimed there). If $\Gamma_n$ does not converge, its eigenvalues lie in a fixed compact subset of $(0,\infty)$ by (F4), so every subsequence has a further subsequence on which $\Gamma_n$ converges to a nonsingular $\Gamma$, and the statements involving $\Gamma$ hold along it. The posterior statement after the theorem is~(f); the statement on unknown smoothness is Corollary~\ref{cor:lk-near} and Section~\ref{sec:lk-scope}(1).
+\begin{proof}[Proof of the information at the estimate and the Wald intervals]
+By (c4) at $\tremu{*}$, the second display of~(b) holds at the base point $(\tjetz,\tremu{*})$, $\sup_{|u|\le T}\|\Delta I_n(\tjetz+\Delta u,\tremu{*})\Delta-\Gamma_n(\tremu{*})\|\to0$ for every $T$, and (c1) gives
+$\Gamma_n(\tremu{*})-\Gamma_n\to0$ (for $\tremu{*}=\tremz$ this is~(b) itself). Given $\varepsilon>0$, choose $T$ with $P_0(|\Delta^{-1}(\htjet-\tjetz)|>T)\le\varepsilon$ for large $n$; on the complement
+$\|\Delta I_n(\htjet,\tremu{*})\Delta-\Gamma_n\|$ is at most the deterministic supremum above plus $\|\Gamma_n(\tremu{*})-\Gamma_n\|$, which tend to zero. For the one-step estimator (with $\trem=\tremz$) and the maximum
+likelihood estimator, $\Delta^{-1}(\htjet-\tjetz)=\Gamma_n^{-1}Z_n+o_P(1)$ under $P_0$, with $\Gamma_n^{-1/2}Z_n\Rightarrow\mathcal N(0,I)$ and the eigenvalues of $\Gamma_n$ in $[c,C]$; hence, for each coordinate
+$a$, $(\htjets{a}-\tjets{0a})/[\{I_n(\htjet,\tremu{*})^{-1}\}_{aa}]^{1/2}=(\Gamma_n^{-1}Z_n)_a/\{(\Gamma_n^{-1})_{aa}\}^{1/2}+o_P(1)\Rightarrow\mathcal N(0,1)$, which is the coverage statement.
+\end{proof}
+
+\subsection{Proof of (a) and (b)}\label{sec:lk-proofab}
+\emph{Key idea.} The log-likelihood ratio is a smooth function of the eigenvalues of $E_u$ plus a centred quadratic form in $Z$; the operator norm of $E_u$ tends to zero by (F2), and its Hilbert--Schmidt
+distance to the linear part $B_u$ is $\|\varrho_u\|_\mu\to0$.
+
+\emph{Proof of (a).} Let $|u|\le T$, $E=E_{u,\tremz}$ with eigenvalues $\lambda_i$. By Lemma~\ref{lem:lk-bounds}(i) and (F3), $\|E\|_{\mathrm{op}}\le\sigma(R_u)\to0$ and $\|E-B_u\|_\HS\le\|\varrho_u\|_\mu\to0$, while
+$\|B_u\|_\HS^2=2u^\top\Gamma_nu\le C$; so $\|E\|_\HS^2=2u^\top\Gamma_nu+o(1)$. By Lemma~\ref{lem:lk-quad} and $\psi(\lambda)=\lambda^2/2+O(\lambda^3)$, $\mathcal K=\frac14\|E\|_\HS^2+O(\max_i|\lambda_i|\|E\|_\HS^2)=\frac12u^\top\Gamma_nu+o(1)$.
+Next $N-B_u=(E-B_u)-E^2(I+E)^{-1}$ has $\|N-B_u\|_\HS\le\|E-B_u\|_\HS+C\|E\|_{\mathrm{op}}\|E\|_\HS\to0$, so $\mathcal V-u^\top Z_n$ has variance $\frac12\|N-B_u\|_\HS^2\to0$: this is the expansion. $\E Z_n=0$ and
+$\Var(u^\top Z_n)=u^\top\Gamma_nu$ by~\eqref{eq:lk-score}. For the central limit theorem, $u^\top Z_n=\frac12\sum_i\lambda'_i(\zeta_i^2-1)$ with $\zeta_i$ independent standard normal, $\lambda'_i$ the eigenvalues of $B_u$,
+$\max_i|\lambda'_i|\le|u|\sqrt q\max_a\sigma(\partial_{u_a}R_{0,\tremz})\to0$ by (F2), and $\frac12\sum_i\lambda_i'^2=u^\top\Gamma_nu\ge c|u|^2$ by (F4). Lindeberg's theorem gives $(u^\top\Gamma_nu)^{-1/2}u^\top Z_n\Rightarrow\mathcal N(0,1)$
+uniformly over $0<|u|\le T$; with $u=\Gamma_n^{-1/2}t$ (bounded, by (F4)) and the Cram\'er--Wold device, $\Gamma_n^{-1/2}Z_n\Rightarrow\mathcal N(0,I_q)$. Along a subsequence with $\Gamma_n\to\Gamma$ ($\Gamma$ positive definite),
+this is local asymptotic normality, also along sequences $u_n\to u$, and the theorems of \citet{Hajek1972} and \citet{Hajek1970} \citep{LeCamYang2000} give the bound $\mathcal N(0,\Gamma^{-1})$.\hfill$\square$
+
+\emph{Proof of (b).} Write $E_u=E_{u,\tremz}$, $b_a(u)=\partial_{u_a}R_{u,\tremz}$, $B_a(u)=\Pi b_a(u)\Pi$, so $\partial_{u_b}E_u=B_b(u)$ and, by~\eqref{eq:lk-scorep},
+$\partial_{u_a}\ell_n(u)=\frac12\{Z^\top W_a(u)Z-\tr W_a(u)\}-\frac12\tr(W_a(u)E_u)$ with $W_a(u)=(I+E_u)^{-1}B_a(u)(I+E_u)^{-1}$. Uniformly in $|u|\le T$ (for every $T$): (1) $\|E_u\|_{\mathrm{op}}\to0$, $\|E_u-B_u\|_\HS\to0$,
+$\|E_u\|_\HS\le C$ (proof of (a)); (2) $\|B_a(u)\|_{\mathrm{op}}\le\sigma(b_a(u))\to0$ by (F2), $\|B_a(u)\|_\HS\le\|b_a(u)\|_\mu\le C$, and, by (F3), Lemma~\ref{lem:lk-bounds}(ii) and Minkowski's inequality for
+$b_a(u)-b_a(0)=\int_0^1\sum_bu_b\partial_{u_b}b_a(tu)\,dt$, $\|B_a(u)-B_a(0)\|_\HS\le|u|\sqrt q\sup_{t\le1,b}\|\partial_{u_b}b_a(tu)\|_\mu\to0$; (3) $\|\partial_{u_b}E_u\|_\HS\le C$ and $\|\partial_{u_b}B_a(u)\|_\HS\to0$.
+
+\emph{Information.} $(\Delta I_n\Delta)_{ab}(u)=\frac12\tr((I+E_u)^{-1}B_a(u)(I+E_u)^{-1}B_b(u))$ and $(\Gamma_n)_{ab}=\frac12\tr(B_a(0)B_b(0))$ differ by at most
+$C(\|E_u\|_{\mathrm{op}}+\|B_a(u)-B_a(0)\|_\HS+\|B_b(u)-B_b(0)\|_\HS)\to0$, since $\|(I+E_u)^{-1}-I\|_{\mathrm{op}}\le C\|E_u\|_{\mathrm{op}}$ and $\|B_a(u)\|_\HS\le C$.
+
+\emph{Score.} $\partial_{u_a}\ell_n(u)-Z_{n,a}+(\Gamma_nu)_a=X_a(u)+d_a(u)$, with $X_a(u)=\frac12\{Z^\top(W_a(u)-B_a(0))Z-\tr(W_a(u)-B_a(0))\}$ and $d_a(u)=(\Gamma_nu)_a-\frac12\tr(W_a(u)E_u)$. By (1)--(2),
+$\|W_a(u)-B_a(0)\|_\HS\le C\|B_a(u)-B_a(0)\|_\HS+C\|E_u\|_{\mathrm{op}}\|B_a(0)\|_\HS\to0$. Hence $\tr(W_a(u)E_u)=\tr(B_a(0)E_u)+o(1)=\tr(B_a(0)B_u)+o(1)=2(\Gamma_nu)_a+o(1)$, so $\sup_{|u|\le T}|d_a(u)|\to0$.
+$X_a(u)$ is in the second chaos with $\E X_a(u)^2=\frac12\|W_a(u)-B_a(0)\|_\HS^2\to0$, so $\sup_{|u|\le T}\E|X_a(u)|^s\to0$ for every $s\ge2$ by hypercontractivity. Its gradient is
+$\partial_{u_b}X_a=\frac12\{Z^\top\partial_{u_b}W_aZ-\tr\partial_{u_b}W_a\}$, and differentiating the three factors of $W_a$ gives $\|\partial_{u_b}W_a(u)\|_\HS\le C\|\partial_{u_b}E_u\|_\HS\|B_a(u)\|_{\mathrm{op}}+C\|\partial_{u_b}B_a(u)\|_\HS\le C$; so
+$\sup_{|u|\le T}\E|\nabla X_a(u)|^s\le C_s$. Lemma~\ref{lem:lk-sup} on $\{|u|\le T\}$ with $s>q$ gives $\E\sup_{|u|\le T}|X_a|^s\le C\delta^{-q}o(1)+C\delta^{s-q}$; let $n\to\infty$, then $\delta\to0$.
+
+\emph{One-step estimator.} By (c1) the eigenvalues of $\Gamma_n(\tremu{*})$ lie in $[c/2,2C]$, so with (B) at $\tremu{*}$ the uniform expansion holds at the base point $(\tjetz,\tremu{*})$, with $\Gamma_n(\tremu{*})$, $Z_n(\tremu{*})$, under
+$P_{\tjetz,\tremu{*}}$. Let $\tilde u=\Delta^{-1}(\ttjet-\tjetz)$, $O_P(1)$ under $P_0$ and hence, by (c3), under $P_{\tjetz,\tremu{*}}$; given $\varepsilon$, take $T$ with $P(|\tilde u|>T)<\varepsilon$. By (E) in (B) at $\tremu{*}$, $r_{u,\tremu{*}}$ is twice continuously differentiable in $u$ on $\{|u|\le T\}$, so $\ell_n(\cdot,\tremu{*})$ is differentiable on $\{\tjetz+\Delta u:|u|\le T\}$ and, on $\{|\tilde u|\le T\}$, at $\ttjet$, so the
+step is given by the formula when $\hat I$ is invertible, $\Delta\nabla_{\tjet}\ell_n(\ttjet,\tremu{*})=Z_n(\tremu{*})-\Gamma_n(\tremu{*})\tilde u+o_P(1)$ and $\Delta\hat I\Delta=\Gamma_n(\tremu{*})+o_P(1)$ (so $\hat I$ is invertible with probability tending to one), and
+\[
+\Delta^{-1}(\htjet-\tjetz)=\tilde u+(\Delta\hat I\Delta)^{-1}\Delta\nabla_{\tjet}\ell_n(\ttjet,\tremu{*})=\Gamma_n(\tremu{*})^{-1}Z_n(\tremu{*})+o_P(1),
+\]
+using $Z_n(\tremu{*})=O_P(1)$. By (c1), $\Gamma_n(\tremu{*})^{-1}-\Gamma_n^{-1}\to0$, and (c5) transfers the expansion to $P_{\tjetz,\trem}$. If $\tjetc=A\tjet+c$ with $A$ invertible, the score and information become
+$A^{-\top}\nabla\ell_n$ and $A^{-\top}\hat IA^{-1}$, so the step is the same in either coordinate system (it may be computed in raw coordinates when the analysis uses centred ones).\hfill$\square$
+
+\subsection{Proof of (c)}\label{sec:lk-proofc}
+\emph{Key idea.} A change of the nuisance multiplies the covariance by $I+E$ with $\|E\|_\HS\le C$ and changes the score symbols by $O(M_aw')$; $\tr(B_uE)$ is small as $\|B_u\|_{\mathrm{op}}\to0$ and $E$ is small at
+high frequencies.
+
+Fix $u$, let $E=E_{0,\trem}=\Pi R^{\trem}\Pi$, $R^{\trem}=r^{\trem}\oplus0$, $B_0=B_u$, and $B=\Pi(\sum_au_a\partial_{u_a}R_{0,\trem})\Pi$, the derivative of the covariance at $(\tjetz,\trem)$ in the direction $\Delta u$, in the representation
+at $\tremz$. By the hypotheses: (1) the eigenvalues of $I+E$ lie in $[c_1,C_1]$; (2) $\|E\|_\HS\le\|R^{\trem}\|_\mu\le C$ by (F3) and Lemma~\ref{lem:lk-bounds}(iv); (3) $\|B_0\|_{\mathrm{op}}\to0$ by (F2) and
+$\|B_0\|_\HS^2=2u^\top\Gamma_nu\le C$; (4) $\|B-B_0\|_\HS\le\|\sum_au_a(\partial_{u_a}R_{0,\trem}-\partial_{u_a}R_{0,\tremz})\|_\mu\to0$ by Lemma~\ref{lem:lk-bounds}(iv) (the noise parts cancel). With $W=(I+E)^{-1}B(I+E)^{-1}$ and
+$(I+E)^{-1}B_0(I+E)^{-1}-B_0=-(I+E)^{-1}EB_0(I+E)^{-1}-B_0E(I+E)^{-1}$,
+\[
+\|W-B_0\|_\HS\le C\|B-B_0\|_\HS+C\|E\|_\HS\|B_0\|_{\mathrm{op}}\to0 .
+\]
+\emph{(c1).} By~\eqref{eq:lk-scorep}, $u^\top\Gamma_n(\trem)u=\frac12\tr(WB)$, and $|\tr(WB)-\tr(B_0^2)|\le\|W-B_0\|_\HS\|B\|_\HS+\|B_0\|_\HS\|B-B_0\|_\HS\to0$; polarise.
+
+\emph{(c2).} By~\eqref{eq:lk-scorep}, $u^\top\{Z_n(\trem)-Z_n\}=\frac12\{Z^\top(W-B_0)Z-\tr(W-B_0)\}-\frac12\tr(WE)$. The first term has variance $\frac12\|W-B_0\|_\HS^2\to0$, and $|\tr(WE)-\tr(B_0E)|\le\|W-B_0\|_\HS\|E\|_\HS\to0$.
+Split $R^{\trem}=R_{\le A}+R_{>A}$ according to $|\omega|\le A$. By (F3) and Lemma~\ref{lem:lk-bounds}(iv),
+\[
+|\tr(B_0\Pi R_{>A}\Pi)|\le\|B_0\|_\HS\Big(C\int_{|\omega|>A}w'^2\,d\omega\Big)^{1/2},\qquad|\tr(B_0\Pi R_{\le A}\Pi)|\le\|B_0\|_{\mathrm{op}}\tr(\Pi|R_{\le A}|\Pi)\le\|B_0\|_{\mathrm{op}}CA^d;
+\]
+the first is small for $A$ large uniformly in $n$, the second tends to zero for fixed $A$. So $\tr(B_0E)\to0$.
+
+\emph{(c3).} Let $\lambda_i\in[c_1,C_1]$ be the eigenvalues of $I+E$; $\sum_i(\lambda_i-1)^2=\|E\|_\HS^2\le C$. By Lemma~\ref{lem:lk-quad}, in an eigenbasis, $L_n(\trem)=-\frac12\sum_i\log\lambda_i-\frac12\sum_i(\lambda_i^{-1}-1)\zeta_i^2$
+with $\zeta_i$ independent standard normal, so for $\delta>0$ with $(1+\delta)(1-1/C_1)<1$,
+\[
+\log\E_0e^{(1+\delta)L_n(\trem)}=\sum_i\phi_\delta(\lambda_i),\qquad\phi_\delta(\lambda)=-\tfrac{1+\delta}2\log\lambda-\tfrac12\log\{1-(1+\delta)(1-\lambda^{-1})\},
+\]
+finite on $[c_1,C_1]$. As $\phi_\delta(1)=\phi'_\delta(1)=0$, $\phi_\delta(\lambda)\le C(\lambda-1)^2$ there, and $\E_0e^{(1+\delta)L_n(\trem)}\le e^{C\|E\|_\HS^2}\le C$. So $e^{L_n(\trem)}$ is uniformly integrable, and
+$P_{\tjetz,\trem}\triangleleft P_0$ by Le~Cam's first lemma \citep[Lemma~6.4]{vanderVaart1998}. Under $P_{\tjetz,\trem}$, $\log(dP_0/dP_{\tjetz,\trem})$ has the same form with $\lambda_i$ replaced by the eigenvalues
+$\lambda_i^{-1}\in[C_1^{-1},c_1^{-1}]$ of $\Sigma_{\trem}^{-1/2}\Sigma_0\Sigma_{\trem}^{-1/2}$ (similar to $(I+E)^{-1}$), and $\sum_i(\lambda_i^{-1}-1)^2\le c_1^{-2}\|E\|_\HS^2\le C$; the same argument gives $P_0\triangleleft P_{\tjetz,\trem}$.
+
+\emph{(c4).} By (c1) and (B), the local hypotheses hold at the base point $(\tjetz,\trem)$ with norming $\Delta$ and matrix $\Gamma_n(\trem)$, and (a)--(b) there give the claims; by (c3), convergence in $P_0$-probability implies
+convergence in $P_{\tjetz,\trem}$-probability.
+
+\emph{(c5).} By (c3) at $\tremu{*}$ and at $\trem$ and transitivity, $P_{\tjetz,\tremu{*}}$ and $P_{\tjetz,\trem}$ are mutually contiguous, and by (c2) at both, $Z_n(\tremu{*})-Z_n(\trem)\to0$ in $P_{\tjetz,\trem}$-probability, while
+$Z_n(\trem)=O_P(1)$; this gives the expansion. Along a subsequence with $\Gamma_n\to\Gamma$, also $\Gamma_n(\trem)\to\Gamma$ by (c1), and the expansion, (c4) and Le~Cam's third lemma give
+$\Delta^{-1}(T_n-\tjetz-\Delta u)\Rightarrow\mathcal N(0,\Gamma^{-1})$ under $P_{u,\trem}$ for every $u$.\hfill$\square$
+
+\subsection{Proof of (d)}\label{sec:lk-proofd}
+\emph{Key idea.} In $L_n=\mathcal V-\mathcal K$, $\mathcal K$ grows quadratically in $u$ and $\mathcal V$ at most linearly, so $\hat u=O_P(1)$; on compacts (c) gives $L_n(u,\trem)=u^\top Z_n-\frac12u^\top\Gamma_nu+L_n(\trem)+o_P(1)$, and
+one compares $(\hat u,\htrem)$ with $(\Gamma_n^{-1}Z_n,\htrem)$. Write $E=E_{u,\trem}$, $N=E(I+E)^{-1}$, and $\mathcal V(u,\trem)$, $\mathcal K(u,\trem)$ as in Lemma~\ref{lem:lk-quad}.
+
+\emph{Step 1: $\mathcal K(u,\trem)\ge c|u|^2-C$ on $U_n^+\times H$.} By (F1) and Lemma~\ref{lem:lk-quad}, $\mathcal K(u,\trem)\ge\frac{c_\psi}2\|E_{u,\trem}\|_\HS^2$ on $\mathcal U_n\times H$, and by $\|X+Y\|^2\ge\frac12\|X\|^2-\|Y\|^2$, (F3) and
+Lemma~\ref{lem:lk-bounds}(iv), $\|E_{u,\trem}\|_\HS^2\ge\frac12\|E_{u,\tremz}\|_\HS^2-C$. By (K) and Lemma~\ref{lem:lk-quad} (both divergences are at most $C'\|E_{u,\tremz}\|_\HS^2$), $\|E_{u,\tremz}\|_\HS^2\ge c|u|^2-C$ on $U_n$. A point
+$u\in U_n^+$ lies in a unit cube in $\mathcal U_n$ containing some $u'\in U_n$, and along the segment from $u'$ to $u$, $|\partial\|E_{\cdot,\tremz}\|_\HS^2|\le2\|E\|_\HS\|\partial E\|_\HS\le C(1+|u|)$ by (F3) and
+Lemma~\ref{lem:lk-bounds}(ii)--(iii); so $\|E_{u,\tremz}\|_\HS^2\ge c|u'|^2-C-C(1+|u|)\ge\frac c2|u|^2-C'$.
+
+\emph{Step 2: tails and $\hat u=O_P(1)$.} By (F3) and Lemma~\ref{lem:lk-bounds}(ii)--(iii), on $\mathcal U_n\times H$, $\|E\|_\HS\le C(1+|u|)$ and the first and second derivatives of $E$ in $(u,\trem)$ have Hilbert--Schmidt norms
+at most $C$. Since $\|(I+E)^{-1}\|_{\mathrm{op}}\le c_1^{-1}$, $N=I-(I+E)^{-1}$, $\partial N=(I+E)^{-1}(\partial E)(I+E)^{-1}$ and $\partial^2N$ is a sum of such terms with $\partial^2E$ or two factors $\partial E$, the kernels of
+$\mathcal V$, $\nabla\mathcal V$, $\nabla^2\mathcal V$ have Hilbert--Schmidt norms at most $C(1+|u|)$, $C$, $C$. Let $\mathcal P$ be the family of cubes $P=k+[0,1]^q$ meeting $U_n$, with centres $u_P$, and fix $s>q+r_H$. By hypercontractivity
+and Lemma~\ref{lem:lk-sup} ($\delta=1$, $K=P\times H$, a translate of $[0,1]^q\times H$, $k=q+r_H$), $\E\sup_{P\times H}|\mathcal V|^s\le C(1+|u_P|)^s$. On $P\times H$, Step~1 gives $L_n\le\sup_{P\times H}|\mathcal V|-c|u|^2+C$ with $|u|\ge|u_P|-\sqrt q$.
+Hence for every $M\ge0$ there is $T_M$ such that for $|u_P|\ge T_M$
+\[
+P_0\Big(\sup_{P\times H}L_n\ge-\tfrac c4|u_P|^2-M\Big)\le P_0\Big(\sup_{P\times H}|\mathcal V|\ge\tfrac c2|u_P|^2\Big)\le C|u_P|^{-s},
+\]
+and $\sum_{|u_P|\ge T}|u_P|^{-s}\le CT^{q-s}$ uniformly in $n$. Off these events $L_n(u,\trem)\le-\frac c4|u_P|^2\le-\frac c8|u|^2$ for $u\in P$, $|u_P|$ large: (d2) with $c'=c/8$. For (d1), fix $\trems{1}\in H_1$. By (c3),
+$L_n(0,\trems{1})=O_P(1)$ under $P_0$ (from above since $\E_0e^{L_n(0,\trems{1})}=1$, from below by $P_0\triangleleft P_{\tjetz,\trems{1}}$). Since $L_n(\hat u,\htrem)+D_n(\hat u,\htrem)\ge L_n(0,\trems{1})+D_n(0,\trems{1})$ and $|D_n|\le C$,
+for every $\varepsilon$ there is $M$ with $P_0^*(L_n(\hat u,\htrem)<-M)<\varepsilon$, and the display gives $P_0^*(|\hat u|\ge T+\sqrt q)\le\varepsilon+CT^{q-s}$ for $T\ge T_M$.
+
+\emph{Step 3: (d3).} Let $B=\{|u|\le T\}$ and $G_n(u,\trem)=L_n(u,\trem)-u^\top Z_n+\frac12u^\top\Gamma_nu-L_n(\trem)$. For fixed $(u,\trem)$, $G_n(u,\trem)\to0$ in $P_0$-probability: $L_n(u,\trem)=\log(dP_{u,\trem}/dP_{\tjetz,\trem})+L_n(\trem)$,
+(c4) expands the first term with remainder $o_{P_0}(1)$ by (c3), and $Z_n(\trem)-Z_n\to0$, $\Gamma_n(\trem)-\Gamma_n\to0$ by (c1)--(c2). By Lemma~\ref{lem:lk-sup} applied to $\nabla\mathcal V$, $\E\sup_{B\times H}|\nabla\mathcal V|\le C$; and
+$\partial\mathcal K=\frac12\tr\{(I+E)^{-1}(\partial E)(I+E)^{-1}E\}$, so $|\nabla\mathcal K|\le C(1+T)$ on $B\times H$. With $|Z_n|=O_P(1)$, and the same bounds for $L_n(\trem)=\mathcal V(0,\trem)-\mathcal K(0,\trem)$, $G_n$ is Lipschitz on
+$B\times H$ with an $O_P(1)$ constant, and pointwise convergence on a finite $\delta$-net gives $\sup_{B\times H}|G_n|\to0$. Finally $\sup_H|L_n(\trem)|\le\sup_H|\mathcal V(0,\cdot)|+\sup_H\mathcal K(0,\cdot)=O_P(1)$, since
+$0\le\mathcal K(0,\trem)\le C_\psi\|E_{0,\trem}\|_\HS^2\le C$ and $\E\sup_H|\mathcal V(0,\cdot)|^s\le C$ by Lemma~\ref{lem:lk-sup}.
+
+\emph{Step 4: (d1).} Let $\tilde u=\Gamma_n^{-1}Z_n$. By Step~2 and (a), $|\hat u|,|\tilde u|\le T$ with probability at least $1-\varepsilon$; then $(\tilde u,\htrem)$ is feasible and $L_n(\hat u,\htrem)+D_n(\hat u,\htrem)\ge L_n(\tilde u,\htrem)+D_n(\tilde u,\htrem)$,
+with $|D_n(\hat u,\htrem)-D_n(\tilde u,\htrem)|\le2T\sup_{|u|\le T,\trem\in H}|\nabla_uD_n|\to0$. Step~3 at the two points, which share $\htrem$, gives
+$\frac12(\hat u-\tilde u)^\top\Gamma_n(\hat u-\tilde u)=\frac12Z_n^\top\Gamma_n^{-1}Z_n-\hat u^\top Z_n+\frac12\hat u^\top\Gamma_n\hat u\le o_P(1)$, and $\Gamma_n\ge c$ concludes. The maximising property is used only on an event of probability at least $1-\varepsilon$, which gives the form for maximisers on events of
+probability tending to one.\hfill$\square$
+
+\subsection{Proof of (e)}\label{sec:lk-proofe}
+\emph{Key idea.} Contrasts remove an $r_0$-dimensional subspace of $V$, changing traces by $O(r_0)$ times products of restricted norms; the profile likelihood adds a bounded term with vanishing local derivatives.
+
+Let $A$ be an $n\times(n-r_0)$ matrix of rank $n-r_0$ with $A^\top M=0$. The vectors $\sum_tA_{tj}v_t$ span a subspace $V_A\subset V$ of codimension $r_0$, and the restricted likelihood is the likelihood of the
+representation with $V_A$, its projection $\Pi_A$ and $\Pi_AZ$ in place of $V$, $\Pi$, $Z$. Let $P=\Pi-\Pi_A$, a projection of rank $r_0$ with $\Pi_AP=0$.
+
+\begin{lemma}[Finite-rank change]\label{lem:remlfin}
+For symbols $S,S'$ with $\sigma(S),\sigma(S')<\infty$, $|\tr(\Pi S\Pi S')-\tr(\Pi_AS\Pi_AS')|\le2r_0\sigma(S)\sigma(S')$; if $S$ is self-adjoint, $\|\Pi_AS\Pi_A\|_\HS^2\ge\|\Pi S\Pi\|_\HS^2-2r_0\sigma(S)^2$.
+\end{lemma}
+\begin{proof}
+Since $\Pi=\Pi_A+P$, the difference is $\tr\{(PS\Pi)(\Pi S'P)\}+\tr\{(PS'\Pi_A)(\Pi_ASP)\}$: traces of operators of rank at most $r_0$ and operator norm at most $\sigma(S)\sigma(S')$, because $\|XG\Pi\|_{\mathrm{op}}\le\sigma(G)$ and
+$\|\Pi GX\|_{\mathrm{op}}=\|X^*G^*\Pi\|_{\mathrm{op}}$ for contractions $X$ with range in $V$. The second claim is $S'=S$.
+\end{proof}
+
+\emph{REML.} The hypotheses hold for $(V_A,\Pi_A)$ with the same $\mu$, $\Delta$, envelopes: (F3), (F5), (E), (N), (P) since $\|G\Pi_A\|_\HS\le\|G\Pi\|_\HS$ and $\tr(\Pi_A|G|\Pi_A)\le\tr(\Pi|G|\Pi)$; (F2) since the restricted norm over
+$V_A$ is at most $\sigma$; (F1) since the spectrum of $I+\Pi_AR\Pi_A$ on $V_A$ lies in the numerical range of $I+R$ on $V$, the spectrum of $I+\Pi R\Pi$; (B) in the same way at every base point. By Lemma~\ref{lem:remlfin}
+and (F2), $|(\Gamma^A_n-\Gamma_n)_{ab}|\le2r_0\sigma(\partial_{u_a}R_{0,\tremz})\sigma(\partial_{u_b}R_{0,\tremz})\to0$, which gives the eigenvalue condition of (F4). For (K), with $R=R_{u,\tremz}$ and $\mathcal K$, $\mathcal K_A$ the divergences
+on $V$ and $V_A$ (eigenvalues in $[c_1-1,C_1-1]$), Lemmas~\ref{lem:lk-quad} and~\ref{lem:remlfin} give
+\[
+\mathcal K_A\ge\tfrac{c_\psi}2\|\Pi_AR\Pi_A\|_\HS^2\ge\tfrac{c_\psi}2\big(\|\Pi R\Pi\|_\HS^2-2r_0\sigma(R)^2\big)\ge\tfrac{c_\psi}{C_\psi}\mathcal K-c_\psi r_0C_1^2,
+\]
+and likewise in the other direction. So (d1) applies: $\hat u=(\Gamma^A_n)^{-1}Z^A_n+o_P(1)$ with $u^\top Z^A_n=\frac12\{Z^\top\Pi_AB_u\Pi_AZ-\tr(\Pi_AB_u\Pi_A)\}$. Now $u^\top(Z^A_n-Z_n)=-\frac12\{Z^\top NZ-\tr N\}$ with
+$N=PS\Pi+\Pi_ASP$, $S=\sum_au_a\partial_{u_a}R_{0,\tremz}$, of rank at most $2r_0$ and norm at most $2\sigma(S)\to0$, so of variance $\frac12\|N\|_\HS^2\le4r_0\sigma(S)^2\to0$; with $\Gamma^A_n-\Gamma_n\to0$, $\hat u=\Gamma_n^{-1}Z_n+o_P(1)$.
+The law of $A^\top(\text{data})$ does not depend on $\xi$.
+
+\emph{Profile likelihood.} Since $\log\det(A^\top\Sigma A)=\log\det\Sigma+\log\det(M^\top\Sigma^{-1}M)+\mathrm{const}$ \citep{Harville1974} and $\min_\xi(X-M\xi)^\top\Sigma^{-1}(X-M\xi)=X^\top A(A^\top\Sigma A)^{-1}A^\top X$,
+the profile log-likelihood is the restricted one plus $\frac12\log\det(M^\top\Sigma^{-1}M)$, up to a constant. Relative to the truth, as the range of $P$ is $\Sigma_0^{-1/2}\mathrm{range}M$ in the coordinates of $Z$,
+\[
+D_n(u,\trem)=\tfrac12\log\det\big\{P(I+E)^{-1}P|_{\mathrm{range}P}\big\},\qquad|D_n|\le\tfrac{r_0}2\max\{\log C_1,\log(1/c_1)\},
+\]
+and $\partial_{u_a}D_n=-\frac12\tr\{(P(I+E)^{-1}P)^{-1}P(I+E)^{-1}\Pi(\partial_{u_a}R)\Pi(I+E)^{-1}P\}$ (inverse on $\mathrm{range}P$), so $|\partial_{u_a}D_n|\le Cr_0\sigma(\partial_{u_a}R_{u,\trem})\to0$ uniformly in $|u|\le T$,
+$\trem\in H$, by (F2). (d1) for REML with this $D_n$ concludes.\hfill$\square$
+
+\begin{lemma}[Finite-rank change of a pencil]\label{lem:lk-pencil}
+Let $A_0,A_g$ be positive definite symmetric $m\times m$ matrices and $\mu_1\le\dots\le\mu_m$ the eigenvalues of $A_0^{-1}A_g$.
+\begin{enumerate}[label=(\roman*)]
+\item If $\tilde A_0=A_0+F_0$ and $\tilde A_g=A_g+F_g$ are positive definite, with $F_0,F_g$ symmetric with common kernel of codimension at most $k$, the eigenvalues $\tilde\mu_i$ of $\tilde A_0^{-1}\tilde A_g$ satisfy
+$\tilde\mu_i\le\mu_{i+k}$ and $\mu_i\le\tilde\mu_{i+k}$ for $i+k\le m$.
+\item The eigenvalues $\mu'_1\le\dots\le\mu'_{m'}$ of the pencil of principal $m'\times m'$ submatrices satisfy $\mu_i\le\mu'_i\le\mu_{i+m-m'}$.
+\item If $\phi:(0,\infty)\to[0,1]$ is nonincreasing on $(0,1]$ and nondecreasing on $[1,\infty)$, then $\sum_i\phi(\tilde\mu_i)\ge\sum_i\phi(\mu_i)-2k$ in case (i), and $\sum_{i\le m'}\phi(\mu'_i)\ge\sum_{i\le m}\phi(\mu_i)-2(m-m')$ in case (ii).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By the Courant--Fischer theorem for the pencil, $\mu_i=\min_{\dim S=i}\max_{0\ne x\in S}x^\top A_gx/x^\top A_0x$, and similarly for $\tilde\mu_i$, $\mu'_i$. (i) On the common kernel $K$ the two pencils have the same
+quadratic forms; if $S$ attains $\mu_{i+k}$, $\dim(S\cap K)\ge i$, so $\tilde\mu_i\le\mu_{i+k}$; exchange the pencils. (ii) The submatrices are the restrictions to the coordinate subspace $K'$ of codimension $m-m'$; minimising over
+subspaces of $K'$ gives $\mu'_i\ge\mu_i$, and intersecting a subspace attaining $\mu_{i+m-m'}$ with $K'$ gives $\mu'_i\le\mu_{i+m-m'}$. (iii) In case (i) let $J_+=\{j:\mu_j\ge1\}$, $J_-=\{j:\mu_j<1\}$. For $j\in J_+$ with $j+k\le m$,
+$\tilde\mu_{j+k}\ge\mu_j\ge1$, so $\phi(\tilde\mu_{j+k})\ge\phi(\mu_j)$; for $j\in J_-$ with $j>k$, $\tilde\mu_{j-k}\le\mu_j<1$, so $\phi(\tilde\mu_{j-k})\ge\phi(\mu_j)$. The maps $j\mapsto j+k$ on $J_+$ and $j\mapsto j-k$ on $J_-$
+are injective with disjoint images ($\tilde\mu\ge1$, resp.\ $<1$), and at most $k$ indices of each of $J_\pm$ are not mapped; $0\le\phi\le1$ concludes. In case (ii) use $j\mapsto j$ on $J_+\cap\{j\le m'\}$ and
+$j\mapsto j-(m-m')$ on $J_-\cap\{j>m-m'\}$.
+\end{proof}
+\noindent Lemma~\ref{lem:lk-pencil} is used for contrasts in the far region (Section~\ref{sec:toolfar}), with $\phi=\min\{\zeta(\log x),1\}$, within each block of the covariance with measurement error. Far from the truth,
+the term $D_n$ above is at most $Cr_0\log n$ whenever the eigenvalues of $\Sigma_p$ and $\Sigma_0$ lie in $[n^{-C},n^C]$.
+
+\subsection{Proof of (f)}\label{sec:lk-prooff}
+\emph{Key idea.} On compacts $L_n(u,\trem)=\ell_n(u)+L_n(\trem)+o_P(1)$, $\ell_n(u)=u^\top Z_n-\frac12u^\top\Gamma_nu$, and $L_n(\trem)$ cancels in the posterior whatever the nuisance prior; (d2) controls the tails.
+
+The posterior density of $u$ on $U_n$ is proportional to $\int_{H_1}e^{G_n(u,\trem)}w_n(\trem)\pi_H(d\trem)\,\pi(\tjetz+\Delta u)$, with $G_n(u,\trem)=L_n(u,\trem)-L_n(\trem)$ and
+$w_n(\trem)=e^{L_n(\trem)}/\int_{H_1}e^{L_n}\,d\pi_H$. By (d3), $\sup_{|u|\le T,\trem\in H}|G_n(u,\trem)-\ell_n(u)|\to0$ in probability. By (d2) and $\inf_HL_n(\trem)=O_P(1)$ (d3), with probability at least $1-2\varepsilon$,
+$G_n(u,\trem)\le-c'|u|^2+C_\varepsilon$ for $|u|\ge T$ and all $\trem$. Since $\Delta\to0$ (by (P), $U_n=\Delta^{-1}(\Theta-\tjetz)$ contains every ball $\{|u|\le T\}$ for large $n$, and $\Theta$ is bounded), $\pi(\tjetz+\Delta u)/\pi(\tjetz)\to1$ uniformly on compacts, $\pi$ is bounded and $\int w_n\,d\pi_H=1$, the posterior density is proportional to
+$e^{\ell_n(u)+o_P(1)}$ uniformly on $\{|u|\le T\}$, and on $\{|u|>T\}$ it is at most $Ce^{C_\varepsilon-c'|u|^2}$, relative to a normalising constant at least $c\int_{|u|\le1}e^{\ell_n(u)-1}du\ge ce^{-O_P(1)}$ ($\Gamma_n\le C$,
+$Z_n=O_P(1)$). Letting $T\to\infty$, then $\varepsilon\to0$, the posterior and $\mathcal N(\Gamma_n^{-1}Z_n,\Gamma_n^{-1})\propto e^{\ell_n}$ differ in total variation by $o_P(1)$; the Gaussian tail bound gives uniform integrability of
+$|u|$, whatever the prior moments, hence the posterior mean. For the restricted likelihood the same argument applies by (e) (the hypotheses hold for $\Pi_A$, $Z^A_n-Z_n\to0$, $\Gamma^A_n-\Gamma_n\to0$); integrating $\xi$ against a
+flat prior gives the profile likelihood times $(2\pi)^{r_0/2}\det(M^\top\Sigma^{-1}M)^{-1/2}$, the restricted likelihood up to a constant \citep{Harville1974}.
+
+\emph{Far region.} If the hypotheses hold only on $U_n=\Delta^{-1}(\Theta_{\mathrm{near}}-\tjetz)$, the above applies to the posterior restricted to $\Theta_{\mathrm{near}}$. On $\{\sup_{(\Theta\setminus\Theta_{\mathrm{near}})\times H_1}L_n<-t_n\}$
+the unnormalised posterior mass of $\Theta\setminus\Theta_{\mathrm{near}}$ is at most $e^{-t_n}\sup\pi\,|\Theta|$, and that of $\Theta_{\mathrm{near}}$ is $\det\Delta\int_{U_n}q_n\ge\det\Delta\,e^{-O_P(1)}$, $q_n$ the unnormalised density
+above; the ratio is at most $C\exp\{-t_n-\log\det\Delta+O_P(1)\}\to0$.\hfill$\square$
+
+\subsection{The field on $D$}\label{sec:lk-field}
+For designs dense in $D$, without measurement error, the score is asymptotically independent of the field on $D$, the experiments converge to a product, and $\htrem$ converges to maximisers of the
+likelihood of the field. Theorem~\ref{thm:indep} is the case $T_n=G_h$.
+
+\emph{Setting.} The data are $Y(t)$, $t\in T_n$, $T_n\subset D$ finite. Let $H_D$ be the closed span in $L^2(P_0)$ of $\{Y(t):t\in D\}$, $\mathcal F_D=\sigma(H_D)$, $H_T=\mathrm{span}\{Y(t):t\in T\}$ with orthogonal
+projection $P_T$ in $H_D$, and $\mathcal F_n=\sigma(H_{T_n})$.
+
+\begin{lemma}[Projections]\label{lem:proj}
+If every $t\in D$ is a limit of points $t_n\in T_n$, then $P_{T_n}\to I$ strongly on $H_D$.
+\end{lemma}
+\begin{proof}
+$\|Y(t)-P_{T_n}Y(t)\|^2\le\|Y(t)-Y(t_n)\|^2=2\{K(0)-K(t-t_n)\}\to0$, as the covariance $K$ is continuous ($f$ is integrable); extend to $H_D$ by density, since $\|I-P_{T_n}\|\le1$.
+\end{proof}
+\noindent The lemma holds verbatim with $P_0$ replaced by any $P_\theta$ with $f_\theta$ integrable ($H_D$, $P_{T_n}$ and $K=K_\theta$ in $L^2(P_\theta)$); it is used so for Proposition~\ref{prop:infolimit}. Its hypothesis
+holds when $\sup_{x\in D}\dist(x,T_n)\to0$, and for grids, since $D$ lies in the closure of its interior.
+
+\begin{lemma}[Conditional expectations]\label{lem:condexp}
+Under the hypothesis of Lemma~\ref{lem:proj}, $\E_0[V\mid\mathcal F_n]\to V$ in $L^1(P_0)$ for every $V\in L^1(\mathcal F_D)$.
+\end{lemma}
+\begin{proof}
+For $\xi\in H_D$, $\xi-P_{T_n}\xi$ is independent of $\mathcal F_n$, so $\E_0[e^{i\xi}\mid\mathcal F_n]=\exp\{iP_{T_n}\xi-\frac12\|\xi-P_{T_n}\xi\|^2\}\to e^{i\xi}$ in $L^1$ by Lemma~\ref{lem:proj}. Such exponentials span a dense subset of
+$L^1(\mathcal F_D)$ \citep[Chapter~2]{Janson1997}, and conditional expectation is an $L^1$ contraction.
+\end{proof}
+
+\begin{lemma}[Mixing for the second chaos]\label{lem:mixing}
+Let $X_n$ be in the second Wiener chaos of $H_D$, with $\Var X_n\to\sigma^2$ and $X_n\Rightarrow\mathcal N(0,\sigma^2)$. Then $\E_0[e^{itX_n}V]\to e^{-\sigma^2t^2/2}\E_0[V]$ for every $t\in\R$ and bounded $\mathcal F_D$-measurable $V$.
+\end{lemma}
+\begin{proof}
+For $\xi_1,\dots,\xi_m\in H_D$, $(X_n,\xi_1,\dots,\xi_m)$ has a block-diagonal covariance (different chaoses are orthogonal) that converges, and asymptotically normal components; by the multivariate fourth-moment
+theorem \citep{PeccatiTudor2005} \citep[see also][Theorem~6.2.3]{NourdinPeccati2012} it converges to a Gaussian vector with that covariance, so the limit of $X_n$ is independent of $(\xi_k)$. This gives the claim for
+$V=e^{i\sum_ks_k\xi_k}$, by linearity for their span, and for bounded $V$ by $L^1$ approximation, since $|\E_0[e^{itX_n}(V-V')]|\le\E_0|V-V'|$.
+\end{proof}
+
+\begin{theorem}[The field on $D$]\label{thm:lk-field}
+In the setting above, let every point of $D$ be a limit of points of $T_n$, and let the laws of $\{Y(t):t\in D\}$ at $(\tjetz,\trem)$ and $(\tjetz,\tremz)$ be equivalent for every $\trem\in H$ (by the spectral
+Feldman--H\'ajek theorem \citep[Theorem~4]{SkorokhodYadrenko1973} this holds when $f_0$ satisfies Assumption~\ref{ass:ellip} and $\int(f_{\tjetz,\trem}/f_0-1)^2\,d\omega<\infty$, e.g.\ when $|\log(f_{\tjetz,\trem}/f_0)|\le Cw_{\gamma'}$
+with $2\gamma'>d$; see also \citealp{Castruccio2026}, proof of Theorem~1). Let $L(\trem)=\log(dP_{\tjetz,\trem}|_{\mathcal F_D}/dP_0|_{\mathcal F_D})$.
+\begin{enumerate}[label=(\roman*)]
+\item $L_n(\trem)\to L(\trem)$ in $P_0$-probability, and $P_{\tjetz,\trem}$ and $P_0$ are mutually contiguous.
+\item Under the hypotheses of Theorem~\ref{thm:lk-main}(a): $\E_0[e^{itu_n^\top Z_n}V]-e^{-t^2u_n^\top\Gamma_nu_n/2}\E_0[V]\to0$ for every bounded $u_n$, $t\in\R$ and bounded $\mathcal F_D$-measurable $V$. Along every subsequence with
+$\Gamma_n\to\Gamma$, $(Z_n,L_n(\trems{1}),\dots,L_n(\trems{k}))\Rightarrow(Z,L(\trems{1}),\dots,L(\trems{k}))$ under $P_0$ for $\trems{j}\in H$, with $Z\sim\mathcal N(0,\Gamma)$ independent of $\mathcal F_D$.
+\item Under the hypotheses of Theorem~\ref{thm:lk-main}(c) at every $\trem\in H$, along every subsequence with $\Gamma_n\to\Gamma$, the experiments $(P_{u,\trem}:u\in\R^q,\trem\in H)$ converge to
+$(\mathcal N(u,\Gamma^{-1})\otimes P_{\tjetz,\trem}|_{\mathcal F_D}:u\in\R^q,\trem\in H)$.
+\item Under the hypotheses of Theorem~\ref{thm:lk-main}(d), with $D_n=0$: $\Gamma_n^{-1}Z_n$, hence the limit of $\hat u$, is asymptotically independent of the field on $D$ in the sense of~(ii); $L$ has a version with
+continuous paths on $H$ and $\sup_H|L_n-L|\to0$ in probability; every maximiser satisfies $L(\htrem)\ge\sup_{H_1}L-o_P(1)$; and, with $M\subset H_1$ the (random, nonempty, compact) set of maximisers of $L$ on $H_1$,
+$\dist(\htrem,M)\to0$ in probability, so $\htrem\to\htrems{\infty}$ if $M=\{\htrems{\infty}\}$ almost surely. The proof uses Theorem~\ref{thm:lk-main}(d) only through (d1) and (d3) at the maximisers; so (iv) holds for
+maximisers over $\Theta\times H_1$ when Corollary~\ref{cor:lk-near} supplies (d1) and (d3) on a near region in which every maximiser lies with probability tending to one.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Key idea.} The likelihood ratio of the data is a conditional expectation of that of the field; the score is in the second chaos, so by the fourth-moment theorem it is asymptotically independent of the first chaos, which generates the field.
+
+(i) $\rho_{\trem}=e^{L(\trem)}>0$ $P_0$-a.s.\ by equivalence, and $dP_{\tjetz,\trem}|_{\mathcal F_n}/dP_0|_{\mathcal F_n}=\E_0[\rho_{\trem}\mid\mathcal F_n]\to\rho_{\trem}$ in $L^1$ by Lemma~\ref{lem:condexp}. Contiguity follows from Le~Cam's first lemma,
+as $\E_0\rho_{\trem}=1$ and $P_0(\rho_{\trem}=0)=0$.
+
+(ii) The entries of $Z$ lie in $H_{T_n}\subset H_D$, so $X_n=tu_n^\top Z_n$ is in the second chaos of $H_D$, with $\Var X_n=t^2u_n^\top\Gamma_nu_n$. If the claim failed along a subsequence, along a further one $\Gamma_n\to\Gamma$,
+$u_n\to u$ and $X_n\Rightarrow\mathcal N(0,t^2u^\top\Gamma u)$ by Theorem~\ref{thm:lk-main}(a), contradicting Lemma~\ref{lem:mixing}. For the joint convergence, by (i) and bounded convergence,
+$\E_0\exp\{itu^\top Z_n+i\sum_js_jL_n(\trems{j})\}-\E_0\exp\{itu^\top Z_n+i\sum_js_jL(\trems{j})\}\to0$, and Lemma~\ref{lem:mixing} with $V=\exp\{i\sum_js_jL(\trems{j})\}$ gives the limit $e^{-t^2u^\top\Gamma u/2}\E_0V$; Cram\'er--Wold concludes.
+
+(iii) By Theorem~\ref{thm:lk-main}(c4), (c3) and (c1)--(c2), along the subsequence,
+$\log(dP_{u,\trem}/dP_0)=\log(dP_{u,\trem}/dP_{\tjetz,\trem})+L_n(\trem)=u^\top Z_n-\frac12u^\top\Gamma u+L_n(\trem)+o_{P_0}(1)$. By (ii), its finite-dimensional laws converge to those of $u^\top Z-\frac12u^\top\Gamma u+L(\trem)$, the
+log-likelihood ratio process of the product experiment at $(0,\tremz)$, with observation $\Gamma^{-1}Z\sim\mathcal N(0,\Gamma^{-1})$; all its measures are equivalent. At another base point $(u_1,\trems{1})$: the limit ratio
+$\exp\{u^\top Z-\frac12u^\top\Gamma u+L(\trem)\}$ is positive with mean one (by the independence in (ii) and $\E_0e^{L(\trem)}=1$), so every $P_{u,\trem}$ is mutually contiguous with $P_0$ by Le~Cam's first lemma; the log-likelihood
+ratios with respect to $P_{u_1,\trems{1}}$ are differences of those with respect to $P_0$, and Le~Cam's third lemma \citep[Theorem~6.6]{vanderVaart1998} gives their limits under $P_{u_1,\trems{1}}$, those of the product
+experiment. Hence the experiments converge \citep[Chapter~9]{vanderVaart1998}.
+
+(iv) The first claim is (ii) with $u_n=\Gamma_n^{-1}t'$ and (d1). By (i) and the Lipschitz bound of (d3), with a finite $\delta$-net of $H$, $\sup_H|L_n-L_m|\to0$ in probability as $n,m\to\infty$, so $L_n$ converges uniformly in
+probability to a process with continuous paths, a version of $L$. Next, $L_n(\hat u,\htrem)\ge L_n(\hat u,\trem)$ for $\trem\in H_1$, and (d3) at $(\hat u,\htrem)$ and $(\hat u,\trem)$ ($|\hat u|\le T$ with high probability by (d1)) gives
+$L_n(\htrem)\ge\sup_{H_1}L_n-o_P(1)$, hence $L(\htrem)\ge\sup_{H_1}L-o_P(1)$. For $\varepsilon>0$ let $G_\varepsilon=\sup_{H_1}L-\sup\{L(\trem):\trem\in H_1,\dist(\trem,M)\ge\varepsilon\}$ ($=\infty$ if the set is empty); the supremum
+over this compact set is attained outside $M$, so $G_\varepsilon>0$ a.s. With $X_n=\sup_{H_1}L-L(\htrem)\le o_P(1)$, $P^*(\dist(\htrem,M)\ge\varepsilon)\le P(G_\varepsilon\le\delta)+P^*(X_n\ge\delta)$ for every $\delta>0$; let
+$n\to\infty$, then $\delta\downarrow0$. ($G_\varepsilon$ is measurable: $g\mapsto\arg\max g$ is upper semicontinuous from $C(H_1)$ to the compact subsets of $H_1$, and $(g,K)\mapsto\sup\{g(\trem):\dist(\trem,K)\ge\varepsilon\}$
+is upper semicontinuous.) Only (d1) and (d3) at the maximisers were used.
+\end{proof}
+
+\begin{remark}[Grids and general designs]\label{rem:lk-field}
+For grids, $T_n=G_h$ satisfies the hypothesis of Lemma~\ref{lem:proj}, the laws are equivalent by Assumption~\ref{ass:A} (or~\ref{ass:E} at $\tjetz$) and $|\log(f_{\trem}/f_0)|\le Cw_{\gamma'}$, and $\Gamma_n\to\Gamma$, so
+Theorem~\ref{thm:lk-field} gives Theorem~\ref{thm:indep} and the field statement of Theorem~\ref{thm:jointmle}(b) without subsequences. For general designs with $\sup_{x\in D}\dist(x,T_n)\to0$ it gives the field statements
+of Corollary~\ref{cor:field}, in subsequence form. Contiguity does not depend on the field on $D$: it is Theorem~\ref{thm:lk-main}(c3).
+\end{remark}
+
+\subsection{What the theorem does not give}\label{sec:lk-scope}
+(1) With unknown smoothness (F1) and (K) fail on the whole parameter set (the spectral ratio behaves like $|\omega|^{-2(\beta-\beta_0)}$); the theorem applies on the near region
+$\{|\beta-\beta_0|<C_0/\Lsc \}$ in centred coordinates (Corollary~\ref{cor:lk-near}, (f)), and the far region is Section~\ref{sec:toolfar}. (2) Theorem~\ref{thm:lk-field} assumes no measurement error; Theorem~\ref{thm:lk-main},
+contiguity included, holds with noise. (3) The eigenvalue bound of (F4) and (K) are inputs; grid comparisons such as the Whittle information enter (b) through $\hat I$. (4) Nothing is uniform in $\trem$, and no rates are given.

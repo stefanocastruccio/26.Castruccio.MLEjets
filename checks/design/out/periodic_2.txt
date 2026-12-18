@@ -1,0 +1,7 @@
+two-point pattern {0, delta*2}: n^-1/2 * (raw, efficient) Whittle information, n = 20000 (grid: delta = 0.5)
+delta=0.05  raw 0.4410  eff 0.0971
+delta=0.10  raw 0.4663  eff 0.0855
+delta=0.20  raw 0.4959  eff 0.0755
+delta=0.30  raw 0.5126  eff 0.0709
+delta=0.40  raw 0.5215  eff 0.0687
+delta=0.50  raw 0.5243  eff 0.0680

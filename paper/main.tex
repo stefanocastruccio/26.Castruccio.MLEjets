@@ -1,0 +1,37 @@
+% Main text. Sections in sections/*.tex; Supplementary Material in supplement.tex (sections in supp/).
+% Build with build.sh (main text, journal supplement S, complete supplement F; cross-references via xr).
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{setspace}% JRSSB: 12pt, fully double-spaced, A4
+\usepackage[authoryear,round]{natbib}
+\usepackage{booktabs,enumitem,graphicx}
+\usepackage{xr-hyper}
+\usepackage[colorlinks,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\externaldocument[S-]{supplement}
+\externaldocument[F-]{supplement_full}
+\input{macros}
+
+\title{Efficient estimation for Gaussian fields under infill asymptotics:\\ a unified theory}
+\author{Stefano Castruccio\thanks{Address for correspondence: Stefano Castruccio, Department of Applied and Computational Mathematics and
+Statistics, University of Notre Dame, Notre Dame, IN 46556, USA. Email: \href{mailto:scastruc@nd.edu}{scastruc@nd.edu}}\\ \small Department of Applied and Computational Mathematics and Statistics, University of Notre Dame}
+\date{}
+\newcommand{\runninghead}{Efficient estimation under infill asymptotics}% at most 50 characters; goes in the covering note, not on the manuscript
+
+\begin{document}
+\sloppy
+\doublespacing
+\maketitle
+\input{sections/abstract}
+\input{sections/intro}
+\input{sections/setting}
+\input{sections/efficiency}
+\input{sections/part1}
+\input{sections/part2}
+\input{sections/application}
+\input{sections/discussion}
+\input{sections/data_availability}
+\input{sections/disclosure}% Acknowledgements, with the disclosure of the use of AI
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

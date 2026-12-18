@@ -1,0 +1,223 @@
+\section{Complements to the main text}\label{sec:complements}
+The main text is kept short; this section gives, in full, the passages that it states in shortened form or in words: explanations of the conditions, comments on the theorems and their
+practical meaning, and the discussion of the scope of the theory. It states no new results; the results moved from the main text are stated with their proofs (Corollaries~\ref{cor:verify},
+\ref{cor:field}, \ref{cor:reml}, \ref{thm:bvm}, \ref{thm:semipar} and~\ref{cor:quad}, and Assumptions~\ref{ass:global} and~\ref{ass:globalbeta}).
+
+\subsection{Introduction: unknown smoothness and earlier work}\label{sec:comp-intro}
+Complements to Section~\ref{M-sec:intro}.
+\paragraph{Unknown smoothness} The smoothness, $\nu$ for the Mat\'ern model, can be estimated jointly with the other jet coefficients,
+such as $\phi=\sigma^2\alpha^{2\nu}$, in Theorems~\ref{M-thm:main1}--\ref{M-thm:main3}; the explicit constants of Theorem~\ref{M-thm:main4} assume it known. With $\nu$ unknown, which parameters are consistently estimable was settled by \citet{Castruccio2026}; maximum likelihood for $(\tau^{\mathrm c},\beta)$
+extends the results cited in the introduction of the main text, which assume $\nu$ known, on grids and on quasi-uniform designs. The leading coefficient is then centred at the sampling frequency; in these coordinates it and the smoothness are both learned
+at rate $n^{-1/2}$ ($N_n^{-d/2}$ with measurement error), local asymptotic normality and the efficiency of the one-step estimator hold whenever the information
+has the right order, and maximum likelihood is efficient on grids, on quasi-uniform designs and with measurement error, under a condition on how a change of the
+smoothness changes the shape of the spectral density, which for the Mat\'ern family is proved in every dimension, on grids (Lemma~\ref{lem:bandmatern}) and off the grid (Assumption~\ref{ass:nlbeta}).
+
+\paragraph{Relation to earlier work} See \citet{Bachoc2021} for a survey of fixed-domain asymptotics for covariance parameters. \citet{SimasWallin2026}
+prove local asymptotic normality for the leading coefficient and the smoothness jointly on regular grids, using generalised locally Toeplitz
+sequences \citep{GaroniSerra2017}; their trace limits have errors $o(n)$, which suffice for the leading coefficient but not for the higher jet
+coefficients, whose information is itself $o(n)$. \citet{QaqishBanerjeeLi2026b} treat the isotropic Mat\'ern model with a nugget, on scattered and random
+designs and with sub-Gaussian errors; our theory covers every family with a jet expansion, gives the constants on grids and, for every design, the constant of the boundary order, and identifies the limit experiment. Our
+information results belong to the theory of traces of truncated Toeplitz operators \citep{KacMurdockSzego1953,Widom1964,FoxTaqqu1987,Dahlhaus1989,GinovyanSahakyanTaqqu2014},
+here with a symbol that depends on the design and may decay as fast as $|\omega|^{-d/2}$.
+
+\subsection{The conditions}\label{sec:comp-setting}
+Complements to Section~\ref{M-sec:setting}.
+\paragraph{The information as a trace} Let $s_\theta=\nabla_\theta\log f_\theta$, the vector of \emph{score symbols}. The Fisher information of the data is
+$I_n=\frac12\tr(\Pi S\Pi S)$ in each direction, where $\Pi$ is the orthogonal projection, in $L^2(f_\theta)$, onto the span of the functions $e^{i\omega\cdot t}$, $t\in T_n$, and $S$
+multiplies by the score symbol (Section~\ref{sec:tooltrace}). The diagonal of $\Pi$ defines a measure $\mu_T$ on frequencies, of total mass $n$, and the
+information is at most $\frac12\int s_\theta s_\theta^\top d\mu_T$. Everything that follows comes from bounding $\mu_T$ above, for every design, and from below, for designs
+without large gaps. The size of the information is governed by how fast each score symbol decays: a component of order $|\omega|^{-\gamma}$, integrated
+over frequencies up to the sampling rate $n^{1/d}$, gives about $n^{1-2\gamma/d}$ for $\gamma<d/2$, $\log n$ for $\gamma=d/2$, and a bounded amount for $\gamma>d/2$. This is the
+counting argument behind the $d$-jet: the directions whose score decays no faster than $|\omega|^{-d/2}$ are those that move the jet, and they carry
+unbounded information \citep[Theorems~1--2]{Castruccio2026}.
+
+\noindent Assumption~\ref{ass:info} says that the information about each coordinate has the order allowed by the upper bound of Theorem~\ref{M-thm:designs} (for $\beta$, order $n$; Corollary~\ref{cor:verify}(d)), and
+that no coordinate is asymptotically a combination of the others. The moment condition prevents the design from carrying much information at frequencies far above
+its sampling rate, where the score of the smoothness is large; it holds on grids, where the information at the aliases of a frequency decays like a power of their order while the score of the smoothness
+grows only logarithmically.
+Assumption~\ref{ass:ident} is the condition under which the likelihood has no distant near-maximisers.
+
+\paragraph{Further conditions} Some parts of the theorems use four further conditions, stated exactly in this supplement. \emph{Quasi-uniformity}
+(Assumption~\ref{ass:quasi}): on a compact subset of the interior of $D$ with nonempty interior, every point is within $Cn^{-1/d}$ of $T_n$, and, in statements involving
+the smoothness, any two points of $T_n$ are at least $cn^{-1/d}$ apart. \emph{Nondegeneracy} (Assumption~\ref{ass:nlnondeg}): the score symbols have the decay of
+their orders, with gradients smaller by the factor $w_1$, each carries information of the full order up to every large frequency $K$, and the normalised
+Gram matrix of the score symbols on $\{1\le|\omega|\le K\}$ stays nonsingular as $K\to\infty$. \emph{High-frequency identifiability} (Assumption~\ref{ass:nlglobal}): with
+the smoothness known, distant parameter values have visibly different spectral densities below every large frequency $K$, in the sense that
+$\int_{|\omega|\le K}(f_{\tjet}/f_{\tjetz}-1)^2\,d\omega$ is at least a constant times $\sum_a(\tjets{a}-\tjets{0a})^2\int_{|\omega|\le K}m_a^2\,d\omega$, minus a constant.
+\emph{Separation in the smoothness} (Assumption~\ref{ass:nlbeta}): with the smoothness unknown, the bounds above hold uniformly on the parameter set, the nondegeneracy
+condition holds with the smoothness included, a change of the smoothness changes the shape of the spectral density, not only its level, on every band
+$\{K/2\le|\omega|\le K\}$, and high-frequency identifiability holds near the true smoothness in centred coordinates.
+
+\subsection{Part I}\label{sec:comp-part1}
+Complements to Section~\ref{M-sec:partI}.
+The first question a practitioner faces is what the data at hand can say: for a given set of locations, which parameters can be estimated, how precisely,
+with which intervals, and by which estimator. Theorem~\ref{M-thm:main1} answers it for any design: part~(a) says how much information the design carries about each jet
+coordinate, part~(b) that the conditions of Theorem~\ref{M-thm:efficiency} hold, so that the inverse information is the smallest achievable variance and the one-step and maximum likelihood estimators attain it, and part~(c) what changes when the
+smoothness is estimated too.
+
+\paragraph{What this means in practice (Theorem~\ref{M-thm:main1})} Fit the model by maximum likelihood, or by one Fisher-scoring step from any pilot at the right rate, and report the jet coordinates: $\log\phi$ for the Mat\'ern model in $d\le3$, $(\log\phi,\alpha^2)$ in $d=4$, and, if the smoothness is estimated, $\tau-2\beta\Lsc$, whose error is that of the centred coefficient $\tau^{\mathrm c}$, and $\beta=\nu+d/2$. By~(b) and Theorem~\ref{M-thm:efficiency}, the Wald intervals $\htjets{a}\pm z_{1-\alpha/2}\{(I_n^{-1})_{aa}\}^{1/2}$ have asymptotic coverage $1-\alpha$, and no regular estimator gives shorter ones, both with the Fisher information at the true value and, by Theorem~\ref{M-thm:efficiency}(b), with the information at the estimate and the nuisance fixed at any $\tremu{*}\in H$. With the nuisance estimated jointly, the information at $(\htjet,\htrem)$ is what one computes in practice; this plug-in is covered only when $\tau$ is the only jet coordinate, where it is $n/2$. For the Mat\'ern model in $d\le3$ with $\nu$ known the asymptotic standard error of $\log\hat\phi$ is $(2/n)^{1/2}$, whatever the range, with the range fixed at a wrong value or estimated, on any design (Corollary~\ref{cor:verify}(a)); the range itself should not be reported with an interval, because it is not learned. In $d=4$ the asymptotic standard error of $\hat\alpha^2$ is $8\pi/\{\beta(|D|\log n)^{1/2}\}$ on every design without large gaps, so quadrupling $n$ barely helps.
+
+\noindent For the leading coefficient and the boundary coefficients the information therefore depends, to first order and for designs without
+large gaps, only on $n$ and $|D|$, and to first order no design does better. For the Mat\'ern range in $d=4$, $A_J=\beta^2$ and $|S^3|=2\pi^2$, so every such
+design has information $|D|\beta^2\log n\{1+o(1)\}/(64\pi^2)$ about $\alpha^2$, and no design and estimator has local asymptotic minimax risk below $64\pi^2/\{|D|\beta^2\log n\}$.
+For coefficients of intermediate order the constant depends on the design: on a grid it is the folded Whittle constant of Theorem~\ref{M-thm:main2}; periodic
+designs, random designs and the choice of design are treated in Sections~\ref{sec:gdperiodic} and~\ref{F-sec:numerics:designs}, where it is found numerically that the grid is not the best design for such
+coefficients once the other coordinates are estimated. The efficiency bound of~(b) is $\Gamma_n^{-1}$ on the scale $\Delta_n$; it does not depend on the
+nuisance, because in the limit the data consist of a Gaussian observation of the local jet parameter and an independent copy of
+the whole field, whose law depends on the nuisance but not on the jet: knowing the nuisance would not help with the jet.
+
+\paragraph{What this means in practice (Theorem~\ref{M-thm:main2})} The asymptotic variance of every jet coordinate on a grid is the inverse of the explicit Whittle matrix $\tilde I_h$, which can be computed by numerical integration for a planned design. For the Mat\'ern range in $d=4$ it is $16\pi^2/\{|D|\beta^2\log(1/h)\}$ (Corollary~\ref{M-cor:matern}). The spectral moment estimator of \citet{Castruccio2026} is a good pilot but not a good final answer: it loses a constant factor, about $0.18$ in efficiency, or $2.4$ in standard deviation, for the leading coefficient in the simulation of \citet{Castruccio2026}, and one Fisher-scoring step from it is efficient (part~(b)), at the cost of one evaluation of the score and the information. With the smoothness estimated, report $\tau-2\beta\Lsc$, whose error is that of $\tau^{\mathrm c}$, and $\beta$, rather than $\tau$ and $\beta$: the raw leading coefficient is learned only at rate $n^{-1/2}\log n$, and its error is almost perfectly correlated with that of $\hat\beta$ (paragraph on raw coordinates below).
+
+\noindent The theorem makes Theorem~\ref{M-thm:main1} explicit. For example, for the Mat\'ern range in $d=4$ the folded score symbol of $\alpha^2$ is about $-\beta|\omega|^{-2}$,
+and $\tilde I_h=\frac{|D|}{2(2\pi)^4}\int_{C_h,|\omega|\ge1}\beta^2|\omega|^{-4}d\omega\{1+o(1)\}=|D|\beta^2\log(1/h)/(16\pi^2)\{1+o(1)\}$, which is $|D|\beta^2\log n/(64\pi^2)$, as for every design without large gaps. The matrix $\Gamma$ is
+the normalised Gram matrix of the limits of the folded score symbols, written in the variable $h\omega\in[-\pi,\pi)^d$ (Theorem~\ref{thm:gammaS} and
+Example~\ref{F-ex:linear}). A coordinate of the boundary order is asymptotically uncorrelated with the coordinates of lower order, including $\tau^{\mathrm c}$ and $\beta$, but only
+at the rate $(\log(1/h))^{-1/2}$. Part~(a), and with it the application of Theorems~\ref{M-thm:efficiency} and~\ref{M-thm:main1}, extends to other lattices $hA\Z^d\cap D$, with the folding over the dual lattice (Section~\ref{sec:gdlattice}), and, with the smoothness known, to
+periodic designs, with the multivariate Whittle information (Theorem~\ref{thm:gdperiodic}).
+
+\paragraph{Raw coordinates (Theorem~\ref{M-thm:main2}(c))}\label{rem:raw}
+In the raw coordinates $(\tau,\beta)$, the error of an efficient estimator of $\tau$ is $(\hat\tau^{\mathrm c}-\tau^{\mathrm c}_0)+2(\hat\beta-\beta_0)\log(1/h)$, which is of
+order $n^{-1/2}\log n$ and dominated by the second term. After normalisation, the errors of $\hat\tau$ and $\hat\beta$ are therefore perfectly
+correlated in the limit, and knowing either parameter speeds up the estimation of the other by a logarithmic factor. These are the rates and
+the limit found by \citet{SimasWallin2026} for the leading coefficient and the smoothness; Theorem~\ref{M-thm:main2} adds the higher jet coefficients
+and the nuisance parameters.
+
+\noindent\emph{Corollary~\ref{M-cor:matern}.} The first-order limits are approached slowly in a boundary coordinate, so the numerical checks use the exact information rather than its limit (Remark~\ref{F-rem:finite}). At the
+estimate with the nuisance fixed this is covered by Theorem~\ref{M-thm:efficiency}(b); with the range estimated jointly, as in Corollary~\ref{M-cor:matern}(a), it is exact for $\log\phi$ with $\nu$ known ($I_n=n/2$) and otherwise not covered by a theorem.
+
+\noindent\emph{Corollary~\ref{M-cor:closedform}.} The taper factor $\eff(\chi)$ can be taken arbitrarily close to one \citep[Remark~4]{Castruccio2026}; for the Mat\'ern range in $d=4$ the efficiency is again $\eff(\chi)$. For the leading coefficient both the
+taper and the band matter: the simulation of \citet[Section~4.3]{Castruccio2026}, in $d=2$ with $\eff(\chi)=0.36$ and $c=0.8$, has efficiency
+$0.36\times\pi(0.8\pi)^2/(2\pi)^2\approx0.18$, a ratio of standard deviations $1/\sqrt{0.18}\approx2.35$, close to the observed $2.4$; since $c<1$, the efficiency in Corollary~\ref{M-cor:closedform}(b) is below its supremum $\eff(\chi)|B_1|/2^d$ over $c<1$, which is less than one for
+$d\ge2$ even with an ideal taper; in $d=1$, $|B_1|/2=1$, and as $c\to1$ only the taper loses. One Fisher-scoring step from the spectral moment estimator recovers the loss, with known or unknown smoothness (Theorem~\ref{M-thm:main2}(b));
+Section~\ref{sec:num:onestep} illustrates this (Figure~\ref{fig:onestep}).
+
+\subsection{Part II}\label{sec:comp-part2}
+Complements to Section~\ref{M-sec:part2}.
+The practical question is how much a nugget costs: which rates survive, whether the nugget itself can be estimated, and whether maximum likelihood is still the
+right estimator. Theorem~\ref{M-thm:main3} answers it for any design, with the same structure as Theorem~\ref{M-thm:main1}.
+
+\paragraph{What this means in practice (Theorem~\ref{M-thm:main3})} Measurement error slows the rates, by an amount set by the smoothness. For the leading coefficient the standard error is of order $N_n^{-d/2}=n^{-d/(4\beta)}$ instead of $n^{-1/2}$: $n^{-1/4}$ for the Ornstein--Uhlenbeck process, $n^{-1/3}$ for the Mat\'ern model with $\nu=1/2$ in $d=2$, and $n^{-1/(2+4\nu/d)}$ in general, so the rougher the field, the smaller the loss. The noise variance is learned at the rate $n^{-1/2}$, and, with the smoothness known, its estimate is asymptotically uncorrelated with that of the jet. In $d=4$ the variance of the Mat\'ern range is $\beta/2$ times larger than without noise. The nugget, the jet coordinates and, where (c) applies, the smoothness should be estimated jointly by maximum likelihood, and reported with Wald intervals as in Part~I; with the smoothness known, the information may be evaluated at the
+estimate with the nuisance fixed (part~(b)), whereas with the nuisance estimated jointly this plug-in is not covered by a theorem.
+
+\noindent For the isotropic Mat\'ern model with a nugget, the jet consists of $\log\phi$ for $d\le3$ and
+of $(\log\phi,\alpha^2)$ for $d\ge4$, together with the centred smoothness if $\nu$ is unknown. By~(a)(i) and~(a)(iii), $\log\phi$ is learned at
+rate $n^{-d/(4\beta)}=n^{-1/(2+4\nu/d)}$, the rate found for the microergodic parameter with a nugget by \citet{ChenSimpsonYing2000} for the Ornstein--Uhlenbeck process and by \citet{TangZhangBanerjee2021} on grids in $d\le3$, under an assumption on eigenvalues, and in $d=4$
+no design and estimator has local asymptotic minimax risk for $\alpha^2$ below $32\pi^2/\{|D|\beta\log n\}$, larger by the factor $\beta/2$ than without noise. On the deterministic designs of \citet{QaqishBanerjeeLi2026b} and, almost surely, on their
+independent random designs, with Gaussian errors and known smoothness, (a)(iii) and~(b) give local asymptotic normality at these rates, an efficient one-step estimator and, when the likelihood has no distant near-maximisers (part~(b)),
+efficient maximum likelihood with the range fixed or estimated jointly; by~(c) the same holds with the smoothness unknown and estimated jointly, in every dimension (Section~\ref{sec:coverage}). Their results for sub-Gaussian errors are outside the scope of this
+paper, whose arguments use Gaussianity of the noise.
+
+On a regular grid the constants with measurement error are explicit, with the smoothness known and no nuisance, so the cost of the nugget can be computed before the data are collected.
+
+\paragraph{What this means in practice (Theorem~\ref{M-thm:main4})} The asymptotic variance with a nugget on a grid is the inverse of the Whittle information computed from the noisy folded density, which only the frequencies below $N_n$ contribute to. For the Ornstein--Uhlenbeck process with the range known, observed at $n$ equally spaced points of $[0,1]$ ($|D|=1$; in general the constant carries the factor $|D|^{-1/2}$), it gives the asymptotic variance $2^{5/2}\sigma_\epsilon\phi^{3/2}$ of $n^{1/4}(\hat\phi-\phi)$, attained by maximum likelihood (Theorem~\ref{M-thm:main3}(b), which applies on grids by Theorem~\ref{M-thm:main4}; Section~\ref{sec:coverage}), and for the Mat\'ern range in $d=4$ the variance $32\pi^2/\{|D|\beta\log n\}$. No closed-form competitor covers noise, so maximum likelihood, or one scoring step from a consistent pilot at the right rate, is the estimator to use.
+
+\paragraph{What is proved}\label{rem:part2status}
+Theorems~\ref{M-thm:main3} and~\ref{M-thm:main4} are proved in Section~\ref{sec:nugget}; part~(b) of Theorem~\ref{M-thm:main3} by verifying, with measurement error, the hypotheses of the abstract likelihood
+theorem. The statements of Part~I about the field on $D$ (independence of the score from the field, and the limit of the estimated
+nuisance) are not included. Off the grid, the constants for the leading coefficient and coefficients of intermediate order are bracketed by Proposition~\ref{prop:density}: for designs with a local density, the information lies between the noisy Whittle information with the local noise level and that with the largest density, and equals the former for a uniform density (on grids, Theorem~\ref{M-thm:main4}). Weak convergence of the design alone does not suffice (Proposition~\ref{prop:densitycounter}).
+Without measurement error, by contrast, the constants for intermediate orders depend on the fine structure of the design, not
+only on its density. With measurement error there is no competitor: the spectral moment estimator of \citet{Castruccio2026} does not cover noise,
+so maximum likelihood is compared only with the efficiency bound.
+
+\subsection{Daily temperature: numerical summary}\label{sec:comp-application}
+Table~\ref{tab:temp} gives the numerical summary of the application to daily maximum temperature in Section~\ref{M-sec:application}, and Table~\ref{tab:tempmodels} the comparison with other models.
+
+\paragraph{Check on the real data: details} Write $T_s$ for $\log\hat\phi$ on the design with a fraction $1/s$ of the stations. If maximum likelihood is efficient, $\operatorname{Var}(T_s-T_1)=V_s-V_1$, with $V_s$ the variance of $T_s$, whatever the day's parameters. With $V_s$ from the exact information with
+the range estimated, the simulation is calibrated (ratios of observed to predicted standard deviation $1.03$--$1.05$, coverage of nominal $95\%$ intervals $0.94$--$0.96$). The real
+contrasts are over-dispersed by $1.2$ to $1.7$ relative to the simulation, with coverage about $0.87$ for $n_s\ge73$, although their means are close to zero. Heavy tails explain little: a variance that allows
+for the excess kurtosis of the innovations (about $1.5$) lowers the ratios by only $4$--$5\%$. The diagnostics point to non-stationarity across the $1{,}720$~km of the domain: $\log\hat\phi$ fitted on the same day
+to the west and east halves, or to the south and north halves, differs by $1.85$ and $2.45$ standard errors in standard deviation, against $0.99$ and $0.98$ in the simulation. The freely estimated
+smoothness is also slightly below $1$ ($0.89$ at full density, against $1.06$ in the simulation), without biasing the contrasts. Thus the relative predictions (the split between jet and nuisance, the advantage of maximum
+likelihood over the spectral moment estimator growing with $n$, the finite-sample rate) are reproduced by the data, but the absolute precision is not: on this domain, intervals from the exact
+information are too short by a factor of about $1.3$, and a model for the spatial variation of $\phi$, or a smaller, more homogeneous region, is needed before they can be taken at face value.
+
+\paragraph{Spectral moment estimator with measurement error} With the nugget, outside Corollary~\ref{cor:quad}, maximum likelihood is better than the spectral moment estimator by a factor in standard deviation that
+grows with $n$, from $1.0$ to $3.3$ on the narrow band and from $0.96$ to $2.3$ on the wide band (Table~\ref{tab:temp}); the spectral moment estimates are biased, by up to $0.85$ and $1.0$ on the log scale. The real data
+reproduce this comparison: the differences between each spectral moment estimate and the maximum likelihood estimate have standard deviations within $15\%$, and means within $0.14$, of those in the simulation.
+
+\paragraph{Standard errors and rate} A standard error of $\log\hat\phi$ can be computed from the asymptotic variance of Theorem~\ref{M-thm:main3}, or from the exact Fisher information at the estimate, with the
+range either fixed, which Theorem~\ref{M-thm:efficiency}(b) justifies asymptotically, or estimated. The three agree as $n$ grows, because the range then no longer affects the estimate of $\phi$. At these sample sizes only
+the last matches the standard deviation observed in the simulation (Table~\ref{tab:temp}); the other two are too small, by factors of $1.4$ and $2.4$ with all the stations. For the same reason the asymptotic rate is not
+yet visible: on both the real and the simulated data the variance of $\log\hat\phi$ falls about as fast as $n^{-1.2}$, faster than the asymptotic $n^{-1/2}$, with a local slope that decreases towards it.
+
+\begin{table}[htbp]
+\centering
+\caption{Daily maximum temperature, 2024: $\log\hat\phi$ on the nested designs. Simulation (truth known): standard deviation of the error of maximum likelihood (ML) and of the quadrature
+estimator on the band of Corollary~\ref{cor:quad}, here its minimal version (QV$_a$), and of the station spacing (QV$_s$), and their ratios. Real data: standard errors at the full-density fits (medians over days), exact
+with the range estimated and with the range fixed, and asymptotic (Theorem~\ref{M-thm:main3}(a)(i)), and the standard deviation of the nested contrasts $T_s-T_1$ over its prediction, relative to the same ratio in the simulation.}\label{tab:temp}
+\small
+\begin{tabular}{rccccccccc}
+\toprule
+ & \multicolumn{3}{c}{SD of the error} & \multicolumn{2}{c}{ratio to ML} & \multicolumn{3}{c}{SE of $\log\hat\phi$} & calibration\\
+$n$ & ML & QV$_a$ & QV$_s$ & QV$_a$ & QV$_s$ & range est. & range fixed & asymptotic & real/simulated\\\midrule
+37 & 0.95 & 0.97 & 0.91 & 1.02 & 0.96 & 0.79 & 0.43 & 0.19 & 1.19\\
+73 & 0.61 & 0.89 & 0.85 & 1.46 & 1.39 & 0.51 & 0.32 & 0.16 & 1.68\\
+147 & 0.42 & 0.81 & 0.72 & 1.93 & 1.72 & 0.36 & 0.25 & 0.13 & 1.33\\
+293 & 0.30 & 0.77 & 0.59 & 2.59 & 1.99 & 0.27 & 0.20 & 0.11 & 1.30\\
+586 & 0.22 & 0.73 & 0.51 & 3.26 & 2.30 & 0.20 & 0.16 & 0.09 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Daily maximum temperature, 2024: other models with $\nu=1$, compared with the Mat\'ern model on the nested designs (medians over $366$ days). SE: exact standard error of $\log\hat\phi$
+(Mat\'ern, range estimated). Difference: jet coordinate of the model minus $\log\hat\phi$, median and quartiles, and the fraction of days on which it exceeds two standard errors. Log-likelihood gain over the
+Mat\'ern model (REML), fraction of days on which AIC prefers the model (two more parameters), and quartiles of the ratio of the range of its dominant component to the Mat\'ern range. With the smoothness
+unknown, the generalised Cauchy model gives a smoothness $\delta/2$ within $0.02$ of the Mat\'ern $\hat\nu$ (median; quartiles $-0.07$ and $0.00$, correlation $0.79$, on the $57\%$ of days with $\hat\nu<0.95$), a median
+log-likelihood gain of $0.14$, and is preferred by AIC on $6\%$ of days. Leave-one-out log scores of all models agree to the fourth decimal.}\label{tab:tempmodels}
+\small
+\begin{tabular}{rlcccccccc}
+\toprule
+ & & & \multicolumn{3}{c}{difference} & \multicolumn{2}{c}{fit} & \\
+$n$ & mixture & SE & median & quartiles & $>2$\,SE & log-lik.\ gain & AIC & range ratio\\\midrule
+147 & two ranges & 0.35 & $+0.23$ & $[+0.00,+1.82]$ & 0.38 & 0.15 & 0.11 & 1.00--3.93\\
+147 & $\nu=1$ and $\nu=2$ & 0.35 & $+0.00$ & $[-0.45,+0.61]$ & 0.43 & 0.45 & 0.16 & 0.31--0.90\\
+294 & two ranges & 0.26 & $+0.27$ & $[+0.00,+1.41]$ & 0.41 & 0.25 & 0.14 & 1.00--4.06\\
+294 & $\nu=1$ and $\nu=2$ & 0.26 & $+0.07$ & $[-0.12,+0.58]$ & 0.39 & 0.48 & 0.14 & 0.27--0.83\\
+587 & two ranges & 0.20 & $+0.24$ & $[+0.00,+1.13]$ & 0.41 & 0.43 & 0.22 & 1.01--3.90\\
+587 & $\nu=1$ and $\nu=2$ & 0.20 & $+0.12$ & $[-0.06,+0.54]$ & 0.43 & 0.68 & 0.23 & 0.26--0.75\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Discussion}\label{sec:comp-discussion}
+This subsection gives in full the discussion that Section~\ref{M-sec:discussion} shortens.
+\citet{Castruccio2026} showed that the $d$-jet decides which parameters of a stationary Gaussian field can be estimated from dense
+observations in a fixed domain, and gave a spectral moment estimator of the jet. This paper shows that the jet also organises the likelihood
+theory, for any design. The information about each jet coordinate is bounded by the same design-free constants for every design; whenever it
+has that order, the model is locally asymptotically normal in jet coordinates and one-step estimators, and under global identifiability maximum likelihood, are efficient;
+parameters that leave the jet unchanged affect neither the bound nor the estimators; and on grids the conditions are explicit integrals of the folded spectral density and the
+exact information is the Whittle information. The limits in a large part of the earlier results on fixed-domain maximum likelihood for Gaussian models with a jet expansion
+follow, with consistency in probability and compact parameter sets; some others are contained in part, and the rest violate a stated hypothesis.
+
+\paragraph{Where the theory breaks} Each class of models excluded in Section~\ref{M-sec:intro} violates a stated hypothesis; Section~\ref{sec:coverage} lists, for earlier
+results, the theorem that contains or complements them, or the hypothesis that fails. For separable models, such as the product of Ornstein--Uhlenbeck processes of \citet{Ying1993}, power-law decay
+(Assumption~\ref{ass:ellip}) fails, because the spectral density decays like $|\omega|^{-2}$ along the axes and faster elsewhere; heuristically, the score of each range parameter does not decay on a
+slab around a coordinate hyperplane, which on a grid carries mass of order $n^{1-1/d}$ of $\mu_T$, so the information about each range parameter is of order $n^{1-1/d}$, consistent with the rate $n^{-1/4}$
+that \citet{Ying1993} found in $d=2$. The same assumption fails for spectral densities that decay faster than any power, such as that of the Gaussian covariance, whose score for the range grows with the
+frequency, and for smoothness that depends on the direction, for which the counting argument of Section~\ref{M-sec:setting} would need anisotropic regions of frequencies instead of balls. With
+non-Gaussian errors, such as the sub-Gaussian errors of \citet{QaqishBanerjeeLi2026b}, our lower bounds (rates and efficiency bound) still apply, because the Gaussian law is sub-Gaussian, but whether the Gaussian
+quasi-likelihood attains them is not derived. Oscillating spectral terms, as in the generalised Wendland family, meet the size bounds of Assumption~\ref{ass:scorebounds}, but each derivative of the oscillating factor, in $\omega$ or in the support, costs one order of decay,
+so our gradient conditions shift the smoothness threshold (Example~\ref{F-ex:gw}). Below the threshold the theory does not apply, although for $\mu>\lambda+d/2$ the measures with different supports and the same microergodic parameter
+are equivalent \citep[Theorem~4]{BevilacquaFaouziFurrerPorcu2019}, so that on all of their range the support is a nuisance that cannot be estimated consistently, as on ours. The $\omega$-gradient bounds enter our proofs mainly through the trace and
+Hilbert--Schmidt estimates (Assumption~\ref{ass:tr-density} and Lemma~\ref{lem:gdhs}); covering the full range of \citet{BevilacquaFaouziFurrerPorcu2019} needs a different argument, with bounds averaged over windows of frequencies in place of pointwise ones.
+
+Within the models covered, the results have the following scope.
+\begin{enumerate}
+\item \emph{Irregular designs.} Theorem~\ref{M-thm:main1}(a) settles the information about the leading coefficient and the boundary coefficients
+for every design without large gaps. For coefficients of intermediate order and for the smoothness, which are informed by frequencies near the sampling rate,
+the exact orders, and with them the likelihood theory including maximum likelihood with unknown smoothness, are proved for quasi-uniform designs
+(Corollary~\ref{cor:verify}(d)); for independent random points without noise the orders of the information are proved up to logarithmic factors, which is not enough for our
+likelihood conditions, so the likelihood theory for these coordinates covers quasi-uniform designs only. The constants depend on the design: they are
+explicit for periodic designs (Theorem~\ref{thm:gdperiodic}) and, for random designs, reduced to the convergence of their mean (Proposition~\ref{prop:random}), and the grid is not optimal once the leading
+coefficient is estimated. Off lattices the one-step estimator needs a pilot at the rate of the bound, which the quadrature version of the spectral moment estimator provides only on the bands where
+its limit is known (Corollary~\ref{cor:quad}, Remark~\ref{F-rem:quadopen}); for coordinates of order below $d/2$ off lattices, maximum likelihood is the efficient estimator the theory covers.
+\item \emph{Second-order accuracy.} In the boundary coordinate the exact information exceeds the Whittle information by at most a bounded amount
+(Proposition~\ref{prop:secondorder}), and numerically the difference is nearly constant in $n$, which matters because the information itself grows only
+logarithmically. The difference converges to a constant determined by the continuous domain (Proposition~\ref{prop:secondlimit}); the decoupling from the
+smoothness and from the leading coefficient is also only logarithmic; for inference, the finite-sample information $I_h$ should be used.
+\item \emph{Measurement error off the grid.} Theorem~\ref{M-thm:main3} gives the upper bounds for every design, and the exact orders and local asymptotic
+normality and the efficiency of maximum likelihood on quasi-uniform and random designs. The constants for the leading coefficient and coefficients of intermediate order off the grid are bracketed by Proposition~\ref{prop:density}, and exact for a uniform design density; the unknown smoothness, which with noise is informed only by frequencies far below the sampling rate, is covered. The statements about the whole field (the limit of the estimated nuisance and the independence of the score from the field) use that the
+observations lie in the span of the field, which fails with measurement error, so they are stated without noise only. Non-Gaussian errors need a different central limit theorem for the score, outside this theory.
+\end{enumerate}

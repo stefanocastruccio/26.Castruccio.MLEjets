@@ -1,0 +1,500 @@
+\section{General designs}\label{sec:designs}
+This section proves the results of Section~\ref{M-sec:part1} of the main text for a design $T_n\subset D$ of $n$ distinct points without noise: information bounds (Section~\ref{pa-sec:info}; Bessel's inequality, the Landau bound of
+Section~\ref{sec:christoffel} and Construction~2), the conditional likelihood theory (Section~\ref{sec:gdconditional}; Theorem~\ref{thm:lk-main}, its hypotheses verified once in Lemma~\ref{pa-lem:verify}),
+and designs on which it applies (Sections~\ref{sec:designslik}--\ref{sec:quasi}), including quasi-uniform designs with unknown smoothness (Construction~3 and Section~\ref{sec:toolfar}); Section~\ref{sec:quad} compares maximum likelihood with the quadrature version of the
+spectral moment estimator of \citet{Castruccio2026} on independent and stratified random points. The representation is
+that of Section~\ref{sec:tr-rep} without noise: $\mathcal H=L^2(f_0)$, $V$ spanned by $e^{i\langle t,\cdot\rangle}$, $t\in T_n$, $\mu_T=k_Tf_0\,d\omega$; $s_v=\partial_v\log f$ is the unfolded score symbol in direction $v$.
+
+\subsection{Information bounds}\label{pa-sec:info}
+Let $f=f_\theta$, $\theta\in\Theta\subset\R^p$, satisfy Assumption~\ref{ass:tr-density}, let $I_T(\theta)$ be the Fisher information of $(Y(t))_{t\in T}$, and compute $\mu_T$, $k_T$ with $f_0=f$.
+
+\begin{theorem}[Design-free upper bound]\label{gd-thm:bound}
+Under Assumption~\ref{ass:tr-density}:
+\begin{enumerate}[label=(\alph*)]
+\item for every finite $T\subset D$, $\mu_T(\R^d)=n$ and, in the order of positive semidefinite matrices,
+$I_T(\theta)\le\frac12\int ss^\top d\mu_T$, where $s=\nabla_\theta\log f_\theta$; equality holds in direction $v$ when $s_v$ is constant;
+\item there is $C$, depending only on $f$ and $D$, such that $k_Tf\le C$ on $\R^d$ for every finite $T\subset D$; and for every $\varepsilon>0$ there is
+$\rho$, depending only on $f$, $D$ and $\varepsilon$, such that $k_T(\omega)f(\omega)\le(1+\varepsilon)|D|/(2\pi)^d$ for $|\omega|\ge\rho$ and every finite $T\subset D$;
+\item consequently, with $V_n=(2\pi)^dn/|D|$ and $\Phi_v(V)=\sup\{\int_Es_v^2:E\subset\{|\omega|\ge\rho\},|E|\le V\}$, for every finite $T\subset D$ with $n$ points,
+\[
+v^\top I_T(\theta)v\le\frac C2\int_{|\omega|<\rho}s_v^2\,d\omega+\frac{1+\varepsilon}2\,\frac{|D|}{(2\pi)^d}\,\Phi_v(V_n).
+\]
+\end{enumerate}
+\end{theorem}
+\noindent\emph{Proof.} In Section~\ref{F-pa-sec:info} of the complete supplement.
+
+
+\begin{corollary}[Rates]\label{gd-cor:rates}
+Under Assumption~\ref{ass:tr-density}, suppose $s_v^2\le A|\omega|^{-2\gamma}$ for $|\omega|\ge\rho_0$, for some $\rho_0\ge1$ and $\gamma\ge0$ (then $\int_{|\omega|<\rho_0}s_v^2<\infty$ by Assumption~\ref{ass:tr-density}(i) and~(iii)). Then,
+uniformly over all sets $T\subset D$ of $n$ points:
+\begin{enumerate}[label=(\alph*)]
+\item if $\gamma>d/2$, $v^\top I_Tv\le C$: no design learns such a direction consistently, locally uniformly, if these bounds hold uniformly on a neighbourhood of $\theta$ (by the argument of Corollary~\ref{gd-cor:minimax});
+\item if $0\le\gamma<d/2$, $v^\top I_Tv\le Cn^{1-2\gamma/d}$; if moreover $|\omega|^{2\gamma}s_v^2\to A$, then
+\[
+\limsup_{n\to\infty}\ \sup_{T}\ \frac{v^\top I_Tv}{n^{1-2\gamma/d}}\le\frac{|D|\,A\,|S^{d-1}|}{2(2\pi)^d(d-2\gamma)}\Big(\frac{(2\pi)^d}{|D|\,|B_1|}\Big)^{1-2\gamma/d};
+\]
+\item if $\gamma=d/2$, $\limsup_{n\to\infty}\sup_{T}v^\top I_Tv/\log n\le|D|\,A\,|S^{d-1}|/\{2d(2\pi)^d\}$.
+\end{enumerate}
+Here $|B_1|$ and $|S^{d-1}|$ are the volume of the unit ball and the area of the unit sphere.
+\end{corollary}
+\noindent\emph{Proof.} In Section~\ref{F-pa-sec:info} of the complete supplement.
+
+\noindent A regular grid attains~(c) (Theorem~\ref{thm:info}, Section~\ref{sec:examples}); for $\gamma<d/2$ a cubic grid fills a cube rather than a ball of frequencies and averages the score over the folds,
+so it falls below~(b).
+
+\begin{corollary}[Lower bound for every design and every estimator]\label{gd-cor:minimax}
+Let $j$ be a coordinate, and suppose that Assumption~\ref{ass:tr-density} holds at every $\theta$ in a neighbourhood $U$ of $\theta_0$, with constants $C_f,M_f$, functions $\delta_R$ and bounds
+on $\int_{|\omega|<\rho_0}s^2$ not depending on $\theta$, and that $s_{\theta,j}^2\le A(\theta)|\omega|^{-d}$ for $|\omega|\ge\rho_0$, with $A$ continuous at $\theta_0$. Let $T_n\subset D$ be any sets of $n$ points and
+$\hat\theta_{j,n}$ any estimators based on $(Y(t))_{t\in T_n}$. Then
+\[
+\lim_{M\to\infty}\ \liminf_{n\to\infty}\ \log n\ \sup_{\theta\in U,\,|\theta-\theta_0|\le M(\log n)^{-1/2}}\E_\theta(\hat\theta_{j,n}-\theta_j)^2\ \ge\ \frac{2d(2\pi)^d}{|D|\,A(\theta_0)\,|S^{d-1}|}.
+\]
+The same argument with Corollary~\ref{gd-cor:rates}(b) gives, for $s_{\theta,j}^2\le A|\omega|^{-2\gamma}$ with $0\le\gamma<d/2$, a lower bound $cn^{-(1-2\gamma/d)}$ on the local minimax risk over balls of
+radius $Mn^{-(1/2-\gamma/d)}$.
+\end{corollary}
+\noindent\emph{Proof.} In Section~\ref{F-pa-sec:info} of the complete supplement.
+
+
+
+\subsubsection{The lower bound for designs without large gaps}\label{gd-sec:lower}
+The upper bound is attained under Assumption~\ref{ass:design}: the local fill distance $h_n(K)=\sup_{x\in K}\min_{t\in T_n}|x-t|$ has $\log\{1/h_n(K)\}\ge(\frac1d-o(1))\log n$ for every compact
+$K\subset D^\circ$. A boundary coefficient is informed equally, on a logarithmic scale, by all frequencies up to the sampling rate, and Construction~2 isolates all but the last few scales.
+
+\begin{assumption}\label{gd-ass:boundary}
+$c(1+|\omega|)^{-2\beta}\le f\le C(1+|\omega|)^{-2\beta}$ with $2\beta>d$, and Assumption~\ref{ass:tr-density}(ii)--(iii) hold. The coordinate $\theta_J$ has a bounded score symbol with
+$|\nabla s_J(\omega)|\le C(1+|\omega|)^{-d/2-1}$ and $|\omega|^ds_J(\omega)^2\to A$ as $|\omega|\to\infty$. Every other coordinate $\theta_j$ has a bounded score symbol with $|s_j|\le C(1+|\omega|)^{-\gamma_j}$ and
+$|\nabla s_j|\le C(1+|\omega|)^{-\gamma_j-1}$ for some $\gamma_j\in[0,d/2)$; with $b_j(K)=(\int_{|\omega|\le K}s_j^2)^{1/2}$, $b_j(K)\ge cK^{d/2-\gamma_j}$, and the Gram matrix of $(s_j/b_j(K))_{j\ne J}$ in
+$L^2(\{1\le|\omega|\le K\})$ has eigenvalues bounded away from zero as $K\to\infty$.
+\end{assumption}
+\noindent The two-sided bound gives Assumption~\ref{ass:tr-density}(i) (Peetre's inequality). For the Mat\'ern family in $d=4$ with $\nu$ known, $\theta_J=a$, $A=\beta^2$, and the only other coordinate
+is $\tau$ ($s_\tau=1$, $\gamma=0$). Write $I_T^{\mathrm{eff}}(\theta_J)=\{(I_T^{-1})_{JJ}\}^{-1}$.
+
+\begin{theorem}[Lower bound]\label{gd-thm:lower}
+Under Assumptions~\ref{ass:design} and~\ref{gd-ass:boundary},
+$\liminf_{n\to\infty}I_{T_n}^{\mathrm{eff}}(\theta_J)/\log n\ge|D|\,A\,|S^{d-1}|/\{2d(2\pi)^d\}$.
+\end{theorem}
+
+\begin{corollary}[Universality for boundary coefficients]\label{gd-cor:universal}
+Under Assumptions~\ref{ass:design} and~\ref{gd-ass:boundary},
+\[
+\lim_{n\to\infty}\frac{(I_{T_n})_{JJ}}{\log n}=\lim_{n\to\infty}\frac{I_{T_n}^{\mathrm{eff}}(\theta_J)}{\log n}=\frac{|D|\,A\,|S^{d-1}|}{2d(2\pi)^d}.
+\]
+To first order, the information about a boundary coefficient depends on the design only through $n$ and $|D|$, and estimating the other coordinates costs nothing; for the Mat\'ern range in $d=4$
+it is $|D|\beta^2\log n/(64\pi^2)\{1+o(1)\}$ for every design satisfying Assumption~\ref{ass:design}.
+\end{corollary}
+\noindent\emph{Proof.} In Section~\ref{F-gd-sec:lower} of the complete supplement.
+
+
+\begin{corollary}[Rates for intermediate orders]\label{gd-cor:intermediate}
+Let $f$ satisfy the first part of Assumption~\ref{gd-ass:boundary} and Assumption~\ref{ass:tr-density}(ii)--(iii), and let $\theta_j$ have a bounded score symbol with $|s_j|\le C(1+|\omega|)^{-\gamma_j}$,
+$|\nabla s_j|\le C(1+|\omega|)^{-\gamma_j-1}$ and $b_j(K)\ge cK^{d/2-\gamma_j}$, for some $\gamma_j\in[0,d/2)$. Under Assumption~\ref{ass:design}, $\log(I_{T_n})_{jj}/\log n\to1-2\gamma_j/d$.
+\end{corollary}
+
+\noindent\emph{Proof of Theorem~\ref{gd-thm:lower}.} In Section~\ref{F-gd-sec:lower} of the complete supplement.
+
+
+\noindent\emph{Proof of Corollary~\ref{gd-cor:intermediate}.} In Section~\ref{F-gd-sec:lower} of the complete supplement.
+
+
+\noindent\emph{Proof of Theorem~\ref{M-thm:designs}.} In Section~\ref{F-gd-sec:lower} of the complete supplement.
+
+
+\subsection{Likelihood theory: the conditional form}\label{sec:gdconditional}
+Theorem~\ref{M-thm:main1}(b), and part~(c) for the one-step estimator, rest on the conditions of Theorem~\ref{M-thm:efficiency}, that is the hypotheses of Theorem~\ref{thm:lk-main}; these hypotheses (Section~\ref{sec:lk-hyp}) hold with $\mu=\mu_T$; Lemma~\ref{pa-lem:verify} verifies them for a
+general norming. Let $m_a=w_{\gamma_j}$ for $a=\theta_j$, $m_\tau=1$, and, with the smoothness unknown, $m_\beta=1+|\log\{(1+|\omega|)n^{-1/d}\}|$, $\Lsc =\frac1d\log n$ and $\tau^{\mathrm c}=\tau-2(\beta-\beta_0)\Lsc $.
+Since $\log f=\tau+\log g_{\theta'}$, $\partial_\tau\log f=1$ and second derivatives involving $\tau$ vanish; in centred coordinates the score of $\beta$ is $s_\beta^{\mathrm c}=\partial_\beta\log f+2\Lsc $, the second
+derivatives are unchanged, and $|s^{\mathrm c}_\beta|\le Cm_\beta$ because $|\partial_\beta\log f+\log(1+|\omega|^2)|\le C$ and $(1+|\omega|)^2\le2(1+|\omega|^2)$. So Assumption~\ref{ass:scorebounds} gives, in raw (known
+smoothness) or centred coordinates, on $U\times H'$,
+\begin{equation}\label{pa-eq:scores}
+|\partial_a\log f|\le Cm_a,\quad|\partial_a\partial_b\log f|\le Cm_am_b,\quad|\partial_{\trem}\log f|,|\partial_{\trem}^2\log f|\le Cw_{\gamma'},\quad|\partial_a\partial_{\trem}\log f|\le Cm_aw_{\gamma'} .
+\end{equation}
+
+\begin{lemma}[Verification]\label{pa-lem:verify}
+Let Assumptions~\ref{ass:ellip} and~\ref{ass:scorebounds} hold, with $U$ and $H'$ bounded (replace them by bounded open convex subsets containing $\tjetz$ and the convex hull of $H$), let $H_\circ\subset H'$ be compact
+and convex with $\tremz\in H_\circ$, and let $\Delta$ be diagonal with
+\begin{enumerate}[label=(\roman*)]
+\item the eigenvalues of $\Delta I_n\Delta$ in $[c,C]$;
+\item $\Delta_{aa}\to0$ and $\Delta_{aa}^2\int_{|\omega|\le n^{1/d}}m_a^2\le C$ for every jet coordinate $a$;
+\item if the smoothness is unknown: $\Delta_{\beta\beta}\le Cn^{-1/2}$, $\int m_\beta^4\,d\mu_T\le Cn$, and the points of $T_n$ are at least $n^{-C}$ apart.
+\end{enumerate}
+Let $\mathcal U_n=\Delta^{-1}(U-\tjetz)$ with the smoothness known; with the smoothness unknown, fix $C_0$ and let $\mathcal U_n$ be the image, in local centred coordinates, of the convex set
+$\mathcal N=\{\tjet\in U:|\beta-\beta_0|<C_0/\Lsc \}$. Then (F1)--(F5), (E), (N) and (B) of Section~\ref{sec:lk-hyp} hold on $\mathcal U_n\times H_\circ$, with $\mu=\mu_T$,
+\[
+M_a=C_*\Delta_{aa}m_a(1+|\omega|)^{\kappa_n},\qquad w'=w_{\gamma''},
+\]
+where $\kappa_n=0$ and $\gamma''=\gamma'$ with the smoothness known, and $\kappa_n=C_*C_0/\Lsc $ and $\gamma''\in(d/2,\gamma')$ fixed otherwise. If moreover Assumption~\ref{ass:ident} holds (smoothness known) for the norming $\Delta$,
+then (P) and (K) hold with $U_n=\Delta^{-1}(\Theta-\tjetz)$, $\mathcal U_n=\Delta^{-1}(\Theta_1-\tjetz)$ for a compact convex neighbourhood $\Theta_1$ of $\Theta$ on which Assumptions~\ref{ass:ellip} and~\ref{ass:scorebounds}
+hold, and $H_\circ=H$. Under Assumption~\ref{ass:info}, (i)--(iii) hold for $\Delta=\diag(I_n)^{-1/2}$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:gdconditional} of the complete supplement.
+
+
+\noindent\emph{Proof of Theorem~\ref{M-thm:main1}(b) and~(c), the conditions of Theorem~\ref{M-thm:efficiency}(a).} In Section~\ref{F-sec:gdconditional} of the complete supplement.
+
+
+
+\noindent\emph{Proof of Theorem~\ref{M-thm:main1}(b) and~(c), the conditions of Theorem~\ref{M-thm:efficiency}(b)--(c).} In Section~\ref{F-sec:gdconditional} of the complete supplement.
+
+
+\begin{corollary}[The field on $D$ and the estimated nuisance]\label{cor:field}
+Under the hypotheses of Theorem~\ref{M-thm:main1}(b), if, moreover, the points of $T_n$ become dense in $D$, then $Z_n(\tremz)$ is asymptotically independent of every fixed functional of the field on $D$, and,
+along every subsequence on which $\Gamma_n$ converges to $\Gamma$, the experiments converge to the product of $\mathcal N(u,\Gamma^{-1})$ and the experiment given by the field on $D$. Under the hypotheses of
+Theorem~\ref{M-thm:main1}(b) with Assumption~\ref{ass:ident}, in the joint case (maximisation over $\Theta\times H$), if the points of $T_n$ become dense in $D$, $\htrem$ converges in probability to the set of
+maximisers over $H$ of the log-likelihood ratio of the field on $D$, and hence to the maximiser when it is almost surely unique.
+\end{corollary}
+\noindent\emph{Proof.} In the two proofs above.
+
+\noindent In Theorem~\ref{M-thm:efficiency}(b), with the nuisance estimated jointly, the information at $(\htjet,\htrem)$ is covered only when $\tau$ is the only jet
+coordinate, where $I_n(\tjet,\trem)=n/2$ at every parameter value; in general it would need uniformity in $\trem$, which is not proved.
+\noindent With unknown smoothness, Theorem~\ref{thm:lk-main}(d) does not cover the whole parameter set (Section~\ref{sec:lk-scope}); maximum likelihood is proved on grids (Theorem~\ref{thm:globalmle}),
+on quasi-uniform designs (Proposition~\ref{prop:qumle}) and with measurement error (Theorem~\ref{M-thm:part2}(c)).
+
+\subsection{Designs and models covered}\label{sec:verify}
+The main text summarises the following corollary in words (Section~\ref{M-sec:part1cons}); it lists the cases in which the hypotheses of Theorem~\ref{M-thm:main1}(b) are proved.
+
+\begin{corollary}[Designs and models covered]\label{cor:verify}
+Assumptions~\ref{ass:info} and~\ref{ass:ident} hold, and Theorem~\ref{M-thm:main1}(b) applies, in the following cases.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Leading and boundary coefficients.} The smoothness is known, and every jet coordinate other than $\tau$ has the boundary order, with
+$s_j(\omega)=\sigma_j(\omega/|\omega|)|\omega|^{-d/2}+o(|\omega|^{-d/2})$ and $\mathcal A_{jk}=\int_{S^{d-1}}\sigma_j\sigma_k$ positive definite. A change of these coordinates is visible at high frequencies
+(Assumption~\ref{ass:L}(iv)), and Assumption~\ref{ass:L}(i)--(ii) holds on a neighbourhood $\Theta'$ of $\Theta$ (bounds on the $\omega$-gradients at every parameter); with a nuisance, on a neighbourhood $\Theta'\times H'$ of $\Theta\times H$, with constants uniform in $\trem$, together with the bounds of Assumption~\ref{ass:scorebounds} for $\trem$ there and $H\subset H'$ compact and convex with nonempty interior (as in Theorem~\ref{thm:gdmle}(b)). The design $T_n$ satisfies Assumption~\ref{ass:design}. Then $\Gamma_n\to\Gamma$, block diagonal with $1$ for $\tau$ and the normalised Gram matrix of $(\sigma_j)$, the same for
+every design, with $\Delta_n=\diag((n/2)^{-1/2},(\kappa_j\log n)^{-1/2})$ and $\kappa_j=|D|\mathcal A_{jj}/\{2d(2\pi)^d\}$ ($\kappa_J$ of Theorem~\ref{M-thm:designs}(ii) if $\sigma_j$ is constant, as then $\mathcal A_{jj}=A_j|S^{d-1}|$). If $\tau$ is the only jet coordinate, no condition on the design is needed:
+$I_n=n/2$, and the divergence of Assumption~\ref{ass:ident} is $n$ times a function of $\tau-\tau_0$.
+\item \emph{Periodic designs}, under the nondegeneracy and identifiability conditions of Theorem~\ref{thm:gdperiodic}, with $\Gamma_n$ converging to the normalised
+multivariate Whittle information.
+\item \emph{Grids}, under the conditions of Theorem~\ref{M-thm:main2} (for Assumption~\ref{ass:ident}, together with Assumption~\ref{ass:global}), with $\Gamma_n$ converging to the normalised Whittle information.
+\item \emph{Quasi-uniform designs}, whose fill distance is at most $Cn^{-1/d}$, under Assumptions~\ref{ass:ellip} and~\ref{ass:scorebounds}, for every jet satisfying the nondegeneracy condition of Assumption~\ref{ass:nlnondeg} (Proposition~\ref{prop:quorders}),
+including coefficients of intermediate order, Assumption~\ref{ass:info} holds, and Assumption~\ref{ass:ident} holds under the high-frequency identifiability condition of
+Assumption~\ref{ass:nlglobal} (Proposition~\ref{prop:quident}). With unknown smoothness, Assumption~\ref{ass:info} holds if moreover the points are at least $cn^{-1/d}$ apart and
+Assumption~\ref{ass:nlbeta}(i)--(ii) holds. Maximum likelihood, which is not covered by Theorem~\ref{M-thm:main1}(b) but by its part~(c), is then efficient in centred coordinates under the conditions of Assumption~\ref{ass:nlbeta} on how a change of smoothness changes the spectral density (Proposition~\ref{prop:qumle}). The constants
+depend on the design.
+\end{enumerate}
+\end{corollary}
+\noindent\emph{Proof.} Sections~\ref{sec:designslik}, \ref{sec:gdperiodic} and~\ref{sec:quasi}.
+
+\noindent For the Mat\'ern family with $\nu$ known and $d\le4$, case~(a) applies: in $d\le3$, maximum likelihood of $\log\phi$ has variance $2/n$ whatever the range, fixed
+or estimated, for any design (density of the points is needed only for the limit of the estimated range); in $d=4$, maximum likelihood of $(\log\phi,\alpha^2)$ has asymptotic variances $2/n$ and
+$64\pi^2/\{|D|\beta^2\log n\}$ for every design without large gaps, and the two are asymptotically uncorrelated,
+although only slowly. This contains the results of \citet{Ying1991}, \citet{Zhang2004}, \citet{DuZhangMandrekar2009}, \citet{WangLoh2011} and \citet{KaufmanShaby2013}
+on the microergodic parameter of the Mat\'ern model in $d\le3$, and adds efficiency, the limit experiment and the behaviour of the estimated range.
+For the generalised Wendland covariance of \citet{BevilacquaFaouziFurrerPorcu2019} with support $b$, smoothness parameter $\kappa\ge0$ and shape $\mu$, and with $\lambda=(d+1)/2+\kappa$, the spectral density has a jet expansion in powers of $|\omega|^{-2}$ with leading coefficient
+proportional to $\sigma^2b^{-(1+2\kappa)}$, plus an oscillating term of relative order $\mu-\lambda$. In $d\le3$, if this spectral density is positive (which holds numerically for $\mu>\lambda$), our conditions hold, and maximum likelihood of $\log(\sigma^2b^{-(1+2\kappa)})$ has variance $2/n$
+for every design whose points become dense in $D$, with the support fixed at any value when $\mu>\lambda+1+d/2$ (Corollary~\ref{thm:semipar}) and with it estimated when $\mu>\lambda+2+d/2$ (Example~\ref{F-ex:gw}; the comparison with their range is in Section~\ref{sec:coverage}).
+For jets with coefficients of intermediate order, or with the smoothness unknown, the conditions are proved for grids, periodic designs and quasi-uniform designs; for
+independent random points without noise, only the orders of the information are proved, up to logarithmic factors. On grids, the Mat\'ern consequences are explicit (Corollary~\ref{M-cor:matern}).
+
+\subsection{Leading and boundary coefficients on designs without large gaps}\label{sec:designslik}
+This subsection proves Corollary~\ref{cor:verify}(a): when the jet coordinates other than the leading coefficient have the boundary order $d/2$ (e.g.\ Mat\'ern with $\nu$ known, $d\le4$), the normalised
+information has a design-free limit (Theorem~\ref{thm:gdlan}(a)) and the divergence grows quadratically (Lemma~\ref{lem:gdkl}).
+
+\begin{assumption}[Boundary jets]\label{ass:L}
+The smoothness is known and $f_{\tjet}=e^\tau g_\theta$, $\tjet=(\tau,\theta)$, $\theta\in\R^q$ ($q\ge0$). $\Theta$ is a compact box containing $\tjetz$ in its interior and $\Theta'$ an open convex neighbourhood of
+$\Theta$. For $\tjet\in\Theta'$ and all $\omega$:
+\begin{enumerate}[label=(\roman*)]
+\item $c(1+|\omega|)^{-2\beta}\le f_{\tjet}(\omega)\le C(1+|\omega|)^{-2\beta}$ with $2\beta>d$, $f_{\tjet}$ is even, and $|\nabla_\omega\log f_{\tjet}|\le C(1+|\omega|)^{-1}$;
+\item $\log g_\theta$ is $C^2$ in $\theta$, with $|\partial_j\log g_\theta|\le C(1+|\omega|)^{-d/2}$, $|\nabla_\omega\partial_j\log g_\theta|\le C(1+|\omega|)^{-d/2-1}$ and $|\partial_j\partial_k\log g_\theta|\le C(1+|\omega|)^{-d}$;
+\item at $\tjetz$, $s_j=\partial_j\log g_{\theta_0}$ satisfies $s_j(\omega)=\sigma_j(\omega/|\omega|)|\omega|^{-d/2}+o(|\omega|^{-d/2})$ with $\sigma_j$ continuous on $S^{d-1}$, and the matrix
+$\mathcal A_{jk}=\int_{S^{d-1}}\sigma_j\sigma_k$ is positive definite;
+\item (identifiability at high frequencies) there are $\rho_0$ and $C$ such that, for $\theta$ in the projection of $\Theta$ and all $K\ge K_0$, with $K_0$ not depending on $\theta$,
+$\int_{\rho_0\le|\omega|\le K}(g_\theta/g_{\theta_0}-1)^2\,d\omega\ge c|\theta-\theta_0|^2\log K-C$.
+\end{enumerate}
+\end{assumption}
+\noindent Parts (i)--(ii) are Assumptions~\ref{ass:A}--\ref{ass:B} for these jets, with unfolded symbols; (iii) and (iv) replace Assumptions~\ref{ass:C} and~\ref{ass:D}. Let
+$\kappa_j=|D|\mathcal A_{jj}/\{2d(2\pi)^d\}$,
+\[
+\Delta_n=\diag\big((n/2)^{-1/2},(\kappa_j\log n)^{-1/2}\big),\qquad\Gamma=\begin{pmatrix}1&0\\0&\Gamma_{\mathcal A}\end{pmatrix},\quad(\Gamma_{\mathcal A})_{jk}=\frac{\mathcal A_{jk}}{(\mathcal A_{jj}\mathcal A_{kk})^{1/2}},
+\]
+and $Z_n(\trem)=\Delta_n\nabla_{\tjet}\ell_n(\tjetz,\trem)$.
+
+\begin{theorem}[Universal local asymptotic normality]\label{thm:gdlan}
+Under Assumption~\ref{ass:design}, Assumption~\ref{ass:L}(i)--(ii) on a neighbourhood of $\tjetz$ and Assumption~\ref{ass:L}(iii):
+\begin{enumerate}[label=(\alph*)]
+\item $\Delta_nI_n\Delta_n\to\Gamma$, where $I_n$ is the Fisher information of $(Y(t))_{t\in T_n}$ at $\tjetz$;
+\item $\log\{dP_{\tjetz+\Delta_nu}/dP_{\tjetz}\}=u^\top Z_n-\frac12u^\top\Gamma u+o_P(1)$ and $Z_n\Rightarrow\mathcal N(0,\Gamma)$;
+\item if a nuisance $\trem$ satisfies Assumption~\ref{ass:H}(i), with $U$ a neighbourhood of $\tjetz$, and Assumption~\ref{ass:L}(i)--(ii) holds for the models $\tjet\mapsto f_{\tjet,\trem}$, $\trem\in H$, with constants not
+depending on $\trem$, then the conclusions of Theorems~\ref{thm:nuislan} and~\ref{thm:indep} and of Corollary~\ref{cor:adaptive}(a)--(b) hold for the data $(Y(t))_{t\in T_n}$, with $\Delta_n$ and $\Gamma$ above.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Maximum likelihood under general designs]\label{thm:gdmle}
+Let Assumptions~\ref{ass:design} and~\ref{ass:L} hold.
+\begin{enumerate}[label=(\alph*)]
+\item Every maximiser $\htjet$ of the likelihood of $(Y(t))_{t\in T_n}$ over $\Theta$ satisfies $\Delta_n^{-1}(\htjet-\tjetz)=\Gamma^{-1}Z_n+o_P(1)\Rightarrow\mathcal N(0,\Gamma^{-1})$.
+\item If, in addition, a nuisance satisfies the bounds of Assumption~\ref{ass:H}(i) and $|\partial_{\trem}^2\log f_{\tjet,\trem}|\le Cw_{\gamma'}$ on $\Theta'\times H'$, with $H\subset H'$ compact and convex with nonempty interior, and Assumption~\ref{ass:L}(i)--(ii) holds on $\Theta'\times H'$, then the conclusions of Theorem~\ref{thm:jointmle} hold for the data
+$(Y(t))_{t\in T_n}$, and so does (a) with the nuisance held at any $\tremu{*}\in H$, under every $P_{\tjetz,\trem}$.
+\end{enumerate}
+\end{theorem}
+
+
+
+\noindent\emph{Proof of Theorem~\ref{thm:gdlan}(a).} In Section~\ref{F-sec:designslik} of the complete supplement.
+
+
+\begin{lemma}[Kullback--Leibler divergence under general designs]\label{lem:gdkl}
+Under Assumptions~\ref{ass:design} and~\ref{ass:L}, with $r_{\tjet}=f_{\tjet}/f_{\tjetz}-1$ and $u=\Delta_n^{-1}(\tjet-\tjetz)$, $\tr\{(\Pi r_{\tjet}\Pi)^2\}\ge c|u|^2-C$ for all $\tjet\in\Theta$ and large $n$.
+\end{lemma}
+\noindent Assumption~\ref{ass:L}(i)--(ii) is used here on all of $\Theta'$ (Assumption~\ref{ass:scorebounds} gives $\omega$-gradients only at $\tjetz$), which is why Corollary~\ref{cor:verify}(a) assumes it.
+\noindent\emph{Proof.} In Section~\ref{F-sec:designslik} of the complete supplement.
+
+
+\noindent\emph{Proof of Theorems~\ref{thm:gdlan}(b)--(c) and~\ref{thm:gdmle}.} In Section~\ref{F-sec:designslik} of the complete supplement.
+
+
+\noindent\emph{Proof of Corollary~\ref{cor:verify}.} In Section~\ref{F-sec:designslik} of the complete supplement.
+
+
+\subsubsection{Lattice designs}\label{sec:gdlattice}
+For $hA\Z^d\cap D$ with $A$ invertible, $\tilde Y(s)=Y(As)$ is stationary with spectral density $\tilde f(\omega)=f(A^{-\top}\omega)/|\det A|$, observed on the grid $h\Z^d\cap A^{-1}D$. The pointwise
+Assumptions~\ref{ass:A}, \ref{ass:B}, \ref{ass:E}, \ref{ass:F} and~\ref{ass:H}(i) pass from $f$ to $\tilde f$ ($|A^{-\top}\omega|\asymp|\omega|$, and the score symbols are composed with a fixed linear map); the others
+(Assumptions~\ref{ass:C}, \ref{ass:D}, \ref{ass:G}, \ref{ass:H}(ii), \ref{ass:J}(iii), \ref{ass:K}) concern $\tilde f$ on its grid and are checked as for any model. The grid results of Section~\ref{M-sec:part3} then hold, with
+\[
+\tilde I_h=\frac{|D|}{2(2\pi)^d}\int_{A^{-\top}C_h}s_{h,A}s_{h,A}^\top\,d\xi,\qquad s_{h,A}=\frac{\sum_{q\in\Z^d}(\nabla f)(\xi+2\pi A^{-\top}q/h)}{\sum_{q\in\Z^d}f(\xi+2\pi A^{-\top}q/h)}
+\]
+($\xi=A^{-\top}\omega$: folding over the dual lattice, with fundamental domain $A^{-\top}C_h$); for the cubic grid this is Theorem~\ref{M-thm:grid}(a).
+
+\subsection{Periodic designs, random designs and the choice of design}\label{sec:gdperiodic}
+For coefficients of intermediate order the constant in Theorem~\ref{M-thm:designs}(ii) depends on the design; for periodic designs it is the multivariate Whittle information of the observed vector process
+(Theorem~\ref{thm:gdperiodic}). A \emph{periodic pattern} is a lattice $\Lambda=B\Z^d$, $|\det B|=p$, with points $x_1,\dots,x_p$ in a fundamental cell; the design is
+$T_h=\{h(x_r+\lambda):r\le p,\lambda\in\Lambda\}\cap D$, $n\sim|D|h^{-d}$ ($p=1$: Section~\ref{sec:gdlattice}). The observations form a $p$-variate stationary process on $h\Lambda$, with dual lattice
+$(2\pi/h)\Lambda^*$, $\Lambda^*=B^{-\top}\Z^d$, whose Voronoi cell $C_{h,\Lambda}$ has volume $(2\pi)^d/(ph^d)$, and matrix spectral density
+\[
+G_h(\omega)_{rs}=\sum_{q\in\Lambda^*}f(\omega_q)e^{i\omega_q\cdot h(x_r-x_s)},\qquad\omega_q=\omega+2\pi q/h .
+\]
+Let $\partial_aG_h$ be defined with $\partial_af$ in place of $f$, and $\tilde I^{\mathrm{per}}_{h,ab}=\frac{|D|}{2(2\pi)^d}\int_{C_{h,\Lambda}}\tr(G_h^{-1}\partial_aG_hG_h^{-1}\partial_bG_h)\,d\omega$ ($=\tilde I_h$ for $p=1$).
+
+\begin{theorem}[Periodic designs]\label{thm:gdperiodic}
+Let Assumptions~\ref{ass:A}--\ref{ass:B} hold, and let Assumption~\ref{ass:C} hold with $\tilde I^{\mathrm{per}}_h$ in place of $\tilde I_h$, with limit $\Gamma^{\mathrm{per}}$: $\tilde I^{\mathrm{per}}_{h,jj}\ge c\int_{C_{h,\Lambda}}m_j^2$ and
+$\Delta_h\tilde I^{\mathrm{per}}_h\Delta_h\to\Gamma^{\mathrm{per}}$, positive definite, with $\Delta_h=\diag(\tilde I^{\mathrm{per}}_h)^{-1/2}$. Then for the periodic design $T_h$, $\Delta_h(I_h-\tilde I^{\mathrm{per}}_h)\Delta_h\to0$, and the model is locally asymptotically
+normal with limit $\Gamma^{\mathrm{per}}$. If moreover $\int_{C_{h,\Lambda}}\tr\{(G_{h,\theta_0}^{-1}G_{h,\theta}-I)^2\}\ge c|\Delta_h^{-1}(\theta-\theta_0)|^2-C$ on $\Theta$ (the analogue of Assumption~\ref{ass:D}), the conclusion of
+Theorem~\ref{thm:mle} holds; and under Assumption~\ref{ass:H}(i), with Assumption~\ref{ass:H}(ii) for $\tilde I^{\mathrm{per}}_h$, so do those of Theorems~\ref{thm:nuislan} and~\ref{thm:indep}, all with $\Gamma^{\mathrm{per}}$.
+\end{theorem}
+
+\noindent\emph{Proof of the information part.} In Section~\ref{F-sec:gdperiodic} of the complete supplement.
+
+\noindent\emph{Proof of the remaining parts of Theorem~\ref{thm:gdperiodic}.} In Section~\ref{F-sec:gdperiodic} of the complete supplement.
+
+\begin{proposition}[The constant of a periodic pattern]\label{prop:gdpattern}
+Let Assumptions~\ref{ass:A}--\ref{ass:B} hold, with $|s_j|\le C(1+|\omega|)^{-\gamma_j}$, $\gamma_j\ge0$, and let $f(\omega)=c_f|\omega|^{-2\beta}\{1+o(1)\}$ and
+$s_j(\omega)=|\omega|^{-\gamma_j}\{\sigma_j(\omega/|\omega|)+o(1)\}$ as $|\omega|\to\infty$, with $\sigma_j$ continuous and $\gamma_j+\gamma_k<d$. Let $C_\Lambda$ be the Voronoi cell of $2\pi\Lambda^*$, $w_q=w+2\pi q$, and
+\[
+G_\infty(w)_{rs}=\sum_{q\in\Lambda^*}|w_q|^{-2\beta}e^{iw_q\cdot(x_r-x_s)},\qquad M_{\infty,j}(w)_{rs}=\sum_{q\in\Lambda^*}\sigma_j(w_q/|w_q|)|w_q|^{-2\beta-\gamma_j}e^{iw_q\cdot(x_r-x_s)} .
+\]
+Then, for every periodic pattern, $n^{-(1-(\gamma_j+\gamma_k)/d)}\tilde I^{\mathrm{per}}_{h,jk}\to\kappa_{jk}=\frac{|D|^{(\gamma_j+\gamma_k)/d}}{2(2\pi)^d}\int_{C_\Lambda}\tr(G_\infty^{-1}M_{\infty,j}G_\infty^{-1}M_{\infty,k})\,dw$, and if, in addition,
+$\gamma_j,\gamma_k<d/2$ and the assumptions of Theorem~\ref{thm:gdperiodic} hold, so does $n^{-(1-(\gamma_j+\gamma_k)/d)}I_{h,jk}$. (If one index has the boundary order, Theorem~\ref{thm:gdperiodic} controls $I-\tilde I^{\mathrm{per}}$ only up
+to $o((\tilde I_{jj}\tilde I_{kk})^{1/2})$, which is larger than this normalisation.)
+\end{proposition}
+\noindent\emph{Proof.} In Section~\ref{F-sec:gdperiodic} of the complete supplement.
+
+\noindent For the grid in $d=1$ with $\beta=1$, $\gamma=1/4$, $\sigma=1$: $\kappa=0.5256$ (raw), $0.0693$ (efficient). For patterns with a fixed lattice and random offsets the dominating function does not depend on the pattern, so
+$\lim_{h\to0}\E\,n^{-(1-2\gamma_j/d)}\tilde I^{\mathrm{per}}_{h,jj}=\E\kappa_{jj}(P)$ for random patterns $P$.
+
+\begin{proposition}[Concentration for random designs]\label{prop:gdconc}
+Let $T_n$ consist of $n$ independent uniform points in $D$ and let $|s_v|\le B$. Then $P(|v^\top I_nv-\E v^\top I_nv|\ge t)\le2\exp\{-8t^2/(9nB^4)\}$. Consequently, if $\theta_j$ has order $\gamma_j<d/4$, then
+$n^{-(1-2\gamma_j/d)}\{(I_n)_{jj}-\E(I_n)_{jj}\}\to0$ almost surely, and the same holds for the efficient information about $\theta_j$ when $\tau$ is the only other coordinate estimated.
+\end{proposition}
+\noindent\emph{Proof.} In Section~\ref{F-sec:gdperiodic} of the complete supplement.
+
+
+\begin{proposition}[Random designs]\label{prop:random}
+Let $D$ be bounded with $|D|>0$, let there be no measurement error, let Assumption~\ref{ass:tr-density} hold at $\theta$, let $|s_j|\le B(1+|\omega|)^{-\gamma_j}$ with $0\le\gamma_j<d/2$, and set
+$\alpha=1-2\gamma_j/d$. Let $U_1,U_2,\dots$ be independent and uniform in $D$, $T_n=\{U_1,\dots,U_n\}$ (nested designs), and $a_n=n^{-\alpha}(I_{T_n})_{jj}$. When the model contains the scale
+coordinate $\tau$ ($s_\tau\equiv1$), let $b_n=n^{-\alpha}I^{\mathrm{eff}}_{T_n}(\theta_j)$ be the efficient information with $\tau$ the only other coordinate estimated.
+\begin{enumerate}[label=(\alph*)]
+\item There is $M<\infty$, depending only on $B$, $\gamma_j$, $d$, $D$ and the constants of Assumption~\ref{ass:tr-density}(i), such that $0\le b_n\le a_n\le M$ for every $n$ and every realisation
+with distinct points.
+\item Almost surely, $\limsup_na_n=\limsup_n\E a_n$ and $\liminf_na_n=\liminf_n\E a_n$, and the same holds for $b_n$.
+\item Consequently, $a_n$ (resp.\ $b_n$) converges almost surely if and only if $\E a_n$ (resp.\ $\E b_n$) converges, with the same limit; then, for every sequence of designs $T'_n$ each consisting of
+$n$ independent uniform points (jointly distributed in any way), the corresponding quantity converges in probability to that limit.
+\item For every set $N$ of other coordinates estimated, $\liminf_n$ and $\limsup_n$ of $n^{-\alpha}I^{\mathrm{eff}}_{T_n}(\theta_j)$ are almost surely deterministic constants in $[0,M]$.
+\end{enumerate}
+\end{proposition}
+\noindent\emph{Proof.} In Section~\ref{F-sec:gdperiodic} of the complete supplement.
+
+\noindent Proposition~\ref{prop:random} extends the almost sure statement of Proposition~\ref{prop:gdconc} from $\gamma_j<d/4$ to $\gamma_j<d/2$ and reduces almost sure convergence of the normalised
+(raw, or $\tau$-efficient) information on uniform random designs to convergence of its mean. Its value and positivity are not asserted; Section~\ref{F-sec:numerics:designs} reports simulated values.
+
+\noindent\emph{Choice of design.} In Section~\ref{F-sec:gdperiodic} of the complete supplement.
+
+\subsection{Quasi-uniform designs up to the sampling rate}\label{sec:quasi}
+On designs with fill distance of order $n^{-1/d}$, Construction~3 (Section~\ref{sec:tv-band}) is accurate up to a fixed fraction of the sampling rate. This gives the exact order of the information about every
+jet coordinate and the smoothness (Proposition~\ref{prop:quorders}) and identifiability (Proposition~\ref{prop:quident}); with Corollaries~\ref{cor:lk-near} and~\ref{cor:far}(b) and Lemma~\ref{lem:far-contrast},
+maximum likelihood and REML with unknown smoothness (Propositions~\ref{prop:qumle}, \ref{prop:qureml}); and the sharp boundary constant with unknown smoothness (Proposition~\ref{prop:qucommute}).
+
+\begin{assumption}[Quasi-uniform design]\label{ass:quasi}
+For some compact $K_2\subset D^\circ$ with nonempty interior, the fill distance of $T_n$ on $K_2$ is at most $C_{\mathrm f}n^{-1/d}$. For the statements involving the smoothness, moreover, every two points of $T_n$
+are at least $c_{\mathrm s}n^{-1/d}$ apart.
+\end{assumption}
+
+\paragraph{Construction~3 on quasi-uniform designs} Let $T'\subset T_n$, $h=h_n(K_2)$, the weights of Lemma~\ref{gd-lem:lpr} of degree $m\ge\beta_++d+1$ ($\beta_+=\beta_0$ with the smoothness known),
+$\chi$, $\Lambda$, $p_k$, $q_k$ be as in Section~\ref{sec:tv-lpr}; $c\le n^{1/d}h\le C_{\mathrm f}$, as the $n$ balls of radius $h$ around the points cover $K_2$. Fix $\varepsilon\in(0,\frac12]$, $K=\varepsilon/h$, $\rho=\rho_n\to\infty$
+slowly, $\mathcal K=\Lambda\cap\{\rho\le|k|\le K\}$, $U_k=u_k=p_k/\|p_k\|$. By Lemma~\ref{lem:quclose}(c), $\varepsilon_U\le C\epsilon$ and $d_k(g)\le C\epsilon\,m(k)$ for power envelope
+systems and the logarithmic one, $\epsilon=C\varepsilon^{\beta_0}\log(e/\varepsilon)\le\frac14$; so Lemma~\ref{lem:tv-sum}(d) holds with $\varepsilon'=C\epsilon$ and $\kappa_U\varpi^{-1}\ge c_\chi\{1-C\epsilon-o(1)\}$,
+$c_\chi=\int\chi^2/\{(2\pi)^d\sup\chi^2\}$.
+
+\begin{proposition}[Exact orders on quasi-uniform designs]\label{prop:quorders}
+Let $T_n$ satisfy the first part of Assumption~\ref{ass:quasi}, and let the score symbols satisfy Assumption~\ref{ass:nlnondeg}, or, with the smoothness unknown, Assumption~\ref{ass:nlbeta}(i)--(ii) in the
+coordinates centred at $\Lsc =\frac1d\log n$. Then $v^\top I_nv\ge c\sum_av_a^2\int_{|\omega|\le n^{1/d}}m_a^2$ for all $v$, with $m_\beta=1+|\log\{(1+|\omega|)n^{-1/d}\}|$. If $T_n$ satisfies the whole of Assumption~\ref{ass:quasi},
+then $\mu_T(\{|\omega|>Mn^{1/d}\})\le CM^{d-2\beta_0}n$ for $M\ge1$; consequently $\int m_\beta^k\,d\mu_T\le C_kn$ for every $k$, the points are at least $n^{-C}$ apart, and Assumption~\ref{ass:info} holds, with the smoothness
+known or unknown. With the smoothness known, the first part of Assumption~\ref{ass:quasi} suffices for Assumption~\ref{ass:info}.
+\end{proposition}
+\noindent\emph{Proof.} In Section~\ref{F-sec:quasi} of the complete supplement.
+
+
+\begin{proposition}[Identifiability on quasi-uniform designs, known smoothness]\label{prop:quident}
+Let $T_n$ satisfy the first part of Assumption~\ref{ass:quasi}, the score symbols Assumption~\ref{ass:nlnondeg}, and the family Assumption~\ref{ass:nlglobal} (with the noise absent). Then Assumption~\ref{ass:ident}
+holds.
+\end{proposition}
+\noindent\emph{Proof.} In Section~\ref{F-sec:quasi} of the complete supplement.
+
+
+\noindent Hence, on quasi-uniform designs, Theorem~\ref{M-thm:efficiency}(a) and its statement on the one-step estimator hold, under Assumptions~\ref{ass:ellip} and~\ref{ass:scorebounds}, for every jet satisfying the nondegeneracy condition, intermediate orders included, with the
+smoothness known or unknown (then with the separation of Assumption~\ref{ass:quasi}), and Theorem~\ref{M-thm:efficiency}(c) under Assumption~\ref{ass:nlglobal}. For independent random points (fill distance
+of order $(\log n/n)^{1/d}$) the same argument gives, with probability tending to one, the orders of the information up to a power of $\log n$, which does not give Assumption~\ref{ass:info}.
+
+\begin{proposition}[Unknown smoothness on quasi-uniform designs]\label{prop:qumle}
+Let $T_n$ satisfy Assumption~\ref{ass:quasi}, and let Assumption~\ref{ass:nlbeta} hold with the noise absent. Then every maximiser of the likelihood over $\Theta\times\{\tremu{*}\}$ or $\Theta\times H$ satisfies
+$\Delta_n^{-1}(\htjetc-\tjetcz)=\Gamma_n^{-1}Z_n(\tremz)+o_P(1)$, in the coordinates centred at $\Lsc =\frac1d\log n$; and, with probability tending to one, the log-likelihood ratio is at most
+$-cn(\log n)^{-C}$ at every parameter with $|\beta-\beta_0|\ge C_0/\Lsc $, $C_0\ge2$.
+\end{proposition}
+\noindent\emph{Proof.} In Section~\ref{F-sec:quasi} of the complete supplement.
+
+
+\noindent Theorem~\ref{thm:far-U}(c)--(d) then give REML, profile likelihood and the Bernstein--von Mises theorem with unknown smoothness on quasi-uniform designs (Proposition~\ref{prop:qureml}, Remark~\ref{F-rb-rem:beta}).
+
+\begin{proposition}[REML and profile likelihood with unknown smoothness]\label{prop:qureml}
+With an unknown mean as in Section~\ref{sec:remlbvm}, the REML and profile maximum likelihood estimators satisfy the expansion of Proposition~\ref{prop:qumle} on quasi-uniform designs, of
+Proposition~\ref{prop:nlbeta}(c) with measurement error, and of Theorem~\ref{thm:globalmle} on grids.
+\end{proposition}
+\noindent\emph{Proof.} In Section~\ref{F-sec:quasi} of the complete supplement.
+
+
+\begin{lemma}[Decoupling of a sharp coordinate]\label{lem:qucommute}
+Let $\Pi$ be the projection onto the span of the observations in $\mathcal H$ (with or without noise), $\mu$ the spectral measure, and $S_J$, $S_b$ multiplication operators. If
+$\|S_J\Pi\|_\HS^2=\|\Pi S_J\Pi\|_\HS^2\{1+o(1)\}$, then $|\tr(\Pi S_J\Pi S_b)-\tr(\Pi S_JS_b\Pi)|\le o(\|\Pi S_J\Pi\|_\HS)\|S_b\Pi\|_\HS$, and $\tr(\Pi S_JS_b\Pi)$ is the integral of the product of the symbols against
+$\mu$ (with the noise parts added).
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:quasi} of the complete supplement.
+
+
+\begin{proposition}[Boundary constant with unknown smoothness]\label{prop:qucommute}
+Under the hypotheses of Proposition~\ref{prop:nlboundary} together with those of Proposition~\ref{prop:nlbeta} (with noise), or of Theorem~\ref{M-thm:designs}(ii) together with Proposition~\ref{prop:quorders} (without
+noise), the efficient information about a coordinate $\theta_J$ of the boundary order, with all other jet coordinates, the smoothness and (with noise) the noise variance unknown and any nuisance fixed, and, without
+noise, with the points of $T_n$ at least $cn^{-1/d}$ apart, is $I_{n,JJ}\{1+o(1)\}$, with the sharp constant of Theorem~\ref{M-thm:part2}(a)(i) or Theorem~\ref{M-thm:designs}(ii).
+\end{proposition}
+\noindent\emph{Proof.} In Section~\ref{F-sec:quasi} of the complete supplement.
+
+
+\subsection{Maximum likelihood against the quadrature estimator on random designs}\label{sec:quad}
+This subsection compares maximum likelihood with the spectral moment estimator of \citet{Castruccio2026} when the integrals that define it are replaced by sums over an irregular design. On
+independent and on stratified random points the quadrature error is centred given the field, with second moments computed explicitly (Lemma~\ref{lem:quadleak}); a coupling with the continuous-path
+estimator (Lemma~\ref{lem:quadcoup}) gives the limit of Theorem~3 of \citet{Castruccio2026} on frequency bands $N=h^{-a}$ with $a$ below an explicit threshold smaller than one; comparing this limit with
+the information bounds of Section~\ref{pa-sec:info} and the efficiency results of Sections~\ref{sec:designslik} and~\ref{sec:quasi} gives the loss (Proposition~\ref{prop:quad}).
+
+\paragraph{The estimator} Let the hypotheses of Theorem~3 of \citet{Castruccio2026} hold at the truth (its Assumptions~A--C, with a compatible basis $b_0,\dots,b_J$, direction functions $e_j$,
+exponents $0=\gamma_0<\gamma_1<\dots<\gamma_J\le d/2$ and known smoothness $\beta>d/2$), and let $\chi\in C_c^\infty(D^\circ)$ be a fixed real taper supported in a cube of side $L$. With $\Lambda=(2\pi/L)\Z^d$, $\mathcal K_+$
+its lexicographically positive half, $\mathcal K_N=\{k\in\mathcal K_+:K_0\le|k|\le N\}$, $B_j(k)=\int b_j(\omega)|\hat\chi(\omega-k)|^2d\omega$, $a_j=B_j/B_0$, $H_N=\sum_{k\in\mathcal K_N}a(k)a(k)^\top$ and $D_N=\diag H_N$, the
+continuous-path estimator is $\hat\mu_N=H_N^{-1}\sum_{k\in\mathcal K_N}a(k)|X_k|^2/B_0(k)$, $X_k=\int\chi(t)e^{-ik\cdot t}Y(t)\,dt$. Theorem~3 of \citet{Castruccio2026} states that
+$D_N^{1/2}(\hat\mu_N-\mu)\Rightarrow\mathcal N(0,\mu_0^2\kappa_\chi G^{-1})$, where $\kappa_\chi=L^d\int\chi^4/(\int\chi^2)^2=L^d/\{|D|\eff(\chi)\}$, $G$ is positive definite with $G_{jJ}=\mathbf 1\{j=J\}$ if $\gamma_J=d/2$, and, with
+$\tilde e_j=e_j/e_0$ and $\|\cdot\|$ the norm of $L^2(S^{d-1})$,
+\begin{equation}\label{quad-eq:DN}
+D_{N,jj}\sim\tfrac12\|\tilde e_j\|^2(L/2\pi)^d\,\frac{N^{d-2\gamma_j}}{d-2\gamma_j}\quad(\gamma_j<d/2),\qquad D_{N,JJ}\sim\tfrac12\|\tilde e_J\|^2(L/2\pi)^d\log N\quad(\gamma_J=d/2).
+\end{equation}
+We use the coordinates $\tau=\log\mu_0$ and $\theta_j=\mu_j/\mu_0$ ($1\le j\le J$), $\tjet=(\tau,\theta)$; for Mat\'ern in $d=4$ with $\nu$ known, $\tau$ is the leading coefficient of Section~\ref{M-sec:setting} and
+$\theta_1=\beta(\alpha_b^2-\alpha^2)$. A design $T\subset D$ with weights $(w_t)$ gives the quadrature coefficients and the \emph{quadrature estimator}
+\[
+X^T_k=\sum_{t\in T}w_t\chi(t)e^{-ik\cdot t}Y(t),\qquad\hat\mu^T_N=H_N^{-1}\sum_{k\in\mathcal K_N}a(k)\frac{|X^T_k|^2}{B_0(k)},\qquad\hat\tau^T=\log\hat\mu^T_{N,0},\quad\hat\theta^T_j=\hat\mu^T_{N,j}/\hat\mu^T_{N,0},
+\]
+with the continuous regressors ($\htjetu{T}$ is defined when $\hat\mu^T_{N,0}>0$, an event of probability tending to one under~(a) below). $Y$ is taken continuous (a version exists, as $\beta>d/2$). Two random designs,
+independent of $Y$, are considered:
+\begin{enumerate}[label=(\Roman*)]
+\item \emph{independent points}: $t_1,\dots,t_n$ i.i.d.\ with a density $p\ge p_0>0$ on $D$, $w_{t_i}=1/\{np(t_i)\}$, and $h=n^{-1/d}$;
+\item \emph{stratified points}: as $h\to0$, one point uniform in each cube $Q_j=h(j+[0,1)^d)$, $j\in\Z^d$, contained in $D$, independently, and $w_t=h^d$; then $n=|D|h^{-d}\{1+o(1)\}$, as $\partial D$ has volume zero.
+\end{enumerate}
+Let $s=\min(2\beta-d,2)$ and
+\[
+a_{\mathrm{iid}}=\frac d{2\beta+d/2},\qquad a_{\mathrm{strat}}=\min\Big\{\frac{d+2}{2\beta+2+d/2},\ \frac{d+s}{2\beta+d/2}\Big\};
+\]
+both are smaller than one, as $2\beta>d$. Write $v_k=\E|X_k|^2$, $E_k=X^T_k-X_k$, $e_k^2=\E|E_k|^2$ (over field and design), $\sigma_Y^2=\Var Y(0)$, and $\delta_Y(h)=\sup_{|x|\le\sqrt dh}\E\{Y(x)-Y(0)\}^2$. By Assumption~C,
+Peetre's inequality \citep[Lemma~S1]{Castruccio2026} and the localisation lemma \citep[Lemma~S2]{Castruccio2026}, for $|k|\ge K_0$,
+\begin{equation}\label{quad-eq:sizes}
+v_k\le C|k|^{-2\beta},\qquad B_0(k)\ge c|k|^{-2\beta},\qquad|a_j(k)|\le C|k|^{-\gamma_j},
+\end{equation}
+and the matrix $\Gamma_{k\ell}=\E(X_k\overline{X_\ell})/(v_kv_\ell)^{1/2}$, $k,\ell\in\mathcal K_N$, has operator norm $\|\Gamma\|\le C$ uniformly in $N$, since $|\Gamma_{k\ell}|\le C_M(1+|k-\ell|)^{-M}$ there (Schur test).
+
+\begin{lemma}[Quadrature error]\label{lem:quadleak}
+For both designs and $h$ small, $\E(E_k\mid Y)=0$ for every $k$, and there are $\eta_N$ such that $\E|\sum_{k\in\mathcal K_N}c_k\overline{X_k}E_k|^2\le\eta_N\sum_k|c_k|^2v_k$ for all complex $(c_k)$, with:
+\begin{enumerate}[label=(\Roman*)]
+\item $e_k^2=n^{-1}(\sigma_Y^2\int\chi^2/p-v_k)$, and $\eta_N=3\sigma_Y^2\|\Gamma\|n^{-1}\int\chi^2/p$;
+\item $e_k^2\le Ch^d\{\min(1,h^2|k|^2)+h^2+\delta_Y(h)\}$ and $\eta_N=Ch^d\{h^2N^2+h^2+\delta_Y(h)\}$, where $\delta_Y(h)\le Ch^s\{1+\log(1/h)\}^{\mathbf 1\{2\beta-d=2\}}$; and
+$e_k^2\ge ch^d\{\min(1,h^2|k|^2)+h^{2\beta-d}\}$ for $2\le|k|\le1/(2h)$.
+\end{enumerate}
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:quad} of the complete supplement.
+
+
+\begin{lemma}[Coupling]\label{lem:quadcoup}
+Let $\E(E_k\mid Y)=0$ and the cross-term bound of Lemma~\ref{lem:quadleak} hold, and suppose that for every $i$
+\[
+\text{(i)}\ \ D_{N,ii}^{-1/2}\sum_{k\in\mathcal K_N}|k|^{2\beta-\gamma_i}e_k^2\to0,\qquad\text{(ii)}\ \ \eta_ND_{N,ii}^{-1}\sum_{k\in\mathcal K_N}|k|^{2\beta-2\gamma_i}\to0.
+\]
+Then $D_N^{1/2}(\hat\mu^T_N-\hat\mu_N)\to0$ in probability.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:quad} of the complete supplement.
+
+
+\begin{proposition}[Quadrature estimator against maximum likelihood]\label{prop:quad}
+Let $N=h^{-a}$ with $0<a<a_{\mathrm{iid}}$ for design~(I) and $0<a<a_{\mathrm{strat}}$ for design~(II), and let $V_j=\kappa_\chi(G^{-1})_{jj}/D_{N,jj}$ (index $0$ for $\tau$).
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Limit.} $D_N^{1/2}(\htjetu{T}-\tjet)\Rightarrow\mathcal N(0,\kappa_\chi G^{-1})$, also conditionally on the design, in probability: the limit of Theorem~3 of \citet{Castruccio2026} with $N=h^{-a}$. Hence
+the asymptotic variance $V_j$ of $\htjetus{T}{j}$ satisfies
+\[
+V_j\sim\frac{2(d-2\gamma_j)(2\pi)^d(G^{-1})_{jj}}{|D|\eff(\chi)\|\tilde e_j\|^2N^{d-2\gamma_j}}\quad(\gamma_j<d/2),\qquad V_J\sim\frac{2(2\pi)^d}{|D|\eff(\chi)\|\tilde e_J\|^2\,a\log(1/h)}\quad(\gamma_J=d/2).
+\]
+\item \emph{Leading and boundary coefficients.} Let there be no nuisance coordinates, let $J=0$, or $J=1$ with $\gamma_1=d/2$, and let Assumption~\ref{ass:L} hold for the family in the coordinates $\tjet$, with $\sigma_1=\tilde e_1$. Then, almost surely
+for design~(I) and for every realisation of design~(II), the maximum likelihood estimator is efficient (Theorem~\ref{thm:gdmle}(a)), with efficient informations $I^{\mathrm{eff}}_n(\tau)=\frac n2\{1+o(1)\}$ and
+$I^{\mathrm{eff}}_n(\theta_1)=\kappa_1\log n\{1+o(1)\}$, $\kappa_1=|D|\|\tilde e_1\|^2/\{2d(2\pi)^d\}$, and
+\[
+I^{\mathrm{eff}}_n(\tau)\,V_0=\frac{(2\pi)^d}{|D|\eff(\chi)|B_1|}\,\frac n{N^d}\{1+o(1)\},\qquad I^{\mathrm{eff}}_n(\theta_1)\,V_1\to\frac1{a\,\eff(\chi)},
+\]
+where $n/N^d=n^{1-a}$ for design~(I) and $n/N^d=|D|^an^{1-a}\{1+o(1)\}$ for design~(II).
+\item \emph{Other jets.} Let the family, without nuisance coordinates and of the form $f=e^\tau g_\theta$, satisfy, in the coordinates $\tjet$, Assumptions~\ref{ass:ellip} and~\ref{ass:scorebounds} with the smoothness known, $|\nabla_\omega\log f|\le Cw_1$ at the truth, and
+Assumption~\ref{ass:nlnondeg}. For $0\le\gamma_j<d/2$: $(I_n)_{jj}\le Cn^{1-2\gamma_j/d}$ for every design, so $(I_n)_{jj}V_j\le C(n/N^d)^{1-2\gamma_j/d}$ on designs~(I) and~(II); for design~(II), $I^{\mathrm{eff}}_n(\tjets{j})V_j\ge c(n/N^d)^{1-2\gamma_j/d}$, and the maximum likelihood
+estimator attains $I^{\mathrm{eff}}_n$ under Assumption~\ref{ass:nlglobal} (Corollary~\ref{cor:verify}(d)); for design~(I), almost surely, $(I_n)_{jj}V_j=n^{(1-a)(1-2\gamma_j/d)+o(1)}$. If $\gamma_J=d/2$, the basis is isotropic and
+$|\omega|^{d/2}s_J(\omega)\to1$, then $I^{\mathrm{eff}}_n(\theta_J)V_J\to1/\{a\,\eff(\chi)\}$ for design~(II) and, almost surely, for design~(I).
+\item \emph{Sharpness in the mean.} If $J=0$ and $a_{\mathrm{iid}}<a<1$ (design~(I)) or $a_{\mathrm{strat}}<a<1$ (design~(II)), then
+$(\#\mathcal K_N)^{1/2}(\E\hat\mu^T_{N,0}-\E\hat\mu_{N,0})\to\infty$.
+\end{enumerate}
+\end{proposition}
+\noindent\emph{Proof.} In Section~\ref{F-sec:quad} of the complete supplement.
+
+
+\noindent\emph{Mat\'ern, $d=4$, $\nu$ known.} Assumption~\ref{ass:L} holds (Example~\ref{F-ex:gdmatern}), the basis is isotropic, and the score of $\theta_1=\beta(\alpha_b^2-\alpha^2)$ is $(\alpha^2+|\omega|^2)^{-1}$, so
+$\sigma_1=\tilde e_1=1$ and~(b) applies; $\hat\alpha^{2,T}=\alpha_b^2-\hat\theta_1^T/\beta$ is affine in $\hat\theta_1^T$, so its variance is larger than that of maximum likelihood, $64\pi^2/\{|D|\beta^2\log n\}$, by the factor
+$1/\{a\,\eff(\chi)\}$, and $1/a>1/a_{\mathrm{iid}}=(\nu+3)/2$ for design~(I), $1/a>1/a_{\mathrm{strat}}=(\nu+4)/3$ for design~(II) when $\nu\ge(\sqrt{13}-3)/2\approx0.303$ (that is, $\nu^2+3\nu\ge1$; otherwise $1/a_{\mathrm{strat}}=(\nu+3)/(\nu+2)$); the values are computed in
+\texttt{checks/irregular/matern\_d4\_thresholds.py} (output \texttt{out/matern\_d4\_thresholds.txt}).
+For $\nu=\frac12,1,\frac32,\frac52$, $1/a_{\mathrm{iid}}=1.75,2,2.25,2.75$ and $1/a_{\mathrm{strat}}=1.5,1.67,1.83,2.17$. For the leading coefficient the loss in information is of order $n^{1-a}$.
+
+
+\paragraph{The comparison in the notation of the main text} The main text summarises Proposition~\ref{prop:quad} in words (Section~\ref{M-sec:closedformgrid}); in the notation of the main text it reads as follows.
+Off the grid, the gain is in the rate. Let the hypotheses of Theorem~3 of \citet{Castruccio2026}
+hold with the smoothness known, write its jet in the coordinates $\tau=\log\mu_0$ and $\theta_j=\mu_j/\mu_0$, of orders $\gamma_j$, and replace the integrals $\int\chi(t)e^{-ik\cdot t}Y(t)\,dt$ of its estimator by the
+sums $\sum_{t\in T_n}w_t\chi(t)e^{-ik\cdot t}Y(t)$, on (I) $n$ independent points with a density $p$ bounded below on $D$, $w_t=1/\{np(t)\}$, $h=n^{-1/d}$, or (II) stratified points, one independent uniform point in each cube of
+side $h$ contained in $D$, $w_t=h^d$. Let $a_{\mathrm{iid}}=d/(2\beta+d/2)$ and $a_{\mathrm{strat}}=\min\{(d+2)/(2\beta+2+d/2),(d+\min(2\beta-d,2))/(2\beta+d/2)\}$; both are smaller than one.
+
+\begin{corollary}[Maximum likelihood against the quadrature estimator]\label{cor:quad}
+Use the frequencies $K_0\le|k|\le N=h^{-a}$, with $0<a<a_{\mathrm{iid}}$ on design~(I) and $0<a<a_{\mathrm{strat}}$ on design~(II). Then the quadrature estimator has the limit of Theorem~3 of \citet{Castruccio2026} with
+this $N$, also conditionally on the design, and its asymptotic variance $V_j$ for a coordinate of order $\gamma_j$ is of order $N^{-(d-2\gamma_j)}$ ($1/\log N$ if $\gamma_j=d/2$), with an explicit constant. Compared with the efficient information:
+\begin{enumerate}[label=(\alph*)]
+\item if there are no nuisance coordinates, the jet consists of $\tau$ and at most one coefficient of the boundary order, and Assumption~\ref{ass:L} holds in the coordinates $\tau$, $\theta_1=\mu_1/\mu_0$, with $\sigma_1=\tilde e_1$ ($\tilde e_1=e_1/e_0$, from the direction functions of the basis), then maximum likelihood is efficient on both designs (almost surely on design~(I)). Moreover, $I_n^{\mathrm{eff}}(\tau)V_\tau$ is of exact order
+$n/N^d\asymp n^{1-a}$, and $I_n^{\mathrm{eff}}(\theta_J)V_J\to1/\{a\,\eff(\chi)\}$ for the boundary coefficient;
+\item if $f=e^\tau g_\theta$ without nuisance coordinates, Assumptions~\ref{ass:ellip} and~\ref{ass:scorebounds} hold with the smoothness known, $|\nabla_\omega\log f|\le Cw_1$ at the truth, and Assumption~\ref{ass:nlnondeg} holds, then for
+a coordinate of order $\gamma_j<d/2$, $(I_n)_{jj}\le Cn^{1-2\gamma_j/d}$ for every design, so $(I_n)_{jj}V_j\le C(n/N^d)^{1-2\gamma_j/d}$ on designs~(I) and~(II). On design~(II), under the conditions of Corollary~\ref{cor:verify}(d),
+$I_n^{\mathrm{eff}}(\theta_j)V_j$ is of exact order $(n/N^d)^{1-2\gamma_j/d}\asymp n^{(1-a)(1-2\gamma_j/d)}$ and maximum likelihood attains $I_n^{\mathrm{eff}}(\theta_j)$. On design~(I), almost surely, $(I_n)_{jj}V_j=n^{(1-a)(1-2\gamma_j/d)+o(1)}$.
+\end{enumerate}
+\end{corollary}
+\noindent\emph{Proof.} Proposition~\ref{prop:quad}(a)--(c) and the designs step of its proof.
+
+\noindent For the Mat\'ern family in $d=4$ with $\nu$ known, case~(a) applies: the quadrature estimator of $\alpha^2$ has a variance larger than the maximum likelihood variance $64\pi^2/\{|D|\beta^2\log n\}$
+by the factor $1/\{a\,\eff(\chi)\}$, where $1/a>1/a_{\mathrm{iid}}=(\nu+3)/2$ on independent points and $1/a>1/a_{\mathrm{strat}}=(\nu+4)/3$ on stratified points ($\nu\ge(\sqrt{13}-3)/2\approx0.303$). The rate $(\log n)^{-1/2}$ is kept, but for the leading coefficient the information loss is of order $n^{1-a}$, whereas on a grid the spectral moment
+estimator loses only a constant factor (scope: Remark~\ref{F-rem:quadopen}). Section~\ref{sec:num:quad} illustrates the loss in the rate, and the effect of one Fisher-scoring step, in $d=1$ (Figure~\ref{fig:quad}).
+

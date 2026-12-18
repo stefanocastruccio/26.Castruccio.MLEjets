@@ -1,0 +1,629 @@
+\section{Measurement error}\label{sec:nugget}
+This section proves Theorem~\ref{M-thm:part2}(a)--(c) and its grid version, Theorem~\ref{thm:nugget} (Theorem~\ref{M-thm:gridnoise} of the main text), from the tools with the noisy spectral measure $\mu^\epsilon_T$, Constructions~1, 2 and~4 with noise
+components, Proposition~\ref{prop:kl-ID}, Theorem~\ref{thm:lk-main} and Corollary~\ref{cor:far}(c). The new scale is $N_n$, defined by $nN_n^{-2\beta}=1$ (Section~\ref{sec:christoffel}), above which $nf$ is below the
+noise level; it is $\asymp$ the $N_n$ of Section~\ref{M-sec:part2}, and may replace it in every statement about orders or about $\log N_n\{1+o(1)\}=\frac1{2\beta}\log n\{1+o(1)\}$.
+
+\subsection{Grids with measurement error}\label{sec:pb-grid}
+Let the grid data be $Y(t)+\epsilon_t$, $t\in G_h$, with $\epsilon_t$ independent $\mathcal N(0,\sigma_\epsilon^2)$, independent of $Y$, $\sigma_\epsilon^2>0$ unknown. Since
+$\Sigma[f]+\sigma_\epsilon^2I=\Sigma[f+\sigma_\epsilon^2(h/2\pi)^d1_{C_h}]$ by~\eqref{eq:form}, the data have the folded density $g_h=f_h+\sigma_\epsilon^2(h/2\pi)^d$ on $C_h$. Let $N_h\asymp h^{-d/(2\beta)}$ be the
+frequency at which $f_h$ falls to the noise level, and $\phi_h(\omega)=\min\{1,(N_h/(1+\dist(\omega,\Lambda_h^*)))^{2\beta}\}$, periodic and comparable to $f_h/g_h$. The score symbols are
+$s_a=(\partial_af)_h/g_h$ and $s_\epsilon=(h/2\pi)^d/g_h$, and $\tilde I^\epsilon_h=\frac{|D|}{2(2\pi)^d}\int_{C_h}ss^\top$ is the Whittle information of Section~\ref{sec:known} with $g_h$ in place of $f_h$.
+
+\begin{theorem}[Measurement error on grids]\label{thm:nugget}
+Let Assumptions~\ref{ass:A}--\ref{ass:B} hold, and let Assumption~\ref{ass:C} hold for $\tilde I^\epsilon_h$, with $\sigma_\epsilon^2$ in a compact subset of $(0,\infty)$, the envelopes $m_a\phi_h$ in place of
+$m_a$ for the jet coordinates and the constant envelope for the noise variance. Then, with $\Delta_h=\diag(\tilde I^\epsilon_h)^{-1/2}$, $\Delta_h(I_h-\tilde I^\epsilon_h)\Delta_h\to0$ and the model for
+$(\tjet,\sigma_\epsilon^2)$ is locally asymptotically normal with the limit of $\Delta_h\tilde I^\epsilon_h\Delta_h$. Moreover:
+\begin{enumerate}[label=(\alph*)]
+\item a jet coordinate of order $\gamma_j<d/2$ has $\tilde I^\epsilon_{h,jj}\asymp N_h^{d-2\gamma_j}$, the leading coefficient $\tilde I^\epsilon_{h,\tau\tau}\asymp N_h^d\asymp n^{d/(2\beta)}$, a coordinate of order $d/2$
+$\tilde I^\epsilon_{h,jj}\sim\frac{|D|}{2(2\pi)^d}\int_{1\le|\omega|\le N_h}s_j^2\asymp\log N_h$, and $\tilde I^\epsilon_{h,\epsilon\epsilon}\sim n/(2\sigma_\epsilon^4)$;
+\item the noise variance decouples from the jet: $(\Delta_h\tilde I^\epsilon_h\Delta_h)_{\epsilon a}\to0$ for every jet coordinate $a$.
+\end{enumerate}
+\end{theorem}
+\noindent For Mat\'ern, the rate $n^{-d/(4\beta)}$ for the leading coefficient is that of \citet{ChenSimpsonYing2000,TangZhangBanerjee2021}; for the range in $d=4$, $\tilde I^\epsilon_{h,aa}\sim|D|\beta^2\log N_h/(16\pi^2)$, so
+the best variance is $32\pi^2/\{|D|\beta\log n\}$, $\beta/2$ times that without noise (rates as in \citet{QaqishBanerjeeLi2026b}).
+
+\begin{proof}
+\emph{Information.} We apply Lemma~\ref{lem:pc-info} with $F=g_h$, which it allows: $g_h$ satisfies (i)--(iv) of Section~\ref{sec:taper} and the hypotheses of Lemma~\ref{lem:pc-facts}, since $f_h$ does
+and $\nabla\log g_h=(f_h/g_h)\nabla\log f_h$. Since $\partial\Sigma/\partial\sigma_\epsilon^2=I=\Sigma[(h/2\pi)^d1_{C_h}]$, Lemma~\ref{lem:trace} gives $I_h=\frac12\tr(S_a\Pi S_b\Pi)$ for all coordinates including $\sigma_\epsilon^2$, with
+$|s_a|\le Cm_a\phi_h$, $|\nabla s_a|\le Cm_a\phi_hm_1$, $|s_\epsilon|\le C$, $|\nabla s_\epsilon|\le Cm_1$, because $f_h/g_h$ and $(h/2\pi)^d/g_h$ are bounded with logarithmic gradients at most $Cm_1$
+(Lemma~\ref{lem:fold}). The envelopes $(m_a\phi_h,\Delta_{h,aa})$ for the jet coordinates and $(1,\Delta_{h,\epsilon\epsilon})$ for $\sigma_\epsilon^2$ form an envelope system in the sense of Section~\ref{sec:pc-verify}, with
+growth exponent $A=\max_a\gamma_a+2\beta$: (e1) because $m_a$ and $\phi_h$ change by at most $(1+|\xi|)^{\gamma_a}$ and $(1+|\xi|)^{2\beta}$ under a shift by $\xi$; (e2) is Assumption~\ref{ass:C} for $\tilde I^\epsilon_h$;
+(e3) because $\tilde I^\epsilon_{h,aa}\to\infty$ while $m_a\phi_h\le1$, and $\int_{C_h}(m_a\phi_h)^2m_1^2=o(\tilde I^\epsilon_{h,aa})$ as $m_1\to0$ at infinity; (e4) because $m_a\phi_h\le Ch^{\gamma_a}(N_hh)^{2\beta}$ on $C_h\setminus C_h^\delta$, which is at most
+$Ch^{d/2}\Delta_{h,aa}^{-1}$ since $N_hh\le1$ and $\gamma_a+2\beta\ge d/2$, and $\Delta_{h,\epsilon\epsilon}^2\asymp h^d$. Lemma~\ref{lem:pc-info} then gives $\Delta_h(I_h-\tilde I^\epsilon_h)\Delta_h\to0$.
+
+\emph{Local asymptotic normality} is Theorem~\ref{thm:lk-main}(a) in the folded representation, $F=g_{0,h}$, with $\sigma_\epsilon^2$ a jet coordinate of the symbol $r_p=g_{p,h}/g_{0,h}-1$ (no second summand),
+$\mu=\Pi(\omega,\omega)\,d\omega$ on $C_h$, and the local hypotheses from Theorem~\ref{thm:lk-verify} (bounded case, $|u|\le T$): (V1) by Lemma~\ref{lem:pc-facts} for $F=g_{0,h}$; (V2) since $r_p$ is affine in
+$\sigma_\epsilon^2$ with $\partial_\epsilon r=(h/2\pi)^d/g_{0,h}\le\sigma_{\epsilon,0}^{-2}$, and, by Assumption~\ref{ass:B}(B1), Lemma~\ref{lem:fold}(1)--(2) and $f_{\theta,h}/g_{0,h}\le C\phi_h$,
+$|\partial_ar|\le Cm_a\phi_h$ and $|\partial_a\partial_br|\le Cm_am_b\phi_h$, so the envelopes are $m_a\phi_h^{1/2}$ and $1$; (V3) since the eigenvalues of $\Delta_hI_h\Delta_h$ tend to those of the
+positive definite limit of $\Delta_h\tilde I^\epsilon_h\Delta_h$, $\int_{C_h}m_a^2\phi_h\asymp\int_{C_h}(m_a\phi_h)^2\asymp\int_{|\omega|\le N_h}m_a^2$ (as $2\beta+2\gamma_a>d$) with Assumption~\ref{ass:C}, $\Delta_{h,\epsilon\epsilon}^2\mu(C_h)=\Delta_{h,\epsilon\epsilon}^2n\le C$, and the
+envelopes are bounded while $\Delta_h\to0$ by~(a).
+
+\emph{(a), (b).} $\int_{C_h}(m_a\phi_h)^2\asymp\int_{|\omega|\le N_h}m_a^2$ since $2\beta>d$, and $s_\epsilon\to\sigma_\epsilon^{-2}$ above $N_h$, on all but a fraction $O((N_hh)^d)\to0$ of $C_h$. For (b),
+$\int|s_\epsilon s_a|\le C\int m_a\phi_h\min\{(1+|\omega|)^{2\beta}h^d,1\}\asymp N_h^{d-\gamma_a}$ (as $h^dN_h^{2\beta}\asymp1$, $2\beta+\gamma_a>d$), against $(\tilde I_{\epsilon\epsilon}\tilde I_{aa})^{1/2}\asymp(h^{-d}N_h^{d-2\gamma_a})^{1/2}$; the ratio is
+$(N_hh)^{d/2}\to0$, and similarly for the boundary order.
+\end{proof}
+
+\subsection{General designs: information bounds}\label{sec:nuggetgeneral}
+The representation is that of Section~\ref{sec:tr-rep} with noise: $\mathcal H=L^2(f)\oplus\ell^2(T_n)$, $v_k=(e^{i\langle t_k,\cdot\rangle},\sigma_\epsilon e_k)$ (locations may repeat), and
+$I_{n,ab}=\frac12\tr(\Pi S_a\Pi S_b)$ with $S_a=s_a\oplus0$, $S_\epsilon=0\oplus\sigma_\epsilon^{-2}I$ (Lemma~\ref{lem:tr-rep}).
+
+\begin{proof}[Proof of Theorem~\ref{M-thm:part2}(a)(i)]
+Assumption~\ref{ass:tr-density} holds at the truth, as in the proof of Theorem~\ref{M-thm:designs}. By Lemma~\ref{gd-lem:bessel}(c), $I_{n,aa}\le\frac12\int s_a^2k^\epsilon_Tf$ and $I_{n,\epsilon\epsilon}\le n/(2\sigma_\epsilon^4)$;
+by~\eqref{eq:tr-noisyk}, $k^\epsilon_Tf\le C_0$, and $k^\epsilon_Tf\le\min\{(1+\varepsilon)|D|(2\pi)^{-d},nf/\sigma_\epsilon^2\}$ for $|\omega|\ge\rho$, with $\rho$ independent of the design. This is the design-free bound stated after Theorem~\ref{M-thm:part2} in the main text, with $R=\rho$:
+$I_{n,aa}\le C\int_{|\omega|<\rho}s_a^2+\frac12\int_{|\omega|\ge\rho}s_a^2\min\{(1+\varepsilon)|D|/(2\pi)^d,\,nf/\sigma_\epsilon^2\}$.
+For the orders, use the first term of the minimum below $N_n$ and the second above: $\int_{|\omega|>N_n}w_{\gamma_a}^2nf/\sigma_\epsilon^2\le CnN_n^{d-2\gamma_a-2\beta}=CN_n^{d-2\gamma_a}$ since $2\beta+2\gamma_a>d$
+(Lemma~\ref{lem:gdhs}(d)). For the boundary order the part above $N_n$ is $O(1)$, and if $\limsup_{|\omega|\to\infty}|\omega|^ds_J^2\le A_J$ (in particular if $|\omega|^ds_J^2\to A_J$) the part below is at most $(1+\varepsilon)\frac{|D|}{2(2\pi)^d}A_J|S^{d-1}|\log N_n\{1+o(1)\}$; let
+$\varepsilon\to0$ after $n\to\infty$. The minimax bound is the van Trees argument of Corollary~\ref{gd-cor:minimax}, with $\sup_xI_{n,JJ}(\tjets{x})\le(1+\varepsilon)\kappa_J\frac d{2\beta}\log n+C_\varepsilon$ when the hypothesis of the last statement of Theorem~\ref{M-thm:part2}(a)(i) holds: this bound then holds at every $\tjets{x}$ near the truth with the same constants and the same $\rho$, and the second-derivative bounds of Assumption~\ref{ass:scorebounds} give, on the submodel $\tjets{x}=\tjetz+xe_J$ of that argument, $|\partial_{\theta_J}s_J|\le Cw_{\gamma_J}^2\le Cw_{\gamma_J}$ with $\gamma_J=d/2$, so $|\omega|^{d/2}|s_J(\tjets{x},\omega)-s_J(\tjetz,\omega)|\le C|x|$ and $\limsup_{|\omega|\to\infty}|\omega|^ds_J(\tjets{x},\omega)^2\le A_J+C|x|$; the bound on $I_{n,JJ}(\tjets{x})$ uses only this $\limsup$, so its constant is at most $(1+\varepsilon)\kappa_J$ for $x$ small:
+$\liminf_n\log n\sup_x\E(\hat\theta_J-\theta_{0J}-x)^2\ge\{(1+\varepsilon)\kappa_Jd/(2\beta)+\pi^2/M^2\}^{-1}$; let $\varepsilon\to0$, $M\to\infty$.
+\end{proof}
+
+\subsection{General designs: likelihood theory}\label{sec:nuggetlan}
+This subsection proves Theorem~\ref{M-thm:part2}(b) by verifying the hypotheses of Theorem~\ref{thm:lk-main} (Section~\ref{sec:lk-hyp}). The smoothness is known;
+$\tjetu{\epsilon}=(\tjet,\sigma_\epsilon^2)$; a nuisance $\trem$ satisfies the bounds of Assumption~\ref{ass:scorebounds} (used on $U\times H$, $U$ a bounded convex neighbourhood of $\tjetz$, $H$ compact convex)
+and does not act on the noise; $\Delta_n=\diag(I_n)^{-1/2}$; $R_p=r_p\oplus r_{\mathrm n}$ with $r_p=f_{\tjet,\trem}/f_{\tjetz,\tremz}-1$, $r_{\mathrm n}=\sigma_\epsilon^2/\sigma_{\epsilon,0}^2-1$; $\mu=\mu^\epsilon_T$.
+
+\begin{proof}[Verification of the hypotheses of Theorem~\ref{thm:lk-main}]
+\emph{(P).} For (a)--(c), $\mathcal U_n=\Delta_n^{-1}(U\times[\sigma_{\epsilon,0}^2/2,2\sigma_{\epsilon,0}^2]-\tjetus{\epsilon}{0})$, which contains every ball for large $n$ as $\Delta_n\to0$. For (d),
+$U_n=\Delta_n^{-1}(\Theta\times S-\tjetus{\epsilon}{0})$ with $\Theta\times S$ the parameter set of Assumption~\ref{ass:identeps}, $\mathcal U_n$ the image of a closed convex $\delta$-neighbourhood on which its
+bounds hold (so $U_n^+\subset\mathcal U_n$ once $\sqrt q\max_a\Delta_{n,aa}\le\delta$), and $H_1=H$, or $H_1=\{\tremu{*}\}$ with $H$ a compact convex set containing $\tremz,\tremu{*}$.
+
+\emph{(F1)--(F5), (E), (N), (B)} by Theorem~\ref{thm:lk-verify}, bounded case, with $\mu=\mu^\epsilon_T$ and $m_a=w_{\gamma_a}$. (V1) is Lemma~\ref{lem:gdhs}(a)--(b) at every $(\tjetz,\trem)$, $\trem\in H$, since
+$f_{\tjetz,\trem}$ satisfies Assumption~\ref{ass:ellip}, hence Assumption~\ref{ass:tr-density}(i), with the same constants. (V2): on $\mathcal U_n\times H$, $1+r_p\in[c,C]$ by Assumption~\ref{ass:ellip} (uniform in
+$\trem\in H$) and the score bounds integrated over the bounded set $U$ (the neighbourhood of Assumption~\ref{ass:identeps} for (d)), $1+r_{\mathrm n}\in[c,C]$, and Assumption~\ref{ass:scorebounds} in log-score form.
+(V3): by Lemma~\ref{lem:gdhs}(d) and Assumption~\ref{ass:infoeps}, $\int w_{\gamma_a}^2\,d\mu\le C\int_{|\omega|\le N_n}w_{\gamma_a}^2\le C\Delta_{n,aa}^{-2}$, $\Delta_{n,aa}\to0$ as $\int_{|\omega|\le N_n}w_{\gamma_a}^2\to\infty$
+($\gamma_a\le d/2$), $\Delta_{n,\epsilon\epsilon}^{-2}=I_{n,\epsilon\epsilon}\ge cn$, and the eigenvalues of $\Gamma_n$ lie in $[c,q]$.
+
+\emph{(K).} Assumption~\ref{ass:identeps} bounds the divergence of $P_{u,\tremz}$ from $P_0$ below by $c|u|^2-C$ on $U_n$; by (F1) and Lemma~\ref{lem:kl-main}(a) the other direction is comparable.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{M-thm:part2}(b)]
+Theorem~\ref{thm:lk-main}(a) gives local asymptotic normality for $\tjetu{\epsilon}$ with norming $\Delta_n$ and matrix $\Gamma_n$, and the minimax bound along subsequences on which $\Gamma_n$ converges;
+(c1)--(c4) give $\Gamma_n(\trem)-\Gamma_n(\tremz)\to0$, $Z_n(\trem)-Z_n(\tremz)\to0$, contiguity, and local asymptotic normality at every $\trem\in H$; (b) gives the efficiency of the one-step estimator under every
+$P_{\tjetz,\trem}$; and under Assumption~\ref{ass:identeps}, (d1) with $D_n=0$ and $H_1=H$ or $\{\tremu{*}\}$ gives $\Delta_n^{-1}(\htjetu{\epsilon}-\tjetus{\epsilon}{0})=\Gamma_n^{-1}Z_n(\tremz)+o_P(1)$.
+The statement on the information at the estimate follows from (b), (c1) and~(c4) at $\tremu{*}$ exactly as in Section~\ref{sec:lk-mainthm}.
+\end{proof}
+
+\emph{What is not claimed.} The statements of Corollary~\ref{cor:field} about the field on $D$ use Lemmas~\ref{lem:proj} and~\ref{lem:condexp} (the data become as
+informative as the field about every fixed functional). With noise this should remain true, but is not proved, and Theorem~\ref{M-thm:part2}(b) does not include them; everything else, contiguity
+included, is obtained without them (Section~\ref{sec:lk-scope}).
+
+\subsection{Lower bounds, identifiability and the noise variance}\label{sec:nuggetlower}
+This subsection proves Theorem~\ref{M-thm:part2}(a)(ii)--(iii). The noise variance is learned from the $n-O(N_n^d)$ directions of $V$ with almost no signal (Lemma~\ref{lem:nlmass}); the jet is bounded below by
+Construction~2 with noise components up to $K'\asymp N_n/M$, where they are smaller than the signal by the factor $M^{-\beta}$ (Lemma~\ref{lem:tv-noise}); identifiability is Proposition~\ref{prop:kl-ID}. The
+smoothness is known and $f=f_{\tjetz}$.
+
+\begin{assumption}[Nondegeneracy with noise]\label{ass:nlnondeg}
+$c(1+|\omega|)^{-2\beta}\le f\le C(1+|\omega|)^{-2\beta}$ with $2\beta>d$, and Assumption~\ref{ass:tr-density} holds. Each jet coordinate $a$ has an unfolded score symbol $s_a$ with
+$|s_a|\le C(1+|\omega|)^{-\gamma_a}$ and $|\nabla s_a|\le C(1+|\omega|)^{-\gamma_a-1}$, $\gamma_a\in[0,d/2]$; with $b_a(K)^2=\int_{1\le|\omega|\le K}s_a^2$, $b_a(K)^2\ge c\int_{1\le|\omega|\le K}(1+|\omega|)^{-2\gamma_a}$, and the
+Gram matrix of $(s_a/b_a(K))_a$ in $L^2(\{1\le|\omega|\le K\})$ has eigenvalues bounded away from zero as $K\to\infty$.
+\end{assumption}
+
+\begin{proposition}[Noise variance and decoupling, every design]\label{prop:nlnoise}
+Let $c(1+|\omega|)^{-2\beta}\le f\le C(1+|\omega|)^{-2\beta}$ with $2\beta>d$, and let each jet coordinate have a score symbol with $|s_a|\le C(1+|\omega|)^{-\gamma_a}$, $\gamma_a\in[0,d/2]$ (known smoothness).
+For every set of $n$ locations in $D$, $I_{n,\epsilon\epsilon}=\frac n{2\sigma_\epsilon^4}\{1+O(N_n^d/n)\}$ and $|I_{n,a\epsilon}|\le C\int_{|\omega|\le N_n}(1+|\omega|)^{-\gamma_a}d\omega$ for every jet coordinate $a$. Consequently,
+if $I_{n,aa}\ge c\int_{|\omega|\le N_n}(1+|\omega|)^{-2\gamma_a}$, then $I_{n,a\epsilon}/(I_{n,aa}I_{n,\epsilon\epsilon})^{1/2}=O\{(N_n^d/n)^{1/2}\}\to0$ if $\gamma_a<d/2$, and $O[\{N_n^d/(n\log N_n)\}^{1/2}]$ if $\gamma_a=d/2$. (With
+unknown smoothness, $\int|s_\beta|\,d\mu^\epsilon_T\le CN_n^d\log N_n$ gives the same conclusion with an extra factor $\log N_n$.)
+\end{proposition}
+\begin{proof}
+With $\lambda_k$ the eigenvalues of $\Sigma_f$, $\frac{n}{\sigma_\epsilon^4}-\tr\{(\Sigma^\epsilon)^{-2}\}=\sum_k\frac{\lambda_k(\lambda_k+2\sigma_\epsilon^2)}{\sigma_\epsilon^4(\lambda_k+\sigma_\epsilon^2)^2}\in\big[0,\frac2{\sigma_\epsilon^4}\tr\{\Sigma_f(\Sigma^\epsilon)^{-1}\}\big]$,
+and $\tr\{\Sigma_f(\Sigma^\epsilon)^{-1}\}\le CN_n^d$ by Lemma~\ref{lem:nlmass}; this gives $I_{n,\epsilon\epsilon}=\frac12\tr\{(\Sigma^\epsilon)^{-2}\}$. Next, $I_{n,a\epsilon}=\frac12\tr(\Pi S_a\Pi S_\epsilon)$; write
+$S_a^\pm=s_a^\pm\oplus0$: for positive $S$, $0\le\tr(\Pi S\Pi S_\epsilon)=\tr(S^{1/2}\Pi S_\epsilon\Pi S^{1/2})\le\|S_\epsilon\|_{\mathrm{op}}\tr(\Pi S\Pi)$, and $\tr(\Pi S_a^\pm\Pi)=\int s_a^\pm\,d\mu^\epsilon_T$
+(Lemma~\ref{lem:gdhs}(a)), bounded by Lemma~\ref{lem:nlmass}. The ratios follow from $\int_{|\omega|\le N}w_\gamma\asymp N^{d-\gamma}$, $\int_{|\omega|\le N}w_\gamma^2\asymp N^{d-2\gamma}$ for $\gamma<d/2$ ($\asymp\log N$ for
+$\gamma=d/2$), and $I_{n,\epsilon\epsilon}\asymp n$.
+\end{proof}
+
+\begin{proposition}[Exact orders on designs with fill distance $O(n^{-1/d})$]\label{prop:nlorders}
+Let Assumption~\ref{ass:nlnondeg} hold, and suppose that for some compact $K_2\subset D^\circ$ with nonempty interior the fill distance of $T_n$ on $K_2$ is at most $C_0n^{-1/d}$ (locations may
+repeat). Then there is $c>0$ such that, for all large $n$ and all $v$ in the span of the jet coordinates, $v^\top I_nv\ge c\sum_av_a^2\int_{|\omega|\le N_n}(1+|\omega|)^{-2\gamma_a}d\omega$.
+Together with the upper bounds of Lemma~\ref{gd-lem:bessel}(c) and~\eqref{eq:tr-noisyk} (the proof of Theorem~\ref{M-thm:part2}(a)(i), which uses only Assumption~\ref{ass:tr-density}) and Proposition~\ref{prop:nlnoise}, Assumption~\ref{ass:infoeps} holds.
+\end{proposition}
+
+\begin{proposition}[Boundary coefficients on designs without large gaps]\label{prop:nlboundary}
+Let Assumption~\ref{ass:nlnondeg} hold with a coordinate $J$ of order $\gamma_J=d/2$ such that $|\omega|^ds_J^2\to A$, all other jet coordinates of order $\gamma_a<d/2$, and let
+$T_n$ satisfy Assumption~\ref{ass:design}. Then $I_{n,JJ}$ and the efficient information about $\theta_J$, with the other jet coordinates and $\sigma_\epsilon^2$ unknown, are both
+$\frac{|D|A|S^{d-1}|}{2(2\pi)^d}\log N_n\{1+o(1)\}=\kappa_J\frac d{2\beta}\log n\{1+o(1)\}$.
+\end{proposition}
+
+\begin{proof}[Proof of Propositions~\ref{prop:nlorders} and~\ref{prop:nlboundary}]
+\emph{The construction.} Take a compact $K_1\subset K_2^\circ$ with nonempty interior, $h=h_n(K_2)$, and the weights of Lemma~\ref{gd-lem:lpr} on the separated subset $T'$ (Section~\ref{sec:tv-lpr}),
+$\kappa=Ch^d$. Covering $K_2$ by balls of radius $h$ centred at locations needs $ch^{-d}$ of them, so $h^{-d}\le Cn$; also $h^{-d}\ge cn$ under
+the hypothesis of Proposition~\ref{prop:nlorders}, and $h^{-d}\ge n^{1-o(1)}$ under Assumption~\ref{ass:design}. Fix $m\ge\max\{d,1\}$ with $2m+2+d>2\beta$ and $a:=2d/(m+1+d)<1-d/(2\beta)$, and for $M\ge1$
+let $K'=M^{-1}h^{-d/(2\beta)}\le h^{-1+a}$. The bound $\epsilon^2$ of Lemma~\ref{gd-lem:close} increases with $K$, so with $\lambda=\log(1/h)$ it gives $\epsilon\to0$ at $K'$. By Lemmas~\ref{lem:tv-close}
+and~\ref{lem:tv-noise}, the vectors $U_k=P_k/\|P_k\|$, $k\in\mathcal K'=\Lambda\cap\{\rho\le|k|\le K'\}$, $\rho=\max\{2R,2r_L,1\}$, satisfy the hypotheses of Lemmas~\ref{lem:tv-generic} and~\ref{lem:tv-sum} with model
+$q_k/\|q_k\|$, $\varepsilon_U\le C\epsilon\to0$, $d_k(g')\le C\epsilon\,m(k)$ for power envelope systems, and $\varepsilon_W^2\le C\sigma_\epsilon^2M^{-2\beta}$. Under the hypothesis of Proposition~\ref{prop:nlorders},
+$cN_n\le MK'\le CN_n$; under Assumption~\ref{ass:design}, $\log K'\ge(\frac1{2\beta}-o(1))\log n-\log M$.
+
+\emph{The lower bound in direction $v$.} For $v$ in the jet span, $v^\top I_nv=\frac12\tr\{\Pi(s_v\oplus0)\Pi(s_v\oplus0)\}$, and $s_v$ has the power envelope system $m=C\sum_a|v_a|w_{\gamma_a}$, $o=mw_1$.
+Let $B(v)=\sum_av_a^2b_a(K')^2$, with $b_a(K)^2\asymp\int_{1\le|\omega|\le K}w_{\gamma_a}^2\to\infty$. Lemma~\ref{lem:tv-sum} gives $E_{\mathrm{diag}}\le(Cq\tau_R^2+o(1))B(v)+CR^2|v|^2$ and
+$E_{\mathrm{lat}}\le o(B(v))+C_\rho|v|^2$ (as $\int_{1\le|\omega|\le2K'}w_{\gamma_a}^2w_1=o(b_a(K')^2)$, and so is the shell of width $r_L$ at $K'$). Since $|v|^2=o(B(v))$, Lemma~\ref{lem:tv-sum}(d) gives, for $\eta\in(0,1]$,
+\begin{equation}\label{eq:pb-lower}
+v^\top I_nv\ge\tfrac12\kappa_U\varpi^{-1}\Big\{(1-\eta)\int_{\rho\le|\omega|\le K'}s_v^2-\big(\eta^{-1}Cq\tau_R^2+o(1)\big)B(v)\Big\}.
+\end{equation}
+
+\emph{Proposition~\ref{prop:nlorders}.} Take $M=1$, so $\varepsilon_W\le C$ and $\kappa_U\varpi^{-1}\ge c$. By the Gram condition, $\int_{1\le|\omega|\le K'}s_v^2\ge2c_1B(v)$, and the band $1\le|\omega|\le\rho$ costs
+$C_\rho|v|^2=o(B(v))$. With $\eta=\frac12$ and $Cq\tau_R^2\le c_1/4$,~\eqref{eq:pb-lower} gives $v^\top I_nv\ge cB(v)$, and $K'\ge cN_n$ gives $b_a(K')^2\ge c\int_{|\omega|\le N_n}w_{\gamma_a}^2$. For
+Assumption~\ref{ass:infoeps}: $I_{n,\epsilon\epsilon}\sim n/(2\sigma_\epsilon^4)$ (Proposition~\ref{prop:nlnoise}); $I_{n,aa}\le C\int_{|\omega|\le N_n}w_{\gamma_a}^2$ by Lemma~\ref{gd-lem:bessel}(c) and~\eqref{eq:tr-noisyk} (the proof of Theorem~\ref{M-thm:part2}(a)(i), which uses only Assumption~\ref{ass:tr-density}), so the jet block of $\Gamma_n$
+has eigenvalues at least $c$; the entries between the jet and $\sigma_\epsilon^2$ tend to zero (Proposition~\ref{prop:nlnoise}).
+
+\emph{Proposition~\ref{prop:nlboundary}, $\sigma_\epsilon^2$ known.} The upper bound follows from Lemma~\ref{gd-lem:bessel}(c) and~\eqref{eq:tr-noisyk} (the proof of Theorem~\ref{M-thm:part2}(a)(i), which uses only Assumption~\ref{ass:tr-density}). Let $A>0$ and $v_J=1$. The step \emph{Efficient information} of the proof of
+Theorem~\ref{gd-thm:lower}, with $K'$ in place of $K$ ($x_a=v_ab_a(K')$, the Gram matrix of $(s_a/b_a(K'))_{a\ne J}$ with eigenvalues at least $2c_1$), gives
+$\int_{1\le|\omega|\le K'}s_v^2\ge(1-o(1))\int_{1\le|\omega|\le K'}s_J^2+c_1|x|^2$, with the band $1\le|\omega|\le\rho$ costing $O_\rho(1)+o(|x|^2)$, and $B(v)\le C\log K'+|x|^2$. Choose $R$ with
+$\eta^{-1}Cq\tau_R^2\le c_1(1-\eta)/2$, so that, for small $h$, the terms in $|x|^2$ in~\eqref{eq:pb-lower} are nonnegative; with $\int_{1\le|\omega|\le K'}s_J^2=A|S^{d-1}|\log K'\{1+o(1)\}$ and Lemma~\ref{lem:tv-sum}(d) ($\varepsilon_U\to0$,
+$\varepsilon_W\le CM^{-\beta}$), uniformly in such $v$,
+\[
+v^\top I_nv\ge\frac{\int\chi^2}{2(2\pi)^d\sup\chi^2}\{1-CM^{-\beta}-o(1)\}\{(1-\eta)A|S^{d-1}|-C\eta^{-1}\tau_R^2-o(1)\}\log K'.
+\]
+Let $n\to\infty$, then $R\to\infty$ (with $\rho$), $\eta\to0$, $M\to\infty$ and $\chi\uparrow1_D$ ($|\partial D|=0$).
+
+\emph{$\sigma_\epsilon^2$ unknown.} The efficient information is the minimum of $w^\top I_nw$ over $w=(v,v_\epsilon)$ with $v_J=1$, and $w^\top I_nw\ge v^\top I_nv-(v^\top I_{n,\cdot\epsilon})^2/I_{n,\epsilon\epsilon}$. The argument for
+Proposition~\ref{prop:nlorders}, which uses only Assumption~\ref{ass:nlnondeg} and the choice of $K'$, gives $v^\top I_nv\ge cB(v)$ with $M=1$, $K'=h^{-d/(2\beta)}\ge N_nn^{-o(1)}$. By Proposition~\ref{prop:nlnoise} and the
+Cauchy--Schwarz inequality,
+\[
+(v^\top I_{n,\cdot\epsilon})^2\le C\Big(\sum_a|v_a|N_n^{d-\gamma_a}\Big)^2\le CB(v)\sum_a\frac{N_n^{2d-2\gamma_a}}{b_a(K')^2}\le C\,v^\top I_nv\cdot N_n^dn^{o(1)},
+\]
+using $b_a(K')^2\ge cN_n^{d-2\gamma_a}n^{-o(1)}$ ($\ge c\log K'$ if $\gamma_a=d/2$). Since $I_{n,\epsilon\epsilon}\ge cn$ and $N_n^d=n^{d/(2\beta)}$, $d/(2\beta)<1$, the subtracted term is $o(v^\top I_nv)$ uniformly
+in $v$; and the efficient information is at most $I_{n,JJ}$, whose upper bound has the same constant.
+\end{proof}
+
+\begin{assumption}[Global identifiability at high frequencies]\label{ass:nlglobal}
+The smoothness is known; the parameter set is $\Theta\times H$ as in Assumption~\ref{ass:ident}, and $\sigma_\epsilon^2$ ranges over a compact subset of $(0,\infty)$ containing $\sigma_{\epsilon,0}^2$ in its interior.
+On a convex neighbourhood of $\Theta\times H$, Assumption~\ref{ass:ellip} holds with constants not depending on the parameter, and Assumption~\ref{ass:scorebounds} holds with the bounds on gradients in $\omega$ at
+every point, with envelopes $m_a=(1+|\omega|)^{-\gamma_a}$. With the nuisance at $\tremz$, $r_{\tjet}=f_{\tjet,\tremz}/f_{\tjetz,\tremz}-1$ and $Q_K(\tjet)=\sum_a(\tjets{a}-\tjets{0a})^2\int_{|\omega|\le K}m_a^2$,
+\[
+\int_{|\omega|\le K}r_{\tjet}^2\,d\omega\ge cQ_K(\tjet)-C\qquad\text{for all }\tjet\in\Theta\text{ and all large }K.
+\]
+\end{assumption}
+\noindent This is Assumption~\ref{ass:global} with the folded integral over $C_h$ replaced by the unfolded integral up to $K$. It holds for the Mat\'ern family with $\nu$ known and the range in a compact
+subset of $(0,\infty)$ in $d\le4$: in $d\le3$ the jet is $\tau$ alone and $r_{\tjet}$ is constant; in $d=4$, by Example~\ref{ex:gdmatern} the non-constant part of $r_{\tjet}$ is at least $c|a-a_0||\omega|^{-2}$ for
+$|\omega|\ge\rho_0$, and its cross term with $c_\tau$ is at most $\epsilon c_\tau^2K^4+C\epsilon^{-1}(a-a_0)^2$.
+
+\begin{proposition}[Kullback--Leibler divergence with measurement error]\label{prop:nlkl}
+Under the hypotheses of Proposition~\ref{prop:nlorders} and Assumption~\ref{ass:nlglobal}, there are $c,C$ such that for large $n$ the Kullback--Leibler divergence of the law of the noisy
+data at $(\tjet,\tremz,\sigma_\epsilon^2)$ from that at $(\tjetz,\tremz,\sigma_{\epsilon,0}^2)$ is at least $c|\Delta_n^{-1}(\tjetu{\epsilon}-\tjetus{\epsilon}{0})|^2-C$ on the parameter set. Hence Assumption~\ref{ass:identeps} holds.
+\end{proposition}
+\begin{proof}
+Apply Proposition~\ref{prop:kl-ID}(a),~(c) with $R_p=r_{\tjet}\oplus r_{\mathrm n}$, $\mu=\mu^\epsilon_T$, $P_n$ the parameter set and $Q_n=Q_{N_n}(\tjet)$. By Theorem~\ref{M-thm:part2}(a)(i) and Propositions~\ref{prop:nlorders}
+and~\ref{prop:nlnoise}, $\Delta_{n,aa}^{-2}\asymp\int_{|\omega|\le N_n}m_a^2$, $\Delta_{n,\epsilon\epsilon}^{-2}\asymp n$ and $|r_{\mathrm n}|\asymp|\sigma_\epsilon^2-\sigma_{\epsilon,0}^2|$, so its conclusion is the claim; the spectrum of $I+E_p$ lies in
+$[c_0,C_0]$ because $1+R_p\in[c_0,C_0]$ by Assumption~\ref{ass:nlglobal}.
+
+\emph{Envelopes and (ID2).} By the mean value theorem on the convex neighbourhood, $\log f_{\tjet}-\log f_{\tjetz}=\sum_a(\tjets{a}-\tjets{0a})\bar s_a$ with $|\bar s_a|\le Cm_a$, $|\nabla_\omega\bar s_a|\le Cm_aw_1$. So
+$r_{\tjet}=c_\tau+g_{\tjet}$ with $c_\tau=e^{\tau-\tau_0}-1$ and $g_{\tjet}=e^{\tau-\tau_0}(e^{\sum_{a\ne\tau}(\tjets{a}-\tjets{0a})\bar s_a}-1)$, which has the power envelope system
+$m=C\sum_{a\ne\tau}|\tjets{a}-\tjets{0a}|w_{\gamma_a}$, $o=mw_1$; $\int r_{\tjet}^2\,d\mu\le C(Q_n+1)$ by Lemma~\ref{lem:gdhs}(d), and $\mu(\R^d)\le CN_n^d=o(n)$ (Lemma~\ref{lem:nlmass}).
+
+\emph{(ID1) by (c).} Take the vectors of the proof of Proposition~\ref{prop:nlorders} with $M=1$: $\kappa_U\varpi^{-1}\ge c$ and $\varepsilon_W\le C$; $d_k(g_{\tjet})\le C\epsilon\,m(k)$
+(Lemma~\ref{lem:tv-close}(a)); $E_{\mathrm{diag}}\le(C\tau_R^2+o(1))Q_n+CR^2$ (power envelopes, $K'\le CN_n$); in $E_{\mathrm{lat}}$, the terms of $g_{\tjet}$ are $o(Q_n)+C$ as for Proposition~\ref{prop:nlorders}, the cross
+term is at most $C|c_\tau|\sum_a|\tjets{a}-\tjets{0a}|\max\{K'^{d-\gamma_a-1},\log K',1\}$ and the boundary term of $c_\tau^2$ at most $Cc_\tau^2K'^{d-1}$, both $o(Q_n)+C$ by $2xy\le\epsilon x^2+\epsilon^{-1}y^2$. By
+Assumption~\ref{ass:nlglobal} at $K=K'\ge cN_n$, $\int_{|\omega|\le K'}r_{\tjet}^2\ge c'Q_n-C$, and $\int_{|\omega|<\rho}r_{\tjet}^2\le C\rho^dc_\tau^2+C\sum_{a\ne\tau}(\tjets{a}-\tjets{0a})^2\int_{|\omega|<\rho}m_a^2=o(Q_n)$
+termwise, so $B_n\ge c_1Q_n-C_1$ with $c_1=c'/2$. Finally $\varpi\#\mathcal K'\le CN_n^d=o(n)$. With $R$ so large that the $\tau_R$ term of $8(1+C_W^2)^2E_{\mathrm{diag}}$ is at most $\frac14c_1Q_n$, the hypotheses of (c)
+hold. The rest of Assumption~\ref{ass:identeps} is in Assumption~\ref{ass:nlglobal}.
+\end{proof}
+
+\subsubsection*{Random and locally regular designs}
+For independent uniform points the fill distance is of order $(\log n/n)^{1/d}$, and a separated subset averages the noise over too few observations; Construction~4 (Section~\ref{sec:tv-small})
+uses, near each point, all the observations in a ball containing many of them.
+
+\begin{assumption}[Locally regular design]\label{ass:nlregular}
+Let $m$ be an integer with $m\ge\max\{d,1\}$, $2m+2+d>2\beta_0$ and $2d/(m+1+d)<1-d/(2\beta_0)$, with $\beta_0$ the true smoothness. For a compact $K_1\subset D^\circ$ with nonempty interior there are radii $r_n\to0$ with
+$r_n\le n^{-1/d+o(1)}$ and constants $0<c_1\le C_1$, such that for all large $n$ and every $x\in K_1$:
+\begin{enumerate}[label=(\roman*)]
+\item every ball $B(y,\varrho)$ with $y$ in the $r_n$-neighbourhood of $K_1$ and $\varrho\ge r_n$ contains at most $C_1n\varrho^d$ locations of $T_n$, counted with multiplicity;
+\item $B(x,r_n)$ contains at least $c_1nr_n^d$ locations, and the matrix $G_x=\frac1{N_x}\sum_{t\in T_n\cap B(x,r_n)}P(\frac{t-x}{r_n})P(\frac{t-x}{r_n})^\top$, where $N_x$ is the number of these locations and $P$ is
+the vector of monomials of degree at most $m$, has smallest eigenvalue at least $c_1$.
+\end{enumerate}
+\end{assumption}
+\noindent Quasi-uniform designs with separation satisfy it with $r_n=Ln^{-1/d}$, $L$ large (the norming-set argument of Lemma~\ref{gd-lem:lpr} on a maximal separated subset, $N_x\le CL^d$); designs
+violating~(i) are covered by Proposition~\ref{prop:nlorders}; random designs by Lemma~\ref{lem:nliid}.
+
+\begin{proposition}[Locally regular designs]\label{prop:nlregular}
+Propositions~\ref{prop:nlorders} and~\ref{prop:nlkl} hold for every design satisfying Assumption~\ref{ass:nlregular}, and in particular, almost surely, for independent points
+with a density bounded above and below on $D$ (for which the assumption holds for all large $n$).
+\end{proposition}
+\begin{proof}
+Repeat the proofs with Construction~4: the whole design with the weights of Lemma~\ref{lem:nllpr} ($h=r_n$, $\kappa=C/n$) and $K'=N_n/M$. The conditions on $m$ and $r_n$ give $K'\le r_n^{-1+a}$, so
+Lemma~\ref{gd-lem:close} applies up to $K'$ with $h=r_n$, $\lambda=\log(1/r_n)$ (Section~\ref{sec:tv-small}); Lemma~\ref{lem:tv-noise} with $\kappa=C/n$ gives $\varepsilon_W^2\le C\sigma_\epsilon^2M^{-2\beta}$; and $MK'=N_n$.
+These are the only properties of the construction used. For independent points, Lemma~\ref{lem:nliid} gives Assumption~\ref{ass:nlregular} almost surely, that is, for all large $n$ with probability one.
+\end{proof}
+
+\subsubsection*{Designs with a density}
+For a level $\varrho>0$ let $\varphi_\varrho=f/\{f+\sigma_\epsilon^2/((2\pi)^dn\varrho)\}$, the signal fraction when the observations have $n\varrho$ points per unit volume, and, for $v$ in the span of the jet
+coordinates and a continuous density $\rho$ on $\bar D$,
+\begin{equation}\label{eq:Jrho}
+v^\top \tilde I^{(\varrho)}_nv=\frac{|D|}{2(2\pi)^d}\int_{\R^d}s_v^2\varphi_\varrho^2\,d\omega,\qquad
+v^\top \tilde I^\rho_nv=\frac1{2(2\pi)^d}\int_D\int_{\R^d}s_v^2\varphi_{\rho(x)}^2\,d\omega\,dx ,
+\end{equation}
+with $s_v=\sum_av_as_a$. Since $\partial_ag_x/g_x=s_a\varphi_{\rho(x)}$ for $g_x=f+\sigma_\epsilon^2/((2\pi)^dn\rho(x))$, $\tilde I^\rho_n$ is the noisy Whittle information with the local noise level of the density $\rho$;
+$\tilde I^{(\varrho)}_n=\tilde I^\rho_n$ for $\rho\equiv\varrho=1/|D|$. Convergence of the empirical measure of $T_n$ to $\rho$ does not make $\tilde I^\rho_n$ the information: observations can be stacked at a scale above $1/N_n$
+without changing the limit of the empirical measure, and averaging a stack removes its noise but not the field.
+
+\begin{proposition}[Weak convergence of the design is not enough]\label{prop:densitycounter}
+Let $D=(0,1)^d$, let Assumption~\ref{ass:nlnondeg} hold, and let $\tau$ be the leading coefficient (order $\gamma_\tau=0$). For $\theta\in[0,1)$ let $T_n$ consist of the points of
+$n^{-1/d}(\Z^d+\frac12)$ in $D_1=(0,\theta)\times(0,1)^{d-1}$, $n_1$ in number, and of $n-n_1$ observations placed on the $m_n$ points of $s_n(\Z^d+\frac12)$ in $D_2=(\theta,1)\times(0,1)^{d-1}$, $s_n=n^{-1/(4\beta)}$,
+each carrying $\lfloor(n-n_1)/m_n\rfloor$ or $\lceil(n-n_1)/m_n\rceil$ of them. The empirical measure of $T_n$ converges weakly to the uniform density $\rho\equiv1$ on $D$, and there is $C_*$, depending only on $d$, $\sigma_\epsilon^2$ and the
+constants of Assumption~\ref{ass:nlnondeg}, with
+\[
+\limsup_{n\to\infty}I_{n,\tau\tau}/\tilde I^\rho_{n,\tau\tau}\le C_*\theta;\qquad\text{for }\theta=0,\quad I_{n,\tau\tau}=O(n^{d/(4\beta)})=o(\tilde I^\rho_{n,\tau\tau}).
+\]
+Hence for $\theta<1/(2C_*)$ the $(\tau,\tau)$ entry of $\Delta_n(I_n-\tilde I^\rho_n)\Delta_n$ is at most $-1$ for large $n$ with $\Delta_n=\diag(I_n)^{-1/2}$, and that of $\Delta(I_n-\tilde I^\rho_n)\Delta$ is at most $-\frac12$ with
+$\Delta=\diag(\tilde I^\rho_n)^{-1/2}$; for $\theta>0$ the design has fill distance $O(n^{-1/d})$ on a compact subset of $D_1$ with nonempty interior, so Assumption~\ref{ass:infoeps} holds
+(Proposition~\ref{prop:nlorders}) and Theorem~\ref{M-thm:part2}(b) applies. The same holds with distinct locations.
+\end{proposition}
+\begin{proof}
+\emph{The design.} $n_1/n\to\theta$; $m_n\asymp n^{d/(4\beta)}=o(n)$ as $2\beta>d$, so the multiplicities tend to infinity and their ratios to $1$, and both point sets are equidistributed on their parts; the empirical
+measure therefore converges to Lebesgue measure on $D$. With $K_2=[\theta/4,3\theta/4]\times[\frac14,\frac34]^{d-1}$ the fill distance on $K_2$ is at most $\sqrt dn^{-1/d}$.
+
+\emph{Upper bound.} Let $\Sigma=\Sigma_f+\sigma_\epsilon^2I$ be the covariance of the data. By Lemma~\ref{gd-lem:bessel}(a),(c) and $|s_\tau|\le C$ (Assumption~\ref{ass:nlnondeg}),
+$I_{n,\tau\tau}\le\frac12\int s_\tau^2\,d\mu^\epsilon_T\le\frac{C^2}2\tr(\Sigma_f\Sigma^{-1})$. Split the observations into those in $D_1$ (block $1$) and in $D_2$ (block $2$). As $(\Sigma^{-1})_{ii}$ is the inverse of a Schur
+complement of $\Sigma$, $(\Sigma^{-1})_{ii}\ge\Sigma_{ii}^{-1}$, so $\tr(\Sigma_f\Sigma^{-1})=n-\sigma_\epsilon^2\tr\Sigma^{-1}\le\sum_{i=1,2}\{n_i-\sigma_\epsilon^2\tr\Sigma_{ii}^{-1}\}=\sum_{i=1,2}\tr(\Sigma_{f,ii}\Sigma_{ii}^{-1})$, $n_2=n-n_1$. Block~$2$ has
+$m_n$ distinct locations, so $\Sigma_{f,22}$ has rank at most $m_n$ and, as $0\le\Sigma_{22}^{-1/2}\Sigma_{f,22}\Sigma_{22}^{-1/2}\le I$, $\tr(\Sigma_{f,22}\Sigma_{22}^{-1})\le m_n$. Block~$1$ is a design of $n_1$ locations in $D_1$, so by
+Lemma~\ref{gd-lem:bessel}(a) and~\eqref{eq:tr-noisyk} for the domain $D_1$ with $\varepsilon=1$ (for $\theta>0$; block $1$ is empty if $\theta=0$), with $\rho_1$ depending only on $f$ and $D_1$ and $n_1\le2\theta n$ for large $n$,
+\[
+\tr(\Sigma_{f,11}\Sigma_{11}^{-1})\le C_0|B_1|\rho_1^d+\int\min\Big\{\frac{2\theta}{(2\pi)^d},\frac{2\theta nf}{\sigma_\epsilon^2}\Big\}d\omega\le C_\theta+C'\theta N_n^d,
+\]
+with $C'$ independent of $\theta$, as $\int\min\{1,n(1+|\omega|)^{-2\beta}\}\le CN_n^d$. So $I_{n,\tau\tau}\le C'\theta N_n^d+C_\theta+Cm_n$, and $m_n=O(n^{d/(4\beta)})=o(N_n^d)$.
+
+\emph{Lower bound for $\tilde I^\rho_{n,\tau\tau}$.} $\varphi_1\ge\frac12$ where $f\ge\sigma_\epsilon^2/((2\pi)^dn)$, which contains $\{|\omega|\le c_0N_n\}$; by Assumption~\ref{ass:nlnondeg},
+$\tilde I^\rho_{n,\tau\tau}\ge\frac1{8(2\pi)^d}\int_{1\le|\omega|\le c_0N_n}s_\tau^2\ge cN_n^d$. This gives the two limits, and the entries: $1-\tilde I^\rho_{n,\tau\tau}/I_{n,\tau\tau}$ and $I_{n,\tau\tau}/\tilde I^\rho_{n,\tau\tau}-1$.
+
+\emph{Distinct locations.} For fixed $n$, $I_{n,\tau\tau}=\frac12\tr(\Sigma^{-1}\partial_\tau\Sigma\Sigma^{-1}\partial_\tau\Sigma)$ is continuous in the locations, as $\Sigma\ge\sigma_\epsilon^2I$ and the entries of $\Sigma$, $\partial_\tau\Sigma$ are continuous; move the
+repeated observations to distinct points of $D_2$ within distance $1/n$, close enough that $I_{n,\tau\tau}$ changes by at most $1$. The empirical measure has the same limit and $\tilde I^\rho_n$ does not change.
+\end{proof}
+
+\noindent What the information needs is that the observations be spread at the scale $1/N_n$ at which the field is resolved, and with that the bounds below hold.
+
+\begin{assumption}[Mesoscopic equidistribution]\label{ass:nlequi}
+Let $m$, $P$ and $G_x$ be as in Assumption~\ref{ass:nlregular}, $G_o=|B_1|^{-1}\int_{B_1}PP^\top$, $\nu_n$ the counting measure of $T_n$ with multiplicity, $N_x=\nu_n(B(x,r_n))$ with closed balls, and $\rho$ a continuous
+density on $\bar D$ with $\rho\ge c_\rho>0$, $\rho_+=\max\rho$. There are radii $r_n\to0$ with $nr_n^d\to\infty$ and $r_n\le n^{-1/d+o(1)}$ such that
+\begin{enumerate}[label=(E\arabic*)]
+\item for every compact $K\subset D^\circ$, $\sup_{x\in K}|N_x/(n\rho(x)|B_{r_n}|)-1|\to0$ and $\sup_{x\in K}\|G_x-G_o\|\to0$;
+\item $\limsup_n\sup_{x\in\R^d}N_x/(n|B_{r_n}|)\le\rho_+$.
+\end{enumerate}
+\end{assumption}
+\noindent Every ball of radius $\varrho$ satisfies $\nu_n(B(x,\varrho))|B_{r_n}|\le\int_{B(x,\varrho+r_n)}N_y\,dy$, since each location $t\in B(x,\varrho)$ lies in $B(y,r_n)$ for all $y\in B(t,r_n)$, and $B(t,r_n)\subset B(x,\varrho+r_n)$; so (E2) gives
+\begin{equation}\label{eq:pd-balls}
+\nu_n(B(x,\varrho))\le(\rho_++o(1))\,n|B_{\varrho+r_n}|\qquad\text{for all }x\in\R^d,\ \varrho>0,
+\end{equation}
+and (E1)--(E2) imply Assumption~\ref{ass:nlregular} on every compact $K_1\subset D^\circ$ ($c_1=\frac12\min\{c_\rho|B_1|,\lambda_{\min}(G_o)\}$, $C_1=2^{d+1}\rho_+|B_1|$, using~\eqref{eq:pd-balls} with $\varrho\ge r_n$). As $N_n\asymp n^{1/(2\beta)}$ and
+$2\beta>d$, $N_nr_n\to0$.
+
+\begin{proposition}[Designs with a density]\label{prop:density}
+Let Assumption~\ref{ass:nlnondeg} hold (smoothness known, $f=f_{\tjetz}$, $\sigma_\epsilon^2>0$), with $|\nabla_\omega\log f|\le C(1+|\omega|)^{-1}$, and let $|\partial D|=0$. All statements concern the jet block and hold
+uniformly in $v\ne0$ in the span of the jet coordinates.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Upper bound.} If $N_nr_n\to0$ and $\limsup_n\sup_{x\in\R^d}\nu_n(B(x,r_n))/(n|B_{r_n}|)\le\varrho_+<\infty$, then for every $\theta>0$, $v^\top I_nv\le(1+\theta)v^\top \tilde I^{(\varrho_+)}_nv$ for all large $n$.
+\item \emph{Lower bound.} Under Assumption~\ref{ass:nlequi}, for every $\theta>0$, $v^\top I_nv\ge(1-\theta)v^\top \tilde I^\rho_nv$ for all large $n$.
+\item \emph{Consequences.} Under Assumption~\ref{ass:nlequi}, $(1-\theta)\tilde I^\rho_n\le I_n\le(1+\theta)\tilde I^{(\rho_+)}_n$ on the jet block for large $n$. If $\rho\equiv1/|D|$, then
+$\Delta_n(I_n-\bar{\tilde I}_n)\Delta_n\to0$ for $(\tjet,\sigma_\epsilon^2)$, where $\bar{\tilde I}_n$ has jet block $\tilde I^\rho_n$, noise entry $n/(2\sigma_\epsilon^4)$ and zero cross entries, and $\Delta_n=\diag(I_n)^{-1/2}$.
+\item \emph{Examples.} Assumption~\ref{ass:nlequi} holds with $\rho\equiv1/|D|$ for jittered grids (one location in each cell $h(j+[0,1)^d)\subset D$, $j\in\Z^d$, anywhere in the cell, and no others), with
+$r_n=h\log(1/h)$; and, almost surely, for $n$ independent points with a continuous density $\rho\ge c_\rho>0$ on $\bar D$, with $r_n=(\log^2n/n)^{1/d}$.
+\end{enumerate}
+\end{proposition}
+
+\noindent For $\rho\equiv1/|D|$, (c) and the regular grid (a jittered grid with every location at a cell corner) give, with Theorem~\ref{M-thm:gridnoise}, that the jet blocks of $\tilde I^{(1/|D|)}_n$ and of the grid's
+noisy Whittle information $\tilde I^\epsilon_h$ agree to first order. For non-uniform $\rho$, (c) brackets the information between the local-density value and the value at the largest density; for a coordinate of
+the boundary order both are $\kappa_J\frac d{2\beta}\log n\{1+o(1)\}$, as in Proposition~\ref{prop:nlboundary}.
+
+\begin{lemma}[Monotonicity of the trace]\label{lem:pd-mono}
+If $\Sigma\ge\Sigma'>0$ and $B$ is symmetric, then $\tr(\Sigma^{-1}B\Sigma^{-1}B)\le\tr(\Sigma'^{-1}B\Sigma'^{-1}B)$.
+\end{lemma}
+\begin{proof}
+With $X=\Sigma'^{1/2}\Sigma^{-1}\Sigma'^{1/2}$ and $B'=\Sigma'^{-1/2}B\Sigma'^{-1/2}$, $0\le X\le I$ and $\tr(\Sigma^{-1}B\Sigma^{-1}B)=\tr(XB'XB')=\|X^{1/2}B'X^{1/2}\|_\HS^2\le\|B'\|_\HS^2$.
+\end{proof}
+
+\begin{lemma}[Weights with the local density]\label{lem:pd-weights}
+Under Assumption~\ref{ass:nlequi}, let $K_0\subset K_1^\circ$, $K_1\subset D^\circ$ compact, and $u_t(x)$ the weights of Lemma~\ref{lem:nllpr} on $K_1$, $a_t(g)=\int u_t(x)g(x)\,dx$. Then
+$\varepsilon_n=\sup_{x\in K_0}|n\rho(x)\sum_tu_t(x)\int u_t(y)\,dy-1|\to0$, and for $g,g'\in C^1_c(K_0)$,
+\begin{equation}\label{eq:pd-AA}
+\Big|\sum_ta_t(g)\overline{a_t(g')}-\int\frac{g\,\overline{g'}}{n\rho}\Big|\le\frac{\varepsilon_n}{c_\rho n}\|g\|_2\|g'\|_2+\frac{Cr_n}n\|g\|_2\|\nabla g'\|_2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $r=r_n$, $w_t=\int u_t$ and $e_0=P(0)$, the coordinate vector of the constant monomial. If $u_t(x)\ne0$ for some $x\in K_0$, then $|t-x|\le r$, and for large $n$, $B(t,r)\subset K_1$ and
+$w_t=\int_{B(t,r)}N_y^{-1}P(\frac{t-y}r)^\top G_y^{-1}e_0\,dy$. By (E1) on $K_1$ and the uniform continuity of $\rho$, $n\rho(t)|B_r|/N_y=1+o(1)$ and $G_y^{-1}=G_o^{-1}+o(1)$ uniformly for $|y-t|\le r$, and
+$|P|\le C$ on $B_1$; so, uniformly in such $t$,
+\[
+n\rho(t)w_t=\frac1{|B_r|}\int_{B(t,r)}P\Big(\frac{t-y}r\Big)^\top dy\,G_o^{-1}e_0+o(1)=\Big(\frac1{|B_1|}\int_{B_1}P\,P_0\Big)^\top G_o^{-1}e_0+o(1)=e_0^\top G_oG_o^{-1}e_0+o(1)=1+o(1),
+\]
+with $P_0\equiv1$. As $\sum_tu_t(x)=1$, $\sum_t|u_t(x)|\le C$ and $\rho(x)/\rho(t)=1+o(1)$, $n\rho(x)\sum_tu_t(x)w_t=\sum_tu_t(x)(\rho(x)/\rho(t))n\rho(t)w_t=1+o(1)$: $\varepsilon_n\to0$.
+For~\eqref{eq:pd-AA} let $\mathcal K(x,y)=\sum_tu_t(x)u_t(y)$, so $\sum_ta_t(g)\overline{a_t(g')}=\iint g(x)\mathcal K(x,y)\overline{g'(y)}\,dx\,dy$, and $|\mathcal K(x,y)|\le Cn^{-1}r^{-d}1\{|x-y|\le2r\}$ by Lemma~\ref{lem:nllpr}.
+Write $\overline{g'(y)}=\overline{g'(x)}+\{\overline{g'(y)}-\overline{g'(x)}\}$. The first part gives $\int g\overline{g'}\int\mathcal K(\cdot,y)dy$, which differs from $\int g\overline{g'}/(n\rho)$ by at most
+$\varepsilon_n\int|gg'|/(n\rho)$. For the second, $|g'(y)-g'(x)|\le2r\int_0^1|\nabla g'(x+s(y-x))|ds$, and with $z=y-x$,
+\[
+\iint|g(x)||\mathcal K(x,y)||g'(y)-g'(x)|\le\frac{Cr}{nr^d}\int_0^1\int_{|z|\le2r}\int|g(x)||\nabla g'(x+sz)|\,dx\,dz\,ds\le\frac{Cr}n\|g\|_2\|\nabla g'\|_2 .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Gram matrix of several tapers]\label{lem:pd-gram}
+Let $f$ satisfy Assumption~\ref{ass:tr-density}(i)--(ii), $\chi$ be as in Section~\ref{sec:tv-taper} (supported in the interior of $Q_L=[0,L]^d$), $\chi_i=\chi(\cdot-x_i)$, $i=1,\dots,I_0$, with the cubes
+$x_i+Q_L$ of disjoint interiors, $q_{ik}=\mathcal F(\chi_ie^{-i\langle k,\cdot\rangle})$ and $\tilde u_{ik}=q_{ik}/\|q_{ik}\|$. For $\mathcal K\subset\Lambda\cap\{|k|\ge\rho_0\}$ the Gram matrix $\tilde G$ of
+$(\tilde u_{ik})_{i\le I_0,k\in\mathcal K}$ has $\|\tilde G\|_{\mathrm{op}}\le L^d\sup\chi^2/\int\chi^2+o(1)$, $o(1)$ as $\rho_0\to\infty$ uniformly in $\mathcal K$.
+\end{lemma}
+\begin{proof}
+$|q_{ik}|=|q_k|$, so the proof of Lemma~\ref{gd-lem:taperc}(2) applies to every pair $(i,k),(j,l)$: $|\tilde G_{(ik),(jl)}|\le C_M(1+|k-l|)^{-M}$, and for $|k-l|\le R'$,
+$\tilde G_{(ik),(jl)}=\hat c_{ij}(l-k)/\hat c(0)+o(1)$ with $\hat c_{ij}(m)=\int\chi_i\chi_je^{-i\langle m,x\rangle}dx$, since $\int\mathcal F(\chi_je^{-i\langle l,\cdot\rangle})\overline{\mathcal F(\chi_ie^{-i\langle k,\cdot\rangle})}=(2\pi)^d\hat c_{ij}(l-k)$ by Parseval
+(the conventions of that lemma). Now $\hat c_{ij}=0$ for $i\ne j$, and $\hat c_{ii}(l-k)=e^{-i\langle l,x_i\rangle}\hat c(l-k)e^{i\langle k,x_i\rangle}$, so $T=(\hat c_{ij}(l-k)/\hat c(0))$ is block diagonal with blocks unitarily
+equivalent to sections of the Laurent operator of Lemma~\ref{gd-lem:taperc}(3), and $\|T\|_{\mathrm{op}}\le L^d\sup\chi^2/\int\chi^2$. The Schur test, splitting at $|k-l|=R'$ and using $|\hat c(m)|\le C_M(1+|m|)^{-M}$ ($\chi^2$ is smooth) for the far entries of $T$, gives
+$\|\tilde G-T\|_{\mathrm{op}}\le I_0\{C_L(1+R')^d\,o(1)+C_M\sum_{m\in\Lambda,|m|>R'}(1+|m|)^{-M}\}$; let $\rho_0\to\infty$, then $R'\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:density}(a)]
+Write $N=N_n$, $\|\cdot\|$ for the Hilbert--Schmidt norm, $\Sigma=\Sigma_f+\sigma_\epsilon^2I$, and $M[g]$ for the matrix $(\int e^{i\langle t_j-t_k,\omega\rangle}g\,d\omega)_{jk}$. Let $\delta\in(0,\frac14)$, $B\ge1$, and split
+$s_v=s_{\mathrm{lo}}+s_{\mathrm{hi}}$, $s_{\mathrm{lo}}=s_v1\{|\omega|\le BN\}$. By Lemma~\ref{lem:tr-rep}, $2v^\top I_nv=\|\Sigma^{-1/2}M[s_vf]\Sigma^{-1/2}\|^2$, and by the triangle inequality and
+$(x+y)^2\le(1+\delta)x^2+(1+\delta^{-1})y^2$,
+\[
+2v^\top I_nv\le(1+\delta)\tr(\Sigma^{-1}M[s_{\mathrm{lo}}f]\Sigma^{-1}M[s_{\mathrm{lo}}f])+(1+\delta^{-1})\tr(\Pi S_{\mathrm{hi}}\Pi S_{\mathrm{hi}}),\qquad S_{\mathrm{hi}}=s_{\mathrm{hi}}\oplus0 .
+\]
+\emph{High frequencies.} By Lemma~\ref{gd-lem:bessel}(b) and~\eqref{eq:tr-noisyk}, the last trace is at most $\int_{|\omega|>BN}s_v^2nf/\sigma_\epsilon^2\le Cq\sum_av_a^2\,n\int_{|\omega|>BN}w_{\gamma_a}^2(1+|\omega|)^{-2\beta}
+\le Cq\sum_av_a^2B^{d-2\gamma_a-2\beta}N^{d-2\gamma_a}$, using $nN^{-2\beta}=1$.
+
+\emph{A smaller stationary noise.} Let $\psi(u)=(1+|u|^2)^{-p}$, $p>d/2$, so that $\check\psi(x)=\int e^{i\langle x,u\rangle}\psi(u)\,du$ is a Mat\'ern covariance: positive, radially nonincreasing, integrable, with
+$\int\check\psi=(2\pi)^d\psi(0)=(2\pi)^d$. Let $A\ge B$, $\Omega=AN$, $\lambda_+=\sigma_\epsilon^2/((2\pi)^dn\varrho_+)$, $\psi_e(\omega)=(1-\delta)\lambda_+\psi(\omega/\Omega)$ and $\Sigma_e=M[\psi_e]$, so
+$(\Sigma_e)_{jk}=(1-\delta)\lambda_+\Omega^d\check\psi(\Omega(t_j-t_k))$. By hypothesis, $\sup_y\nu_n(B(y,r_n))\le(1+\delta/4)\varrho_+n|B_{r_n}|$ for large $n$, so, as in~\eqref{eq:pd-balls}, $\nu_n(B(x,r))\le(1+\delta/4)\varrho_+n|B_{r+r_n}|$ for all $x$, $r$. For every $j$, writing
+$\kappa(r)=\check\psi(\Omega re_1)$ for the radial profile ($e_1$ a unit vector) and integrating by parts in $r$,
+\[
+\sum_k\kappa(|t_j-t_k|)=\int_0^\infty\nu_n(B(t_j,r))\,d(-\kappa)(r)\le(1+\tfrac\delta4)\varrho_+n\int_0^\infty|B_{r+r_n}|\,d(-\kappa)(r)=(1+\tfrac\delta4)\varrho_+n\int_{\R^d}\kappa\big((|y|-r_n)_+\big)dy,
+\]
+and $\int\kappa((|y|-r_n)_+)dy=\Omega^{-d}\{|B_1|(\Omega r_n)^d\check\psi(0)+|S^{d-1}|\int_0^\infty(\Omega r_n+u)^{d-1}\kappa(u/\Omega)du\}=\Omega^{-d}(2\pi)^d\{1+o(1)\}$ as $\Omega r_n=AN_nr_n\to0$. By the Schur test,
+$\|\Sigma_e\|_{\mathrm{op}}\le(1-\delta)(1+\frac\delta4)\{1+o(1)\}\lambda_+\varrho_+n(2\pi)^d\le(1-\delta/2)\sigma_\epsilon^2$ for large $n$. Hence $\Sigma\ge\Sigma'=\Sigma_f+\Sigma_e+\frac\delta2\sigma_\epsilon^2I>0$, and by Lemma~\ref{lem:pd-mono}
+the first trace is at most $\tr(\Sigma'^{-1}M[s_{\mathrm{lo}}f]\Sigma'^{-1}M[s_{\mathrm{lo}}f])$.
+
+\emph{Low frequencies.} $\Sigma'$ is the covariance of a field with spectral density $F=f+\psi_e$ observed at $T_n$ with noise variance $\frac\delta2\sigma_\epsilon^2$, and $M[s_{\mathrm{lo}}f]=M[gF]$ with
+$g=s_{\mathrm{lo}}f/F$, real, even and bounded. By Lemma~\ref{lem:tr-rep}(a) in this representation and Lemma~\ref{gd-lem:bessel}(b), the trace is at most $\int g^2k'F\,d\omega$, $k'$ the noisy Christoffel function of
+$(F,\frac\delta2\sigma_\epsilon^2)$, and $k'\le k_F$ by~\eqref{eq:tr-noisyk}. $F$ satisfies the ratio bound of Lemma~\ref{gd-lem:christ} with $M_F=\max\{M_f,2p\}$ and $C_F=\max\{C_f,2^p\}$, independent of $n$
+(Peetre's inequality, $\Omega\ge1$, and $F(\omega)/F(\eta)\le\max\{f(\omega)/f(\eta),\psi_e(\omega)/\psi_e(\eta)\}$); and $\psi_e(\omega)/\psi_e(\omega-\zeta)\le e^{pR/\Omega}$ for $|\zeta|\le R$, as $|\nabla\log\psi|\le p$. So, with $\varepsilon>0$
+and $R,\eta$ from Lemma~\ref{gd-lem:christ}(2), there is $\rho_1$ with $\kappa_R\le1+\eta$ on $\{|\omega|\ge\rho_1\}$ for large $n$ (Assumption~\ref{ass:tr-density}(ii) for $f$), and $k_FF\le(1+\varepsilon)|D|(2\pi)^{-d}$ there,
+$k_FF\le C_0$ everywhere. On $|\omega|\le BN$, $\psi_e\ge(1-\delta)(1+B^2/A^2)^{-p}\lambda_+\ge(1-2\delta)\lambda_+$ for $A$ large, so $f/F\le(1-2\delta)^{-1}\varphi_{\varrho_+}$. Therefore
+\[
+\tr(\Sigma'^{-1}M[s_{\mathrm{lo}}f]\Sigma'^{-1}M[s_{\mathrm{lo}}f])\le C_0\int_{|\omega|<\rho_1}s_v^2+\frac{1+\varepsilon}{(1-2\delta)^2}\frac{|D|}{(2\pi)^d}\int s_v^2\varphi_{\varrho_+}^2
+\le C_{\rho_1}|v|^2+\frac{2(1+\varepsilon)}{(1-2\delta)^2}v^\top \tilde I^{(\varrho_+)}_nv .
+\]
+\emph{Conclusion.} $\varphi_{\varrho_+}\ge\frac12$ on $\{|\omega|\le c_0N\}$, so by Assumption~\ref{ass:nlnondeg} $v^\top \tilde I^{(\varrho_+)}_nv\ge c\int_{1\le|\omega|\le c_0N}s_v^2\ge c\sum_av_a^2b_a(N)^2$, and $b_a(N)^2\ge cN^{d-2\gamma_a}$ for
+$\gamma_a<d/2$, $\asymp\log N\to\infty$ for $\gamma_a=d/2$. Thus $|v|^2=o(v^\top \tilde I^{(\varrho_+)}_nv)$, and the high-frequency term is at most $C(B^{d-2\beta}+o(1))v^\top \tilde I^{(\varrho_+)}_nv$. Given $\theta$, choose $\delta$
+and $\varepsilon$ small, then $B$ with $(1+\delta^{-1})CB^{d-2\beta}$ small, then $A$; then $n$ large.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:density}(b)]
+Write $N=N_n$, $B_K(v)=\sum_av_a^2b_a(K)^2$, and $\tilde I_v=v^\top \tilde I^\rho_nv$. As in~(a), $\tilde I_v\ge cB_N(v)$, $|v|^2=o(B_N(v))$, and $B_{MN}(v)\le C_MB_N(v)$.
+
+\emph{Reduction to cubes and a frequency band.} Fix $\eta\in(0,\frac14)$. Choose $M\ge1$ so that the part of $\tilde I_v$ over $\{|\omega|>MN\}$ is at most $\eta \tilde I_v$ for large $n$, uniformly in $v$ (as $\varphi_{\rho(x)}\le\varphi_{\rho_+}\le C(N/|\omega|)^{2\beta}$, it is
+at most $C\sum_av_a^2M^{d-2\gamma_a-4\beta}N^{d-2\gamma_a}$). Choose compacts $K_0\subset K_1^\circ$, $K_1\subset D^\circ$, and $L>0$ such that the closed cubes $Q_i=x_i+Q_L$, $i\le I_0$, of the grid $L\Z^d$ contained
+in $K_0$ satisfy $|D\setminus\bigcup_iQ_i|\le\eta c_\rho^2|D|/(2\rho_+^2)$ (possible as $|\partial D|=0$) and $\rho_{i+}/\rho_{i-}\le1+\eta$, $\rho_{i\pm}=\max,\min_{Q_i}\rho$. Since
+$\varphi_{\lambda\varrho}\ge\lambda\varphi_\varrho$ for $\lambda\le1$, $\varphi_{\rho(x)}\le(\rho_+/c_\rho)\varphi_{\rho(y)}$ for all $x,y$; hence the part of $\tilde I_v$ over $D\setminus\bigcup Q_i$ is at most $\eta \tilde I_v$, and with the bands $|\omega|<\rho_0$
+(at most $C\rho_0^d|v|^2$) and $|\omega|>MN$,
+\begin{equation}\label{eq:pd-red}
+\frac1{2(2\pi)^d}\sum_iL^d\int_{\rho_0\le|\omega|\le MN}s_v^2\varphi_{\rho_{i-}}^2\ge(1+\eta)^{-2}\{1-2\eta-o(1)\}\tilde I_v ,
+\end{equation}
+using $\varphi_{\rho_{i-}}\ge(\rho_{i-}/\rho(x))\varphi_{\rho(x)}$ on $Q_i$. Take $\chi\in C_c^\infty((0,L)^d)$, $0\le\chi\le1$, with $\int\chi^2\ge(1-\eta)L^d$, and $\chi_i=\chi(\cdot-x_i)$.
+
+\emph{Test vectors.} Use the weights of Lemma~\ref{lem:nllpr} on $K_1$ (Assumption~\ref{ass:nlregular} holds there) with $h=r_n$, $\kappa=C/n$, and Construction~2 for each $\chi_i$: $g_{ik}=\chi_ie^{-i\langle k,\cdot\rangle}$,
+$P_{ik}=P(g_{ik})=(p_{ik},\sigma_\epsilon a(g_{ik}))$, $q_{ik}=\mathcal Fg_{ik}$, $U_{ik}=P_{ik}/\|P_{ik}\|$, $u_{ik}=p_{ik}/\|p_{ik}\|$, $r_{ik}=\|p_{ik}\|^2/\|P_{ik}\|^2$, for $i\le I_0$ and
+$k\in\mathcal K=\Lambda\cap\{\rho_0\le|k|\le MN\}$, $\rho_0\ge\max\{2R,2r_L,1\}$. In this proof $o(1)$ denotes a quantity with $\lim_{\rho_0\to\infty}\limsup_n\sup_{i,k}|\cdot|=0$. As $MN\le r_n^{-1+a}$ for large $n$
+(as in the remark after Lemma~\ref{lem:nliid}: $(1-a)/d>1/(2\beta)$ and $r_n\le n^{-1/d+o(1)}$), with $\lambda=\log(1/r_n)$, Lemma~\ref{gd-lem:close} gives $\epsilon_n\to0$ with $\|p_{ik}-q_{ik}\|\le\epsilon_n\|q_{ik}\|$, $\|\sum_kc_k(p_{ik}-q_{ik})/\|q_{ik}\|\|\le\epsilon_n|c|$ for each $i$, and its part~(a);
+Lemma~\ref{gd-lem:taperc}(1) gives $\|q_{ik}\|^2=(2\pi)^d\|\chi\|_2^2f(k)\{1+o(1)\}$. By Lemma~\ref{lem:pd-weights}, \eqref{eq:pd-AA}, with $\|\nabla g_{ik}\|_2\le C(1+|k|)\le CMN$ and $r_nMN\to0$, the noise part
+$\nu_{ik}=\sigma_\epsilon^2|a(g_{ik})|^2$ satisfies $\sigma_\epsilon^2\|\chi\|_2^2/(n\rho_{i+})-o_n(1/n)\le\nu_{ik}\le\sigma_\epsilon^2\|\chi\|_2^2/(n\rho_{i-})+o_n(1/n)$. Hence, as $x/(x+y)$ increases in $x$ and decreases in $y$,
+\begin{equation}\label{eq:pd-r}
+\|P_{ik}\|^2\ge\{1-o(1)\}\|\chi\|_2^2\Big\{(2\pi)^df(k)+\frac{\sigma_\epsilon^2}{n\rho_{i+}}\Big\},\qquad r_{ik}\ge\{1-o(1)\}\varphi_{\rho_{i-}}(k).
+\end{equation}
+
+\emph{Gram matrix.} Let $\Gamma=L^d\sup\chi^2/\int\chi^2$. For $c\in\ell^2$ let $H=\sum_{i,k}c_{ik}g_{ik}/\|P_{ik}\|=\sum_iH_i$ and $c'_{ik}=c_{ik}\|q_{ik}\|/\|P_{ik}\|$. Then
+$c^*G_Uc=\|\mathcal MH\|^2+\sigma_\epsilon^2|a(H)|^2$. First, $\|\mathcal MH\|\le\|\mathcal FH\|+\sum_i\|\mathcal MH_i-\mathcal FH_i\|\le\{(\Gamma+o(1))^{1/2}+\epsilon_nI_0^{1/2}\}|c'|$ by Lemma~\ref{lem:pd-gram}. Second, the
+$H_i$ have disjoint supports and, by orthogonality on $x_i+Q_L$, $\|H_i\|_2^2\le\Gamma\|\chi\|_2^2\sum_k|c_{ik}|^2/\|P_{ik}\|^2$ and $\|\nabla H_i\|_2^2\le C(MN)^2\sum_k|c_{ik}|^2/\|P_{ik}\|^2$, so
+by~\eqref{eq:pd-AA}, $\sigma_\epsilon^2|a(H)|^2\le\Gamma\|\chi\|_2^2\sum_{i,k}|c_{ik}|^2\{\sigma_\epsilon^2/(n\rho_{i-})+o_n(1/n)\}/\|P_{ik}\|^2$. Adding, with $\|q_{ik}\|^2$ as above and~\eqref{eq:pd-r},
+\[
+c^*G_Uc\le\Gamma\{1+o(1)\}\sum_{i,k}|c_{ik}|^2\frac{(2\pi)^df(k)+\sigma_\epsilon^2/(n\rho_{i-})}{(2\pi)^df(k)+\sigma_\epsilon^2/(n\rho_{i+})}\le\Gamma(1+\eta)\{1+o(1)\}|c|^2 .
+\]
+
+\emph{Diagonal.} With $S=s_v\oplus0$, $\langle SU_{ik},U_{ik}\rangle=r_{ik}\sigma_{ik}$, $\sigma_{ik}=\langle s_vu_{ik},u_{ik}\rangle$, and $0<r_{ik}\le1$. Parts (a)--(b) of Lemma~\ref{lem:tv-sum}, which do not use the bound
+$\varepsilon_W$ of Lemma~\ref{lem:tv-generic}(1), apply to $(u_{ik})_k$ with model $(\tilde u_{ik})_k$ for each $i$ (Lemma~\ref{lem:tv-close}(a); $|q_{ik}|=|q_k|$, so the constants do not depend on $i$), with the
+power envelope system $m=C\sum_a|v_a|w_{\gamma_a}$, $o=mw_1$ of Assumption~\ref{ass:nlnondeg}: $\varpi\sum_k(\sigma_{ik}-s_v(k))^2\le E_{\mathrm{diag}}\le C_{M,\chi}(\tau_R^2+\epsilon_n^2+o(1))B_N(v)+CR^2|v|^2$.
+For $\omega$ in the cell of $k$, $|\log\varphi_\varrho(\omega)-\log\varphi_\varrho(k)|\le Cr_L/\rho_0$, as $|\nabla\log\varphi_\varrho|\le|\nabla\log f|\le C(1+|\omega|)^{-1}$; with the proof of Lemma~\ref{lem:tv-sum}(c),
+$\varpi\sum_k\varphi_{\rho_{i-}}(k)^2s_v(k)^2\ge(1-Cr_L/\rho_0)\int_{\rho_0\le|\omega|\le MN}\varphi_{\rho_{i-}}^2s_v^2-E_{\mathrm{lat}}$, $E_{\mathrm{lat}}=o(B_N(v))+C_{\rho_0}|v|^2$.
+
+\emph{Conclusion.} By Lemma~\ref{lem:lower}, $2v^\top I_nv\ge\|G_U\|_{\mathrm{op}}^{-1}\sum_{i,k}r_{ik}^2\sigma_{ik}^2$. By $(x+y)^2\ge(1-\eta)x^2-\eta^{-1}y^2$ with $x=s_v(k)$, then~\eqref{eq:pd-r} on the first term and $r_{ik}\le1$ on the second,
+$\varpi\sum_{i,k}r_{ik}^2\sigma_{ik}^2\ge Y:=\sum_i\{(1-o(1))(1-\eta)\varpi\sum_k\varphi_{\rho_{i-}}(k)^2s_v(k)^2-\eta^{-1}E_{\mathrm{diag}}\}$. The left side is nonnegative and
+$\|G_U\|_{\mathrm{op}}\le\Gamma(1+\eta)\{1+o(1)\}$, so, whether $Y\ge0$ or $Y<0$,
+\[
+v^\top I_nv\ge\frac{1}{2\Gamma(1+\eta)\{1+o(1)\}\varpi}\sum_i\Big\{(1-o(1))(1-\eta)\varpi\sum_k\varphi_{\rho_{i-}}(k)^2s_v(k)^2-\eta^{-1}E_{\mathrm{diag}}\Big\},
+\]
+and $(1-\eta)L^d/(2\pi)^d\le(\Gamma\varpi)^{-1}=\int\chi^2/((2\pi)^d\sup\chi^2)\le L^d/(2\pi)^d$ (the upper bound for the error terms, the lower for the main term). With the diagonal bounds and~\eqref{eq:pd-red}, $v^\top I_nv\ge(1-\eta)^2(1+\eta)^{-3}\{1-2\eta-o(1)\}\tilde I_v-I_0\eta^{-1}C_{M,\chi}(\tau_R^2+o(1))\tilde I_v-o(\tilde I_v)$,
+uniformly in $v$. Given $\theta$, choose $\eta$, then $M$, $K_0$, $K_1$, $L$, $\chi$, then $R$ with $I_0\eta^{-1}C_{M,\chi}\tau_R^2$ small, then $\rho_0$, then $n$ large.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:density}(c)]
+Under Assumption~\ref{ass:nlequi}, (E2) and $N_nr_n\to0$ give the hypotheses of (a) with $\varrho_+=\rho_+$; with (b) this is the two-sided bound. If $\rho\equiv1/|D|$, $\tilde I^{(\rho_+)}_n=\tilde I^\rho_n$, so
+$|v^\top(I_n-\tilde I^\rho_n)v|\le\theta v^\top \tilde I^\rho_nv$ on the jet block for large $n$. With $\Delta$ the jet block of $\Delta_n$ and $X=\Delta \tilde I^\rho_n\Delta$, $X_{aa}\le(1-\theta)^{-1}$, so
+$\|\Delta(I_n-\tilde I^\rho_n)\Delta\|_{\mathrm{op}}\le\theta\|X\|_{\mathrm{op}}\le\theta\tr X\le2q\theta$. The jet block of $I_n$ therefore has the order of Assumption~\ref{ass:infoeps} (as $\tilde I^\rho_{n,aa}\asymp\int_{|\omega|\le N_n}w_{\gamma_a}^2$ by
+the proof of (a)), and Proposition~\ref{prop:nlnoise} gives $\Delta_{n,\epsilon\epsilon}^2I_{n,\epsilon\epsilon}=1$ with $I_{n,\epsilon\epsilon}=\frac n{2\sigma_\epsilon^4}\{1+o(1)\}$ and $\Delta_{n,aa}\Delta_{n,\epsilon\epsilon}I_{n,a\epsilon}\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:density}(d)]
+\emph{Jittered grids.} Let $n$ be the number of cells $C_j=h(j+[0,1)^d)\subset D$; as $D$ is bounded with $|\partial D|=0$, $nh^d\to|D|$. Let $r=h\log(1/h)$, so $r/h\to\infty$, $r\le n^{-1/d+o(1)}$ and
+$nr^d\to\infty$. A ball $B(x,r)$ meets at most $|B_{r+\sqrt dh}|/h^d$ cells, so $N_x\le|B_r|h^{-d}\{1+o(1)\}$ uniformly in $x\in\R^d$, which is (E2) with $\rho_+=1/|D|$. If $x\in K$, $K\subset D^\circ$ compact, and $n$
+is large, every cell meeting $B(x,r-\sqrt dh)$ lies in $B(x,r)\cap D$, so $N_x\ge|B_{r-2\sqrt dh}|h^{-d}$; hence $N_x/(n|B_r|/|D|)\to1$ uniformly on $K$. For $G_x$: the cells inside $B(x,r)$ contribute
+$h^{-d}\int_{\bigcup C_j}P(\frac{y-x}r)P(\frac{y-x}r)^\top dy+O(h/r)N_x$, as $P$ is Lipschitz on $B_2$ and each cell has diameter $\sqrt dh$, and the $O((r/h)^{d-1})$ cells meeting $\partial B(x,r)$ contribute
+$O((r/h)^{d-1})=O(h/r)N_x$; so $\|G_x-G_o\|\le C(h/r)+C|1-N_xh^d/|B_r||\to0$ uniformly on $K$.
+
+\emph{Independent points.} Let $r=r_n=(\log^2n/n)^{1/d}$, $\mu=n|B_r|=|B_1|\log^2n$, $\varepsilon\in(0,\frac12)$, and $Z_n$ the points of $(\varepsilon r/\sqrt d)\Z^d$ within distance $1$ of $D$, $\#Z_n\le n^C$. We
+use the Chernoff bounds $\Pr(X\ge(1+\varepsilon)\mu')\le e^{-\varepsilon^2\mu'/3}$ for $X$ binomial with mean at most $\mu'$ and $\Pr(X\le(1-\varepsilon)\E X)\le e^{-\varepsilon^2\E X/2}$, and Bernstein's inequality for sums of
+$n$ independent terms bounded by $C$ with variance at most $C\mu'$: $\Pr(|X-\E X|\ge\varepsilon\mu')\le2e^{-c\varepsilon^2\mu'}$. Each failure probability below is at most $n^Ce^{-c\varepsilon^2\log^2n}$, summable in
+$n$, so by the Borel--Cantelli lemma the bounds hold for all large $n$ almost surely, simultaneously for all rational $\varepsilon$.
+(E2): every $B(x,r)$ meeting $T_n$ has $x$ within $r$ of $D$, and lies in $B(z,(1+\varepsilon)r)$ for some $z\in Z_n$, whose count has mean at most $\rho_+(1+\varepsilon)^d\mu$; so
+$\sup_xN_x\le(1+\varepsilon)^{d+1}\rho_+\mu$.
+(E1): let $K\subset D^\circ$ be compact, $x\in K$, $z\in Z_n$ with $|x-z|\le\varepsilon r$; then $B(z,(1-\varepsilon)r)\subset B(x,r)\subset B(z,(1+\varepsilon)r)\subset D$ for large $n$, and by uniform continuity the
+counts of $B(z,(1\pm\varepsilon)r)$ have means $\rho(z)(1\pm\varepsilon)^d\mu\{1+o(1)\}$, uniformly. The two Chernoff bounds give
+$(1-\varepsilon)^{d+1}\{1-o(1)\}\le N_x/(\rho(x)\mu)\le(1+\varepsilon)^{d+1}\{1+o(1)\}$. For the moments let $H_y=\sum_{t\in B(y,r)}P(\frac{t-y}r)P(\frac{t-y}r)^\top$. Each entry of $H_z$ is a sum of $n$ independent terms
+bounded by $C$, with mean $n\int_{B(z,r)}PP^\top(\frac{y-z}r)\rho(y)dy=\rho(z)\mu\{G_o+o(1)\}$ and variance at most $C\mu$, so Bernstein gives $\|H_z-\rho(z)\mu G_o\|\le C\varepsilon\mu+o(\mu)$. Locations in both
+balls change their term by at most $C\varepsilon$ ($P$ Lipschitz on $B_2$, $|\frac{t-x}r-\frac{t-z}r|\le\varepsilon$); the others lie in $B(z,(1+\varepsilon)r)\setminus B(z,(1-\varepsilon)r)$, whose count is at most
+$C\varepsilon\mu$ by the Chernoff bounds; so $\|H_x-H_z\|\le C\varepsilon\mu$. With the count bound, $\|G_x-G_o\|=\|H_x/N_x-G_o\|\le C\varepsilon+o(1)$ uniformly on $K$. Let $\varepsilon\downarrow0$ along the rationals.
+Finally $r_n\le n^{-1/d+o(1)}$ and $nr_n^d=\log^2n\to\infty$.
+\end{proof}
+
+\subsection{Second-order accuracy in the boundary coordinate}\label{sec:pb-second}
+On grids $I_{h,JJ}=\tilde I_{h,JJ}\{1+o(1)\}$ for a boundary coordinate (Theorem~\ref{thm:info}), the difference is bounded above (Proposition~\ref{prop:secondorder}, a taper adapted to the frequency in Lemma~\ref{gd-lem:christ}) and converges to a limit determined by the continuous domain (Proposition~\ref{prop:secondlimit}).
+
+\begin{proposition}[Second-order upper bound]\label{prop:secondorder}
+Let Assumptions~\ref{ass:A}--\ref{ass:B} hold, let $D$ have a Lipschitz boundary, and let $\theta_J$ have order $d/2$. Then $I_{h,JJ}\le \tilde I_{h,JJ}+O(1)$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:trace}, $2I_{h,JJ}\le\int_{C_h}s_J^2\Pi(\omega,\omega)\,d\omega$, and $\Pi(\omega,\omega)=k_F(-\omega)F(-\omega)$ in case~(b) of Lemma~\ref{gd-lem:christ} with $F=f_{\theta,h}$, $M_F=2\beta$
+(Lemma~\ref{lem:fold}(1)). The proof of Lemma~\ref{gd-lem:christ} gives, for every $\psi\in C_c^\infty$ with $0\le\psi\le1$, $\psi=1$ on $\bar D$, and $R<\pi/h$,
+$\Pi(\omega,\omega)\le(2\pi)^{-d}\{\|\psi\|_2\kappa_R(\omega)^{1/2}+C_1\tau_R(\psi)\}^2$ with $\tau_R(\psi)^2=\int_{|\zeta|>R}|\check\psi|^2(1+|\zeta|)^{2\beta+d+1}$, and $\kappa_R(\omega)\le\exp(CR/|\omega|)$ for $\omega\in C_h$,
+$|\omega|\ge2R$ (proof of Lemma~\ref{lem:christoffel}). Take $\psi_w=1_{D_w}*\varphi_w$, $D_w$ the $w$-neighbourhood of $D$ and $\varphi_w=w^{-d}\varphi(\cdot/w)$ a mollifier supported in $B(0,w)$: then
+$0\le\psi_w\le1$, $\psi_w=1$ on $\bar D$, $\|\psi_w\|_2^2\le|D_{2w}|\le|D|+Cw$ (Lipschitz boundary), and $|\check\psi_w(\xi)|\le C_K(1+w|\xi|)^{-K}$ for every $K$. With $w=|\omega|^{-1/4}$ and $R=|\omega|^{1/2}$,
+$\tau_R(\psi_w)^2\le C_Kw^{-(2\beta+2d+1)}(wR)^{-2K+2\beta+2d+1}=O(|\omega|^{-1})$ for $K$ large, and $\kappa_R\le1+C|\omega|^{-1/2}$. Hence $\Pi(\omega,\omega)\le|D|(2\pi)^{-d}\{1+C|\omega|^{-1/4}\}$ for
+$\omega\in C_h$, $|\omega|\ge\rho_0$ ($R<\pi/h$ on $C_h$ for small $h$), and $\Pi(\omega,\omega)\le C_0$ everywhere. Since $s_J^2\le Cm_{d/2}^2$ (Lemma~\ref{lem:fold}(3)),
+$\int_{C_h}s_J^2\Pi(\omega,\omega)\le\frac{|D|}{(2\pi)^d}\int_{C_h}s_J^2+C\int_{|\omega|\ge\rho_0}|\omega|^{-d-1/4}+C\rho_0^d=2\tilde I_{h,JJ}+O(1)$.
+\end{proof}
+
+\begin{proposition}[Second-order limit]\label{prop:secondlimit}\label{conj:secondorder}
+Under the assumptions of Proposition~\ref{prop:secondorder}, let $f=f_\theta$, $s=\partial_J\log f$, $c_D=|D|(2\pi)^{-d}$, $e_t(\omega)=e^{-i\langle t,\omega\rangle}$ (the sign convention of
+$\hat a$ in \eqref{eq:form}), $H_D$ the closed span of $\{e_t:t\in D\}$ in $L^2(\R^d,f\,d\omega)$, $K_D$ its reproducing kernel, and $\Pi_D(\omega,\eta)=f(\omega)^{1/2}f(\eta)^{1/2}K_D(\omega,\eta)$.
+Then $|\Pi_D(\omega,\omega)-c_D|\le C|\omega|^{-1/4}$ for $|\omega|\ge\rho_0$, and, as $h\to0$ along any sequence,
+\[
+I_{h,JJ}-\tilde I_{h,JJ}\to L_D:=\tfrac12\int_{\R^d}s^2(\omega)\{\Pi_D(\omega,\omega)-c_D\}\,d\omega-\tfrac14\iint_{\R^{2d}}\{s(\omega)-s(\eta)\}^2|\Pi_D(\omega,\eta)|^2\,d\omega\,d\eta ,
+\]
+both integrals being finite.
+\end{proposition}
+\begin{proof}
+Write $\Pi_h$ for $\Pi$ on $G_h$, $F=f_h$, $s_h=(\partial_Jf)_h/f_h$, $\delta_h(\omega,\eta)=\dist(\omega-\eta,\Lambda_h^*)$, and extend $s_h$, $\Pi_h$ by $0$ outside $C_h$, resp.\ $C_h\times C_h$.
+
+\emph{Step 0 (decomposition).} If $(\phi_i)$ is an orthonormal basis of $V$, then $\Pi_h(\omega,\eta)=\sum_i\phi_i(\omega)\overline{\phi_i(\eta)}$, $\int_{C_h}|\Pi_h(\omega,\eta)|^2d\eta=\Pi_h(\omega,\omega)$, and
+$\tr(S\Pi S\Pi)=\sum_{i,j}|\langle S\phi_i,\phi_j\rangle|^2=\iint s_h(\omega)s_h(\eta)|\Pi_h(\omega,\eta)|^2$. With $2ab=a^2+b^2-(a-b)^2$, Lemma~\ref{lem:trace} and $2\tilde I_{h,JJ}=c_D\int_{C_h}s_h^2$,
+\begin{equation}\label{eq:sl-dec}
+2(I_{h,JJ}-\tilde I_{h,JJ})=A_h-B_h,\quad A_h=\int_{C_h}s_h^2\{\Pi_h(\omega,\omega)-c_D\},\quad B_h=\tfrac12\iint_{C_h^2}\{s_h(\omega)-s_h(\eta)\}^2|\Pi_h(\omega,\eta)|^2 .
+\end{equation}
+Let $A_D$, $B_D$ be the same integrals over $\R^d$ with $s,\Pi_D$; then $L_D=\frac12(A_D-B_D)$, and it suffices to show $A_h\to A_D$ and $B_h\to B_D$, both finite.
+
+\emph{Step 1 (pointwise limits).} By Lemma~\ref{gd-lem:christ}(1), case (a) with $F=f$, $|p(\omega)|^2\le C_0\|p\|^2/f(\omega)$ for $p$ in the span of $\{e_t:t\in D\}$, so evaluation extends
+continuously to $H_D$, a reproducing kernel space of continuous functions with kernel $K_D$. Let $V_h^{\rm u}=\mathrm{span}\{e_t:t\in G_h\}\subset H_D$ with orthogonal projection $P_h$ in $L^2(f)$,
+and $P_D$ the projection onto $H_D$. For periodic $p,q$, $\int_{C_h}Fp\bar q=\int_{\R^d}fp\bar q$, so $p\mapsto F^{1/2}p$ maps $V_h^{\rm u}$ isometrically onto $V$, and $\Pi_h(\omega,\eta)=F(\omega)^{1/2}F(\eta)^{1/2}K_h(\omega,\eta)$
+with $K_h$ the reproducing kernel of $V_h^{\rm u}$; thus $K_h(\cdot,\eta)=P_hK_D(\cdot,\eta)$. Since $t\mapsto e_t$ is continuous in $L^2(f)$, $H_D$ is also the closed span over the interior of $D$, and for $t$ in the interior there are $t_h\in G_h$ with $|t-t_h|\le\sqrt dh$ for small $h$ and $\|e_t-e_{t_h}\|^2=\int|e^{i\langle t-t_h,\omega\rangle}-1|^2f\to0$;
+hence $P_h\to P_D$ strongly ($P_h\le P_D$ and $\|(1-P_h)x\|\le\|x-y\|+\|(1-P_h)y\|$), and $K_h(\omega,\eta)=\langle P_hK_D(\cdot,\eta),P_hK_D(\cdot,\omega)\rangle\to K_D(\omega,\eta)$.
+Also $f_h\to f$ and $(\partial_Jf)_h\to\partial_Jf$ pointwise (aliased terms $O(h^{2\beta})$ for fixed $\omega$), so $s_h\to s$ and $\Pi_h\to\Pi_D$ pointwise. Finally
+$\int_{C_h}|\Pi_h(\omega,\eta)|^2d\omega=\Pi_h(\eta,\eta)\to\Pi_D(\eta,\eta)=f(\eta)\|K_D(\cdot,\eta)\|^2=\int|\Pi_D(\omega,\eta)|^2d\omega$, which with pointwise convergence gives
+$\Pi_h(\cdot,\eta)\to\Pi_D(\cdot,\eta)$ in $L^2(\R^d)$ for each $\eta$.
+
+\emph{Step 2 (two-sided Christoffel bound and localisation).} Let $\omega\in C_h$, $|\omega|\ge\rho_0$, $w=|\omega|^{-1/4}$, $R=|\omega|^{1/2}$, $D^{-r}=\{x:\dist(x,D^c)>r\}$, and $\psi=1_{D^{-2w}}*\varphi_w$ with $\varphi_w$ supported in $B(0,w/2)$, so
+$\psi$ is smooth, supported in $D$, $0\le\psi\le1$, $\psi=1$ on $D^{-3w}$, $|\hat\psi(\xi)|\le C_K(1+w|\xi|)^{-K}$. Let $a_t=h^d\psi(t)\overline{e_t(\omega)}$, $p=\hat a$, $u=F^{1/2}p\in V$. By Poisson summation,
+$p(\omega+\zeta)=\sum_q\hat\psi(\zeta+2\pi q/h)$, so for $\zeta$ in the centred cell and $w\ge h$, $|p(\omega+\zeta)|\le C_K(1+w|\zeta|)^{-K}$, and $p(\omega)=h^d\sum\psi(t)\ge\int\psi-C(h/w)^K\ge|D|-Cw$
+(Lipschitz boundary). By Lemma~\ref{lem:fold}(1), $F(\omega+\zeta)\le C(1+|\zeta|)^{2\beta}F(\omega)$, and $F(\omega+\zeta)\le e^{CR/|\omega|}F(\omega)$ for $|\zeta|\le R$ (proof of Lemma~\ref{lem:christoffel}); hence,
+with $m=2K-2\beta-d$ and $K$ so large that $m\ge2\beta+d+2$ (and $|\omega|\ge4$, $w\ge h$, which hold on $C_h$ for $|\omega|\ge\rho_0$ and small $h$), $\int_{\delta_h(\cdot,\omega)>t}F|p|^2\le C_KF(\omega)w^{-2\beta-d}(1+wt)^{-m}$ and $\int_{C_h}F|p|^2\le F(\omega)(2\pi)^dh^d\sum\psi^2(1+C|\omega|^{-1/2})$ for $K$ large.
+Using $\psi^2\le\psi$ and \eqref{eq:christoffel}, $\Pi_h(\omega,\omega)\ge|u(\omega)|^2/\|u\|^2\ge(2\pi)^{-d}h^d\sum\psi(1-C|\omega|^{-1/2})\ge c_D-C|\omega|^{-1/4}$; with the proof of Proposition~\ref{prop:secondorder},
+$|\Pi_h(\omega,\omega)-c_D|\le C|\omega|^{-1/4}$, with $C$ uniform in $h\le h_0$; letting $h\to0$ for fixed $\omega$ and using Step~1 gives the same bound for $\Pi_D$. Let $\hat u=u/\|u\|$ and $\hat k=\Pi_h(\cdot,\omega)/\Pi_h(\omega,\omega)^{1/2}$ (phase with $\langle\hat u,\hat k\rangle\ge0$). Then
+$\langle\hat u,\hat k\rangle^2=|\hat u(\omega)|^2/\Pi_h(\omega,\omega)\ge1-C|\omega|^{-1/4}$, so $\|\hat k-\hat u\|^2\le C|\omega|^{-1/4}$, and since $\|u\|^2\ge cF(\omega)$,
+\begin{equation}\label{eq:sl-loc}
+\nu_\omega(t):=\int_{\delta_h(\eta,\omega)>t}|\Pi_h(\omega,\eta)|^2d\eta\le C|\omega|^{-1/4}+C\min\{1,w^{-2\beta-d}(1+wt)^{-m}\}\qquad(\omega\in C_h,\ |\omega|\ge\rho_0,\ h\le h_0).
+\end{equation}
+With $m\ge2\beta+d$ and $x=wt$: $\int_0^{|\omega|/2}2t\,\nu_\omega(t)\,dt\le C|\omega|^{7/4}$ and $\nu_\omega(|\omega|/3)\le C|\omega|^{-1/4}$.
+
+\emph{Step 3 ($A_h$).} By Lemma~\ref{lem:fold}(3), $s_h^2\le C(1+|\omega|)^{-d}$ on $C_h$; by Step 2, $|s_h^2(\Pi_h-c_D)|\le C(1+|\omega|)^{-d-1/4}$, integrable. Dominated convergence and Step 1 give $A_h\to A_D$, finite.
+
+\emph{Step 4 ($B_h$).} Let $b_h$ be the integrand of $B_h$, $T_h(\rho)=\int_{|\omega|>\rho}\int b_h$, $Q_\rho=\{|\omega|,|\eta|\le\rho\}$. By symmetry $\iint_{Q_\rho^c}b_h\le2T_h(\rho)$; on $Q_\rho$, $b_h\le CC_0^2$ and
+$b_h\to b_D$ pointwise, so $\iint_{Q_\rho}b_h\to\iint_{Q_\rho}b_D$. It remains to show $\lim_\rho\limsup_hT_h(\rho)=0$ (then $B_h\to B_D<\infty$, with $B_D\le\liminf B_h$ by Fatou). Let $\rho\ge\rho_0$, $\omega\in C_h$, $|\omega|>\rho$.
+(i) If $\delta_h(\eta,\omega)\le|\omega|/2$, the segment from $\omega$ stays at distance $\ge|\omega|/2$ from $\Lambda_h^*$, and $|\nabla s_h|\le Cm_{d/2}m_1$ gives $b_h\le C|\omega|^{-d-2}\delta_h^2|\Pi_h|^2$; by the layer-cake formula and
+\eqref{eq:sl-loc} the $\eta$-integral is $\le C|\omega|^{-d-2}\int_0^{|\omega|/2}2t\nu_\omega(t)dt\le C|\omega|^{-d-1/4}$.
+(ii) If $\delta_h(\eta,\omega)>|\omega|/2$, $b_h\le s_h(\omega)^2|\Pi_h|^2+s_h(\eta)^2|\Pi_h|^2$. The first term gives $\le C|\omega|^{-d}\nu_\omega(|\omega|/2)\le C|\omega|^{-d-1/4}$. For the second, $|\eta|<3\delta_h$, $\delta_h>\rho/2$;
+integrating first in $\omega$ and using $|\Pi_h(\omega,\eta)|=|\Pi_h(\eta,\omega)|$, its total is at most $\int_{|\eta|>M}C|\eta|^{-d}\nu_\eta(|\eta|/3)d\eta+C\int_{|\eta|\le M}\int_{|\omega-\eta|>\rho/2}|\Pi_h(\omega,\eta)|^2d\omega\,d\eta$
+for any $M\ge\rho_0$. The first integral is $\le CM^{-1/4}$; the inner integral of the second is $\le C_0$ and, by the $L^2$ convergence of Step 1, has $\limsup_h$ equal to $\int_{|\omega-\eta|>\rho/2}|\Pi_D(\omega,\eta)|^2d\omega\to0$ as $\rho\to\infty$.
+Hence $\limsup_hT_h(\rho)\le C\rho^{-1/4}+CM^{-1/4}+o_\rho(1)$; let $\rho\to\infty$, then $M\to\infty$. By \eqref{eq:sl-dec}, $I_{h,JJ}-\tilde I_{h,JJ}\to L_D$.
+\end{proof}
+
+\noindent The proof uses a taper whose transition width shrinks with the frequency for the lower Christoffel bound, and the localisation of the reproducing kernel for the commutator term $B_h$. Numerically ($d=1$, $f=(1+\omega^2)^{-1}+\mu_1(1+\omega^2)^{-5/4}$, $n=250$--$4000$) the difference is $0.089$--$0.091$ at
+$\mu_1=1$ and $0.278$--$0.282$ at $\mu_1=0$, (Sections~\ref{sec:numerics:known}, \ref{sec:numerics:nugget}), consistent with the limit $L_D$; with noise $\sigma_\epsilon^2=0.1$ it is $0.27$--$0.28$, numerically close to $L_D$, although the proposition does not cover that case; $\tilde I_h$ understates the information by a roughly constant amount, which matters as $\tilde I_{h,JJ}$ grows only logarithmically.
+
+\subsection{Unknown smoothness with measurement error}\label{sec:nuggetbeta}
+This subsection proves Theorem~\ref{M-thm:part2}(c): the conclusions of Theorem~\ref{M-thm:part2}(b) and~(a)(iii) with the smoothness unknown, Assumption~\ref{ass:identeps} being replaced by a direct
+far-region bound. The constructions of Section~\ref{sec:nuggetlower} apply with a logarithmic envelope for the smoothness; near $\beta_0$, Corollary~\ref{cor:lk-near} applies in centred coordinates, far
+from it Corollary~\ref{cor:far}(c). The sharp boundary constant is Proposition~\ref{prop:qucommute}.
+
+Let $N_n=n^{1/(2\beta_0)}$ and $\Lsc =\log N_n$. The centred coordinates are $\tjetc=(\tau^{\mathrm c},\theta,\beta)$, $\tau^{\mathrm c}=\tau-2(\beta-\beta_0)\Lsc $, with $\sigma_\epsilon^2$; $p=(\tjet,\trem,\sigma_\epsilon^2)$
+ranges over $\Theta\times H\times S$, $S$ a compact subset of $(0,\infty)$ with $\sigma_{\epsilon,0}^2$ in its interior, $H$ a compact convex set containing $\tremz$ and $\tremu{*}$, with the nuisance bounds of Section~\ref{sec:nuggetlan}; the likelihood is maximised over $\Theta\times H_1\times S$ with $H_1=H$ or $H_1=\{\tremu{*}\}$. The centred
+score of $\beta$ is $s_\beta^{\mathrm c}=\partial_\beta\log f_{\tjetz}+2\Lsc $, with envelope $m_\beta=1+|\log\{(1+|\omega|)/N_n\}|$; for $K\ge1$, $s_\beta^{(K)}=\partial_\beta\log f_{\tjetz}+2\log K$.
+
+\begin{assumption}[Unknown smoothness with noise]\label{ass:nlbeta}
+$\Theta$ is a compact box containing $\tjetz$ in its interior and $\Theta'$ a bounded open convex neighbourhood, on which the smoothness ranges over $[\beta_-,\beta_+]$, $\beta_->d/2$.
+\begin{enumerate}[label=(\roman*)]
+\item For $(\tjet,\trem)\in\Theta'\times H'$, $c(1+|\omega|)^{-2\beta}\le f_{\tjet,\trem}\le C(1+|\omega|)^{-2\beta}$, with $\beta$ the smoothness coordinate of $\tjet$; Assumption~\ref{ass:F} holds on $\Theta'$, part~(iii)
+at every point with constants not depending on it; the nuisance satisfies the bounds of Section~\ref{sec:nuggetlan} uniformly; and $|\nabla_\omega\log f_{\tjet,\trem}(\omega)|\le C(1+|\omega|)^{-1}$
+for all $(\tjet,\trem)\in\Theta'\times H'$, nuisance included.
+\item (Nondegeneracy) The coordinates other than $\tau$ and $\beta$ satisfy Assumption~\ref{ass:nlnondeg}, and the normalised Gram matrix of $1$, $s_\beta^{(K)}$ and the $s_a$ in
+$L^2(\{1\le|\omega|\le K\})$ has eigenvalues bounded away from zero as $K\to\infty$.
+\item (Separation on bands) For $\tjet\in\Theta$, $\trem\in H$, large $K$ and $|\beta-\beta_0|\ge1/\log K$,
+$\inf_{a\in\R}K^{-d}\int_{K/2\le|\omega|\le K}\min\{(\log f_{\tjet,\trem}/f_{\tjetz,\tremz}-a)^2,1\}\,d\omega\ge c\min\{(\beta-\beta_0)^2,1\}$.
+\item (Identifiability near the truth) For every $C_0$ there are $c,C_1>0$ such that, for large $K$ and $\tjet\in\Theta$ with $|\beta-\beta_0|\le C_0/\log K$, with the nuisance at $\tremz$,
+$\int_{|\omega|\le K}(f_{\tjet}/f_{\tjetz}-1)^2\ge cQ^{(K)}(\tjet)-C_1$, where $Q^{(K)}$ is defined as $Q_K$ in Assumption~\ref{ass:nlglobal}, but in the coordinates centred at $K$ and with the envelope
+$1+|\log\{(1+|\omega|)/K\}|$ for $\beta$.
+\end{enumerate}
+\end{assumption}
+\noindent Parts~(ii)--(iv) are Assumptions~\ref{ass:G} and~\ref{ass:K}(ii)--(iii) at an arbitrary frequency $K$ instead of $1/h$. Parts~(ii)--(iv) hold for Mat\'ern in every dimension, with $\nu$ in a compact subset of $(0,\infty)$:
+$\log(f_{\tjet}/f_{\tjetz})=(\tau-\tau_0)-2(\beta-\beta_0)\log|\omega|+O(|\omega|^{-2})$ varies on the band by $2|\beta-\beta_0|\log2$ along each ray, giving~(iii); after $\omega=K\xi$, $1$ and $\log(K/|\omega|)$ are fixed
+linearly independent functions on the unit ball, giving~(ii) for $d\le3$; in $d=4$ the score of the range has normalised correlation $O((\log K)^{-1/2})$ with them, giving~(ii). For~(iv) with $d\le3$, where the range is a nuisance held at $\tremz$, the decomposition below with $a=a_0$ gives $\ell=(\tau^{\mathrm c}-\tau^{\mathrm c}_0)+(\beta-\beta_0)L_{a_0}$ exactly, and the part of the argument below concerning $1$ and $L_{a_0}$ gives~(iv). For $d\ge5$, (ii) needs the linear independence of $1$, $\log(1/|\xi|)$ and $|\xi|^{-2}$ on the unit ball, which holds since their orders of singularity at $\xi=0$ differ (as in the proof of Theorem~\ref{thm:gammaS}(b)); $|\xi|^{-2}$ is square integrable there exactly when $d\ge5$. For~(iv) with $d\ge4$, the range $a=\alpha^2$ is a jet coordinate. Since $\log f_{\tjet}=\tau-\beta\log(a+|\omega|^2)$, exactly
+$\ell:=\log(f_{\tjet}/f_{\tjetz})=(\tau^{\mathrm c}-\tau^{\mathrm c}_0)+(\beta-\beta_0)L_a-\beta_0(a-a_0)\bar B$, with $L_a(\omega)=-\log\{(a+|\omega|^2)/K^2\}$, $\bar B=\int_0^1(a_t+|\omega|^2)^{-1}dt$ and
+$a_t=a_0+t(a-a_0)$. On $\{|\omega|\le K\}$, $|L_a|\le C\log K$, so on the near region $\ell$ is bounded and $(f_{\tjet}/f_{\tjetz}-1)^2\ge c\ell^2$. In $L^2(\{|\omega|\le K\})$,
+uniformly in $a$ in its compact set, $\|1\|^2\asymp\|L_a\|^2\asymp K^d$ and $\|\bar B\|^2\asymp\int_{|\omega|\le K}(1+|\omega|)^{-4}$, of order $\log K$ for $d=4$ and $K^{d-4}$ for $d\ge5$.
+For $d=4$, $\langle\bar B,1\rangle$ and $\langle\bar B,L_a\rangle$ are $O(K^2)$, so the normalised correlations of $\bar B$ with $1$ and $L_a$ are $O((\log K)^{-1/2})$, while after $\omega=K\xi$ the
+normalised $1$ and $L_a$ converge to $1$ and $2\log(1/|\xi|)$, linearly independent on the unit ball. For $d\ge5$, after $\omega=K\xi$ the normalised $1$, $L_a$ and $\bar B$ converge, uniformly in $a$, to $1$, $2\log(1/|\xi|)$ and a multiple of $|\xi|^{-2}$, linearly independent as above. In both cases the normalised Gram matrix of $1$, $L_a$ and $\bar B$ has eigenvalues bounded away from zero for
+large $K$, so $\int_{|\omega|\le K}\ell^2\ge c\{K^d(\tau^{\mathrm c}-\tau^{\mathrm c}_0)^2+K^d(\beta-\beta_0)^2+\beta_0^2\|\bar B\|^2(a-a_0)^2\}\ge cQ^{(K)}(\tjet)$, which gives~(iv).
+
+\begin{proposition}[Unknown smoothness with noise]\label{prop:nlbeta}
+Let Assumption~\ref{ass:nlbeta} hold, and let $T_n$ satisfy the hypothesis of Proposition~\ref{prop:nlorders} or Assumption~\ref{ass:nlregular} (in the latter case with $2m+2+d>2(\beta_++1)$ for its degree $m$, as Lemma~\ref{lem:nlsparse}(a) requires). Then, in centred coordinates:
+\begin{enumerate}[label=(\alph*)]
+\item Assumption~\ref{ass:infoeps} holds, with $\Delta_{n,\tau^{\mathrm c}\tau^{\mathrm c}}^{-2}$ and $\Delta_{n,\beta\beta}^{-2}$ both of order $N_n^d$;
+\item the conclusions of Theorem~\ref{M-thm:efficiency}(a), and of its part~(b) on the one-step estimator, hold, with the local asymptotic normality for $\tjetc$ and $\sigma_\epsilon^2$ with $\Gamma_n$ and the stability in the nuisance on which they rest (Theorem~\ref{thm:lk-main}(a), (c1)--(c3)); in particular the
+one-step estimator is efficient;
+\item every maximiser of the likelihood over $\Theta\times H_1\times S$ satisfies $\Delta_n^{-1}(\htjetu{\mathrm c,\epsilon}-\tjetus{\mathrm c,\epsilon}{0})=\Gamma_n^{-1}Z_n(\tremz)+o_P(1)$; moreover, with probability tending to one,
+for every $C_0\ge2$ the log-likelihood ratio is at most $-cN_n^d(\log n)^{-C}$ at every parameter with $|\beta-\beta_0|\ge C_0/\Lsc $.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of (a)]
+\emph{Upper bounds.} By Lemma~\ref{gd-lem:bessel}(c), \eqref{eq:tr-noisyk} and $|s_\beta^{\mathrm c}|\le Cm_\beta$ (Assumption~\ref{ass:F}(i)), $I_{n,\beta\beta}\le C\int m_\beta^2\min\{1,n(1+|\omega|)^{-2\beta_0}\}\le CN_n^d$, and
+$I_{n,\tau^{\mathrm c}\tau^{\mathrm c}}\le\frac12\mu^\epsilon_T(\R^d)\le CN_n^d$; the other coordinates are as in Theorem~\ref{M-thm:part2}(a)(i).
+
+\emph{Lower bound.} Use the construction of the proof of Proposition~\ref{prop:nlorders} (or Construction~4) with $K'=N_n/M$, $M$ fixed; Lemma~\ref{lem:tv-noise} gives $\varepsilon_W^2\le CM^{-2\beta_0}$, since
+$h^d\le Cn^{-1}$ (respectively $\kappa=C/n$). In Lemma~\ref{gd-lem:close} take $\lambda=n^c$, $0<c<1/d-1/(2\beta_0)$: then $\Omega=\lambda K'\le n^{-\delta_0}/h$ with $\delta_0=1/d-1/(2\beta_0)-c-o(1)>0$, and the
+low-frequency term of $\epsilon^2$ is $(h\Omega)^{2m+2}\lambda^dK'^{2d}\le n^{-(2m+2)\delta_0+cd+d/\beta_0}$, a negative power of $n$ for $c$ small, because $(m+1)(1/d-1/(2\beta_0))>1+d/(2\beta_0)>d/(2\beta_0)$ by
+the condition on $m$ in Assumption~\ref{ass:nlregular} (under the hypothesis of Proposition~\ref{prop:nlorders}, $m$ may be taken large); the high-frequency term $\lambda^{-2\beta_0}$ is one too. So
+$\epsilon\le n^{-c'}$, $\varepsilon_U\le C\epsilon$, $d_k\le C\epsilon\,m(k)$ for power envelopes, and $d_k(s_\beta^{(K')})\le C\epsilon\log(2+\Omega)$ by Lemma~\ref{lem:tv-close}(b) with the logarithmic weight of
+Lemma~\ref{gd-lem:close}(a), since $|s_\beta^{(K')}(\omega)-s_\beta^{(K')}(k)|\le C(1+|\log\{(1+|\omega|)/(1+|k|)\}|)$ by Assumption~\ref{ass:F}(i); so for the logarithmic envelope system of $v_\beta s_\beta^{(K')}$, whose
+$m\ge C|v_\beta|$, $d_k\le\varepsilon'm(k)$ with $\varepsilon'=C\epsilon\log\Omega\to0$. In direction $v$, $s_v=v'_\tau+v_\beta s_\beta^{(K')}+\sum_av_as_a$ with $v'_\tau=v_\tau+2v_\beta\log M$ (as
+$s_\beta^{\mathrm c}=s_\beta^{(K')}+2\log M$), a linear change with bounded inverse. The steps \emph{Lower bound} of the proof of Proposition~\ref{prop:quorders}, with $K'$ in place of $K$, $\epsilon\to0$ and
+Assumption~\ref{ass:nlbeta}(ii) at $K=K'$, give, with $B(v)=(v'^2_\tau+v_\beta^2)K'^d+\sum_av_a^2b_a(K')^2$, $E_{\mathrm{diag}}\le(C\tau_R^2+o(1))B(v)+CR^2|v|^2$, $E_{\mathrm{lat}}=o(B(v))+C_\rho|v|^2$ and
+$\int_{1\le|\omega|\le K'}s_v^2\ge cB(v)$, the band $|\omega|\le\rho$ costing $o(B(v))$. Lemma~\ref{lem:tv-sum}(d) with $\eta=\frac12$, $R$ large and $\kappa_U\varpi^{-1}\ge c$ gives
+$v^\top I_nv\ge cB(v)\ge c\{(v_\tau^2+v_\beta^2)N_n^d+\sum_av_a^2\int_{|\omega|\le N_n}m_a^2\}$. Proposition~\ref{prop:nlnoise} (last sentence) decouples the noise variance, and Assumption~\ref{ass:infoeps} follows as
+for Proposition~\ref{prop:nlorders}.
+\end{proof}
+
+\begin{proof}[Proof of (b) and of the near region in (c)]
+Fix $C_0\ge2$ and $\Theta_{\mathrm{near}}=\Theta\cap\{|\beta-\beta_0|<C_0/\Lsc \}$; we verify Section~\ref{sec:lk-hyp} in centred coordinates with $U_n$ the image of $\Theta_{\mathrm{near}}\times S$ and
+$\mathcal U_n$ that of $(\Theta'\cap\{|\beta-\beta_0|<2C_0/\Lsc \})\times S'$, $S'$ a compact neighbourhood of $S$ in $(0,\infty)$. $\mathcal U_n$ is convex (centred coordinates are affine in raw ones) and
+contains $U_n^+$ for large $n$, as $\Delta_{n,\beta\beta}\asymp N_n^{-d/2}=o(1/\Lsc )$ by~(a) and the other $\Delta_{n,aa}\to0$. Let $A=n^{C_A}$, $C_A$ large, and $\kappa_n=4C_0/\Lsc $.
+
+\emph{Spectral ratio.} Integrating the score bounds (Assumption~\ref{ass:F}(i) and the nuisance bounds),
+$|\log(f_p/f_0)-(\tau^{\mathrm c}-\tau^{\mathrm c}_0)+(\beta-\beta_0)\{\log(1+|\omega|^2)-2\Lsc \}|\le C$ on $\mathcal U_n\times H$. As $\Theta'$ is bounded in raw coordinates and $|\beta-\beta_0|\Lsc \le2C_0$, $|\tau^{\mathrm c}-\tau^{\mathrm c}_0|\le|\tau-\tau_0|+2|\beta-\beta_0|\Lsc \le C+4C_0$; with $\Lsc \asymp\log n$, $\log(f_p/f_0)$ is therefore bounded for
+$|\omega|\le A$, and $f_p/f_0\le C(1+|\omega|)^{\kappa_n}$ everywhere.
+
+\emph{(F1)--(F5), (E), (N), (B)} by Theorem~\ref{thm:lk-verify}, truncated case, with $\mu=\mu^\epsilon_T$, $e_n=(1+|\omega|)^{\kappa_n}$ and $w'e_n\le w_{\gamma''}$, $2\gamma''>d$. (V1): Lemma~\ref{lem:gdhs}(a)--(b),
+which hold for unbounded symbols. (V2): the spectral ratio above; $\varkappa\le n/\sigma_{\epsilon,0}^2$ (Lemma~\ref{lem:tr-sigma}(c)); in centred coordinates $|\partial_a\log f|\le Cm_a$ and $|\partial_a\partial_b\log f|\le Cm_am_b$
+(Assumption~\ref{ass:F}(i)--(ii); derivatives of $\partial_\tau\log f=1$ vanish), with the nuisance bounds, in log-score form. (V3): the eigenvalues of $\Gamma_n$ lie in $[c,C]$ by~(a);
+$\Delta_{n,aa}^2\int m_a^2\,d\mu^\epsilon_T\le C$ by the upper bounds in~(a); $\Delta_{n,\beta\beta}^4\int m_\beta^4\,d\mu^\epsilon_T\le C\Delta_{n,\beta\beta}^4\int m_\beta^4\min\{1,n(1+|\omega|)^{-2\beta_0}\}\le CN_n^{-d}(\log n)^4\to0$ and
+$\Delta_{n,\beta\beta}\sup_{|\omega|\le n^{A}}m_\beta\le CN_n^{-d/2}\log n\to0$; the other envelopes are bounded with $\Delta_{n,aa}\to0$; $\Delta_{n,\epsilon\epsilon}^2n\le C$. At $(\tjetz,\trem)$, $\trem\in H$,
+$f_{\tjetz,\trem}\asymp f_0$ uniformly, and (V1)--(V3) hold with the same constants.
+
+(K) on $U_n$: Proposition~\ref{prop:kl-ID} as in the proof of Proposition~\ref{prop:nlkl}, in centred coordinates, with these changes. The spectrum condition is (F1). Write $r_p=c_p+g_p$ with
+$c_p=e^{\tau^{\mathrm c}-\tau^{\mathrm c}_0}-1$, as in the proof of Proposition~\ref{prop:nlkl}; $c_p$ is bounded on $\mathcal U_n$, since $|\tau^{\mathrm c}-\tau^{\mathrm c}_0|\le C+4C_0$ there (spectral ratio paragraph). Truncate by~(b) with $r^{\le}_p=c_p+g_p1_{\{|\omega|\le A\}}$, which keeps the constant part, so that~(c) applies to $r^{\le}_p$. Its hypothesis holds:
+$\int(r_p-r^{\le}_p)^2\,d\mu^\epsilon_T=\int_{|\omega|>A}(r_p-c_p)^2\,d\mu^\epsilon_T\le2\int_{|\omega|>A}r_p^2\,d\mu^\epsilon_T+2c_p^2\mu^\epsilon_T\{|\omega|>A\}$, where $\int_{|\omega|>A}r_p^2\,d\mu^\epsilon_T=o(1)$ for $C_A$ large because
+$|r_p|\le C(1+|\omega|)^{\kappa_n}$, and $\mu^\epsilon_T\{|\omega|>A\}\le\varkappa\int_{|\omega|>A}f_0\to0$ (Lemma~\ref{lem:tr-sigma}(a)--(c)). On $|\omega|\le A$, $\log(f_p/f_0)$ is bounded, so
+$g_p1_{\{|\omega|\le A\}}$ has the envelope system on $\mathcal K'$ (as $K'\ll A$), the $\beta$ part with the logarithmic envelope and $d_k$ as in~(a); thus $(m,o)$ is an envelope system for the non-constant part of
+$r^{\le}_p$, and the band integral of $r^{\le}_p$ over $\rho\le|\omega|\le K'$ equals that of $r_p$. In (ID1), Assumption~\ref{ass:nlbeta}(iv) at $K=K'$ replaces Assumption~\ref{ass:nlglobal} (coordinates centred at $K'$
+and at $N_n$ differ by the bounded linear change of~(a)). In (ID2),
+$\int(r^{\le}_p)^2\,d\mu^\epsilon_T\le\int_{|\omega|\le A}r_p^2\,d\mu^\epsilon_T+c_p^2\mu^\epsilon_T\{|\omega|>A\}\le C(Q_n+1)$, because $|r_p|\le C|\log(f_p/f_0)|\le C\sum_a|\tjetus{\mathrm c}{a}-\tjetus{\mathrm c}{0a}|m_a$ for
+$|\omega|\le A$. Hence the divergence is at least $c|u|^2-C$ on $U_n$.
+
+Theorem~\ref{thm:lk-main}(a)--(c) give~(b); this verification is (U1) of Theorem~\ref{thm:far-U}.
+\end{proof}
+
+\begin{proof}[Proof of the far region in (c)]
+We verify (U2) of Theorem~\ref{thm:far-U} in setting~(c), with $\mathcal P=\Theta\times H\times S$ (raw coordinates) and $\mathcal P'=\Theta'\times H'\times S'$. The bounds of Section~\ref{sec:far-brackets} are
+Assumption~\ref{ass:nlbeta}(i) (two-sided bound, $|\nabla_\omega\log f_p|\le Cw_1$, and log-score bounds by Assumption~\ref{ass:F}(i) and $|\partial_{\trem}\log f|\le Cw_{\gamma'}\le C$); the noise variance ranges over a
+compact subset of $(0,\infty)$; the design is as required; and~\eqref{eq:far-bandK} is Assumption~\ref{ass:nlbeta}(iii), with $\Lsc =\log N_n$. With (U1) for $C_0=2$, Theorem~\ref{thm:far-U}(a)--(b), with
+$\kappa=N_n^d(\log n)^{-C}$, gives~(c): the far-region bound on $\{|\beta-\beta_0|\ge2/\Lsc \}$ contains that on $\{|\beta-\beta_0|\ge C_0/\Lsc \}$ for every $C_0\ge2$.
+\end{proof}
