@@ -1,0 +1,6 @@
+grid: [np.float64(0.5255), np.float64(0.0692)]
+two-point delta=0.05: [np.float64(0.4422), np.float64(0.0983)]
+random p=  8: raw 0.4710 (se 0.0060)  eff 0.0889 (se 0.0025)
+random p= 16: raw 0.4714 (se 0.0036)  eff 0.0878 (se 0.0011)
+random p= 32: raw 0.4657 (se 0.0029)  eff 0.0896 (se 0.0015)
+random p= 64: raw 0.4651 (se 0.0021)  eff 0.0894 (se 0.0012)

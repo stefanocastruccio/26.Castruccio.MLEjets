@@ -1,0 +1,16 @@
+
+# truth = samejet; entries: mean / sd of sqrt(n/2) log phi_hat (prediction for samejet: 0 / 1)
+   grid n=  1000 alpha=1.0: -0.053 / 0.985  alpha=5.0:  0.194 / 1.002  alpha joint: -0.022 / 0.987
+   grid n= 10000 alpha=1.0: -0.031 / 1.008  alpha=5.0:  0.053 / 1.013  alpha joint: -0.022 / 1.008
+   grid n=100000 alpha=1.0: -0.059 / 1.036  alpha=5.0: -0.031 / 1.038  alpha joint: -0.057 / 1.036
+ jitter n=  1000 alpha=1.0: -0.052 / 0.999  alpha=5.0:  0.217 / 1.026  alpha joint: -0.025 / 1.003
+ jitter n= 10000 alpha=1.0: -0.015 / 0.995  alpha=5.0:  0.071 / 0.999  alpha joint: -0.006 / 0.995
+ jitter n=100000 alpha=1.0: -0.037 / 1.056  alpha=5.0: -0.008 / 1.058  alpha joint: -0.034 / 1.056
+
+# truth = shortjet; entries: mean / sd of sqrt(n/2) log phi_hat (prediction for samejet: 0 / 1)
+   grid n=   250 alpha=1.0:  1.144 / 0.967  alpha=5.0:  1.990 / 1.344
+   grid n=  1000 alpha=1.0:  1.791 / 1.008  alpha=5.0:  2.242 / 1.103
+   grid n=  4000 alpha=1.0:  2.670 / 1.038  alpha=5.0:  2.900 / 1.053
+ jitter n=   250 alpha=1.0:  1.323 / 0.987  alpha=5.0:  2.130 / 1.220
+ jitter n=  1000 alpha=1.0:  1.726 / 0.995  alpha=5.0:  2.162 / 1.063
+ jitter n=  4000 alpha=1.0:  2.508 / 1.051  alpha=5.0:  2.744 / 1.079

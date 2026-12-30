@@ -1,0 +1,6 @@
+g=0.5  coordinates (tau_c, theta, beta_c)
+n=  250 I/J diag=[1.    1.128 1.059]  max|Delta(I-J)Delta|=0.1280  DJD offdiag (tc,th),(tc,b),(th,b)=(0.790,-0.348,0.260)  DID offdiag=(0.810,-0.330,0.351)
+n=  500 I/J diag=[1.     1.113  1.0391]  max|Delta(I-J)Delta|=0.1130  DJD offdiag (tc,th),(tc,b),(th,b)=(0.761,-0.347,0.288)  DID offdiag=(0.775,-0.337,0.357)
+n= 1000 I/J diag=[1.     1.1006 1.025 ]  max|Delta(I-J)Delta|=0.1006  DJD offdiag (tc,th),(tc,b),(th,b)=(0.733,-0.347,0.309)  DID offdiag=(0.743,-0.341,0.361)
+n= 2000 I/J diag=[1.     1.0904 1.0156]  max|Delta(I-J)Delta|=0.0904  DJD offdiag (tc,th),(tc,b),(th,b)=(0.706,-0.347,0.324)  DID offdiag=(0.713,-0.344,0.363)
+n= 4000 I/J diag=[1.     1.0819 1.0095]  max|Delta(I-J)Delta|=0.0819  DJD offdiag (tc,th),(tc,b),(th,b)=(0.681,-0.347,0.334)  DID offdiag=(0.686,-0.345,0.363)

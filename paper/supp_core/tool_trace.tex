@@ -1,0 +1,216 @@
+\section{The trace framework}\label{sec:tooltrace}
+The likelihood depends on the parameter only through compressions $\Pi G\Pi$ of multiplication operators to the $n$-dimensional span $V$ of the observations
+(Section~\ref{sec:tr-rep}), and information, likelihood ratio and divergence are traces of such compressions (Section~\ref{sec:tr-kl}). Bessel's inequality bounds these traces by
+integrals against the spectral measure $\mu$ of the design, whose density is bounded by a quantitative Landau theorem for every design and every grid (Section~\ref{sec:christoffel});
+Sections~\ref{sec:tr-compress}--\ref{sec:tr-fold} collect the resulting upper bounds. Lower bounds are in Section~\ref{sec:tooltest}.
+
+\subsection{Representation}\label{sec:tr-rep}
+\paragraph{General designs} Let $T=T_n=\{t_1,\dots,t_n\}\subset D$ be the locations and $f_0$ the true spectral density (positive, even, integrable). Without measurement error the locations are
+distinct, $\mathcal H=L^2(f_0)$ (complex, $\langle\varphi,\psi\rangle=\int\varphi\bar\psi f_0$) and $v_k=e^{i\langle t_k,\cdot\rangle}$. With noise of (true) variance $\sigma_\epsilon^2>0$ the locations may repeat,
+$\mathcal H=L^2(f_0)\oplus\ell^2(T_n)$, $\ell^2(T_n)=\C^n$, and $v_k=(e^{i\langle t_k,\cdot\rangle},\sigma_\epsilon e_k)$. Then $\langle v_k,v_l\rangle=K_0(t_k-t_l)+\sigma_\epsilon^2\delta_{kl}$ ($\sigma_\epsilon=0$ without noise), so the
+Gram matrix of the $v_k$ is the covariance matrix $\Sigma_0$; the $v_k$ are independent (without noise, a nonzero trigonometric polynomial with distinct frequencies cannot vanish on a set of
+positive measure). Let $V=\mathrm{span}\{v_k\}$, $\Pi$ the projection onto $V$, $\phi_i=\sum_k(\Sigma_0^{-1/2})_{ik}v_k$, and identify $Z=\Sigma_0^{-1/2}Y\sim\mathcal N(0,I_n)$ with $\sum_iZ_i\phi_i$.
+For real, even $g$ with $\int g^2f_0<\infty$ and $c\in\R$, $G=g\oplus cI$ ($G=g$ without noise) acts by multiplication and $M[G]_{kl}=\langle Gv_k,v_l\rangle=\int e^{i\langle t_k-t_l,\omega\rangle}gf_0+c\sigma_\epsilon^2\delta_{kl}$
+(real symmetric). At a parameter value $p$ (density $f_p$, noise variance $\sigma_\epsilon^2(p)$) the covariance matrix is $\Sigma_p=M[1+R_p]$, with
+\[
+R_p=r_p\oplus r_{\mathrm n},\qquad r_p=f_p/f_0-1,\qquad r_{\mathrm n}=\sigma_\epsilon^2(p)/\sigma_\epsilon^2-1
+\]
+(no $\oplus$ part without noise), and $E_p=\Pi R_p\Pi$. Multiplication operators commute.
+
+\begin{lemma}[Representation]\label{lem:tr-rep}
+\begin{enumerate}[label=(\alph*)]
+\item $\Sigma_0^{-1/2}M[G]\Sigma_0^{-1/2}$ is the matrix of $\Pi G\Pi$ in the orthonormal basis $\phi$ of $V$; hence $\tr(\Sigma_0^{-1}M[G])=\tr(\Pi G\Pi)$,
+$\tr(\Sigma_0^{-1}M[G]\Sigma_0^{-1}M[G'])=\tr(\Pi G\Pi G')$, and $\Sigma_p=\Sigma_0^{1/2}(I+E_p)\Sigma_0^{1/2}$ ($E_p$ also denoting its matrix).
+\item If the $f_p$ near the truth are even, $p\mapsto f_p(\omega)$ is differentiable with $|\nabla_pf_p|\le F$ integrable, and $\int s_a^2f_0<\infty$ for $s_a=\partial_a\log f_p$ at the truth, the
+Fisher information is
+\begin{equation}\label{eq:infotrace}
+I_{n,ab}=\tfrac12\tr(\Pi S_a\Pi S_b),
+\end{equation}
+with $S_a=s_a\oplus0$ for a coordinate of the spectral density and $S_\epsilon=0\oplus\sigma_\epsilon^{-2}I$ for the noise variance.
+\end{enumerate}
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tr-rep} of the complete supplement.
+
+
+\paragraph{Grids}\label{sec:operator} For $T=G_h$, $V$ consists of $\Lambda_h^*$-periodic functions and $\int_{\R^d}g\varphi\bar\psi f_0=\int_{C_h}(gf_0)_h\varphi\bar\psi$ for periodic $\varphi,\psi$, so grid proofs
+work on $C_h$ with folded symbols. Equivalently, let $F=f_{\theta,h}$ (or any positive even periodic $F$, e.g.\ $g_h=f_h+\sigma_\epsilon^2(h/2\pi)^d$ with noise), $\mathcal H=L^2(C_h,d\omega)$ and
+$\Phi a=F^{1/2}\hat a$, $a\in\C^{G_h}$. By \eqref{eq:form}, $\Phi^*\Phi=\Sigma_\theta$, and $\Sigma[g]=\Phi^*S\Phi$ if $g_h=sF$ with $s$ real, bounded, periodic, $S$ multiplication by $s$.
+$\Pi=\Phi\Sigma_\theta^{-1}\Phi^*$ projects onto $V=\{F^{1/2}\hat a\}$; its kernel is continuous, with diagonal the weighted Christoffel function
+\begin{equation}\label{eq:christoffel}
+\Pi(\omega,\omega)=\sup_{a\ne0}\frac{F(\omega)|\hat a(\omega)|^2}{\int_{C_h}F|\hat a|^2},\qquad \int_{C_h}\Pi(\omega,\omega)\,d\omega=n .
+\end{equation}
+
+\begin{lemma}\label{lem:trace}
+For real, bounded, periodic $s,s'$ with $g_h=sF$, $g'_h=s'F$: $\tr(\Sigma_\theta^{-1}\Sigma[g]\Sigma_\theta^{-1}\Sigma[g'])=\tr(S\Pi S'\Pi)$ and $\tr(S\Pi S\Pi)=\|\Pi S\Pi\|_\HS^2\le\int_{C_h}s^2\Pi(\omega,\omega)\,d\omega$.
+If $\partial_j\Sigma_\theta=\Sigma[\partial_jf_\theta]$ and $S_j$ is multiplication by $s_{\theta,j}=(\partial_jf_\theta)_h/f_{\theta,h}$, then $I_h(\theta)_{jk}=\frac12\tr(S_j\Pi S_k\Pi)$: \eqref{eq:infotrace} for grids.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tr-rep} of the complete supplement.
+
+
+\subsection{Likelihood ratio and Kullback--Leibler divergence}\label{sec:tr-kl}
+\begin{lemma}[Likelihood ratio and divergences]\label{lem:tr-kl}
+Assume $\int f_p^2/f_0<\infty$ (for instance, $f_p/f_0$ bounded). Let $\lambda_1,\dots,\lambda_n>0$ be the eigenvalues of $I+E_p$, $N_p=E_p(I+E_p)^{-1}$, $\psi(x)=\log(1+x)-x/(1+x)$. Then
+$\log(dP_p/dP_0)=\frac12\{Z^\top N_pZ-\tr N_p\}-\frac12\sum_i\psi(\lambda_i-1)$; the divergence of $P_0$ from $P_p$ is $\mathcal K(p)=\frac12\sum_i\psi(\lambda_i-1)=\frac12\sum_i(\log\lambda_i-1+\lambda_i^{-1})$, and
+that of $P_p$ from $P_0$ is $\frac12\sum_i(\lambda_i-1-\log\lambda_i)$. If all $\lambda_i\in[c_0,C_0]$, both lie between $c\|E_p\|_\HS^2$ and $C\|E_p\|_\HS^2$, $c,C$ depending only on $c_0,C_0$, where
+$\|E_p\|_\HS^2=\sum_i(\lambda_i-1)^2=\tr(\Pi R_p\Pi R_p)$. For real symmetric $N$, $\E(Z^\top NZ-\tr N)^2=2\|N\|_\HS^2$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tr-kl} of the complete supplement.
+
+
+\subsection{Christoffel functions and the spectral measure}\label{sec:christoffel}
+With $(\phi_i)$ an orthonormal basis of $V$, the \emph{Christoffel function} and the \emph{spectral measure} of the design are $k(\omega)=\sup\{|w_1(\omega)|^2:w\in V,\|w\|\le1\}=\sum_i|\phi_{i,1}(\omega)|^2$
+(by Cauchy--Schwarz, with equality for $c_i=\overline{\phi_{i,1}(\omega)}$) and $d\mu=kf_0\,d\omega$. Without noise we write $k_T,\mu_T$, and $k_T(\omega)=\sup_{p\ne0}|p(\omega)|^2/\int|p|^2f_0=e(\omega)^*\Sigma_0^{-1}e(\omega)$ over
+$p=\sum_ta_te^{i\langle t,\cdot\rangle}$, $e(\omega)=(e^{i\langle t,\omega\rangle})_{t\in T}$. With noise we write $k^\epsilon_T,\mu^\epsilon_T$, and
+$k^\epsilon_T(\omega)=\sup\{|\sum_kc_ke^{i\langle t_k,\omega\rangle}|^2:c^*\Sigma_fc+\sigma_\epsilon^2|c|^2\le1\}$, $\Sigma_f=\Sigma_0-\sigma_\epsilon^2I$.
+
+\begin{assumption}[Spectral density]\label{ass:tr-density}
+\begin{enumerate}[label=(\roman*)]
+\item $f$ is positive, even and integrable, and $f(\omega)/f(\eta)\le C_f(1+|\omega-\eta|)^{M_f}$ for all $\omega,\eta$.
+\item For every $R>0$, $\delta_R(\rho):=\sup\{f(\omega)/f(\omega+\zeta):|\omega|\ge\rho,|\zeta|\le R\}\to1$ as $\rho\to\infty$.
+\item The $f_{\theta'}$, $\theta'$ near $\theta$, are even, $\theta\mapsto f_\theta(\omega)$ is differentiable near $\theta$ with $|\nabla_\theta f_{\theta'}|\le F$ integrable, and $\int s_v^2f<\infty$ for every direction $v$, $s_v=\partial_v\log f_\theta$.
+\end{enumerate}
+\end{assumption}
+\noindent (i) holds if $c(1+|\omega|)^{-2\beta}\le f\le C(1+|\omega|)^{-2\beta}$, $2\beta>d$ ($M_f=2\beta$, Peetre's inequality), also with a bounded direction-dependent factor; (ii) holds if
+$|\nabla\log f(\omega)|\to0$ as $|\omega|\to\infty$, e.g.\ if $|\nabla_\omega\log f|\le Cw_1$.
+
+\begin{lemma}[Trace and Bessel]\label{gd-lem:bessel}
+Let $\phi_i=(\phi_{i,1},\phi_{i,2})$ be an orthonormal basis of $V$ ($\phi_{i,2}=0$ without noise), and $G=g\oplus cI$ with $g$ real, even, $\int g^2f_0<\infty$.
+\begin{enumerate}[label=(\alph*)]
+\item $\mu(\R^d)=\sum_i\|\phi_{i,1}\|^2$ and $\sum_i\|\phi_{i,2}\|^2=\sigma_\epsilon^2\tr(\Sigma_0^{-1})\le n$; so $\mu_T(\R^d)=n$ and $\mu^\epsilon_T(\R^d)=n-\sigma_\epsilon^2\tr(\Sigma_0^{-1})=\tr(\Sigma_f\Sigma_0^{-1})$.
+\item $\tr(\Pi G\Pi G)=\|\Pi G\Pi\|_\HS^2=\sum_{i,j}|\langle G\phi_i,\phi_j\rangle|^2\le\|G\Pi\|_\HS^2=\int g^2\,d\mu+c^2\sigma_\epsilon^2\tr(\Sigma_0^{-1})$, and $\tr(\Pi G\Pi)=\int g\,d\mu+c\sigma_\epsilon^2\tr(\Sigma_0^{-1})$.
+\item Under Lemma~\ref{lem:tr-rep}(b) (e.g.\ Assumption~\ref{ass:tr-density}(iii)), $v^\top I_nv\le\frac12\int s_v^2\,d\mu$ for every direction $v$ of the spectral density coordinates, with equality if
+$s_v$ is constant and there is no noise; and $I_{n,\epsilon\epsilon}=\frac12\tr(\Sigma_0^{-2})\le n/(2\sigma_\epsilon^4)$.
+\end{enumerate}
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:christoffel} of the complete supplement.
+
+
+The next lemma is a quantitative Landau density theorem \citep{Landau1967}: for any locations in $D$, the density of $\mu$ is at most $(1+\varepsilon)|D|(2\pi)^{-d}$ at high frequencies.
+
+\begin{lemma}[Christoffel function of the domain]\label{gd-lem:christ}
+Let $F>0$ be measurable with $F(\omega)/F(\eta)\le C_F(1+|\omega-\eta|)^{M_F}$, and either (a) $T\subset D$ finite and $\|p\|_F^2=\int_{\R^d}|p|^2F$, or (b) $h\le1$, $T\subset G_h$, $F$
+$\Lambda_h^*$-periodic and $\|p\|_F^2=\int_{C_h}|p|^2F$. Let $k_F(\omega)=\sup|p(\omega)|^2/\|p\|_F^2$ over $p=\sum_{t\in T}a_te^{i\langle t,\cdot\rangle}\ne0$, and $\kappa_R(\omega)=\sup_{|\zeta|\le R}F(\omega)/F(\omega-\zeta)$. Then
+(1) $k_FF\le C_0$, with $C_0$ depending only on $C_F$, $M_F$, $d$, $D$; (2) for every $\varepsilon>0$ there are $R$, $\eta>0$, depending only on $\varepsilon$, $C_F$, $M_F$, $d$, $D$, with
+$k_F(\omega)F(\omega)\le(1+\varepsilon)|D|(2\pi)^{-d}$ wherever $\kappa_R(\omega)\le1+\eta$ (in case (b) if also $R<\pi/h$). No constant depends on $T$. In particular, under
+Assumption~\ref{ass:tr-density}(i)--(ii), $k_Tf_0\le C_0$, and for every $\varepsilon>0$ there is $\rho=\rho(f_0,D,\varepsilon)$ with $k_Tf_0\le(1+\varepsilon)|D|/(2\pi)^d$ for $|\omega|\ge\rho$, for every finite $T\subset D$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:christoffel} of the complete supplement.
+
+
+\begin{lemma}[Christoffel function on grids]\label{lem:christoffel}
+Under Assumptions~\ref{ass:A}--\ref{ass:B}, $\Pi(\omega,\omega)\le C_0$ for all $\omega$, $h\le1$, $\theta\in\Theta'$; and for every $\varepsilon>0$ there are $\rho_0,h_0$ with $\Pi(\omega,\omega)\le(1+\varepsilon)|D|(2\pi)^{-d}$
+for $\omega\in C_h$, $|\omega|\ge\rho_0$, $h\le h_0$, $\theta\in\Theta'$. The same holds for every even periodic $F>0$ with $F(\omega+\xi)\le C(1+|\xi|)^{2\beta}F(\omega)$ and $|\nabla\log F|\le Cm_1$, with
+constants depending only on these and $D$; e.g.\ for $g_h=f_{\theta,h}+\sigma_\epsilon^2(h/2\pi)^d$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:christoffel} of the complete supplement.
+
+
+\paragraph{With measurement error} Dropping either term of the constraint $c^*\Sigma_fc+\sigma_\epsilon^2|c|^2\le1$ bounds $k^\epsilon_T$ by $k_T$ (coefficients at a repeated location add) or, by
+Cauchy--Schwarz, by $n/\sigma_\epsilon^2$. So by Lemma~\ref{gd-lem:christ}, under Assumption~\ref{ass:tr-density}(i), resp.\ (i)--(ii) for the last bound,
+\begin{equation}\label{eq:tr-noisyk}
+k^\epsilon_T\le\min\{k_T,n/\sigma_\epsilon^2\},\quad k^\epsilon_Tf_0\le\min\{C_0,nf_0/\sigma_\epsilon^2\},\quad k^\epsilon_Tf_0\le\min\Big\{(1+\varepsilon)\frac{|D|}{(2\pi)^d},\frac{nf_0}{\sigma_\epsilon^2}\Big\}\text{ for }|\omega|\ge\rho,
+\end{equation}
+with the same constants for all densities with the same $C_f$, $M_f$ (and $\delta_R$). If $f_0\le C(1+|\omega|)^{-2\beta}$, $k^\epsilon_Tf_0\le C\min\{1,n(1+|\omega|)^{-2\beta}\}$. Let $nN_n^{-2\beta}=1$.
+
+\begin{lemma}[Mass of the noisy spectral measure]\label{lem:nlmass}
+Let $c(1+|\omega|)^{-2\beta}\le f_0\le C(1+|\omega|)^{-2\beta}$, $2\beta>d$, and Assumption~\ref{ass:tr-density}(i). For any $n$ locations in $D$, $\mu^\epsilon_T(\R^d)=\tr\{\Sigma_f\Sigma_0^{-1}\}\le CN_n^d$, and
+$\int|s_a|\,d\mu^\epsilon_T\le C\int_{|\omega|\le N_n}(1+|\omega|)^{-\gamma_a}d\omega$ if $|s_a|\le C(1+|\omega|)^{-\gamma_a}$, $\gamma_a\ge0$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:christoffel} of the complete supplement.
+
+
+\subsection{Compressions}\label{sec:tr-compress}
+\begin{lemma}[Bathtub]\label{gd-lem:bathtub}
+Let $d\ge1$, $0<c_0<\infty$, $0\le m<\infty$, $a\ge0$, and $g$ be measurable on $B\subset\R^d$ with $0\le g\le c_0$, $\int_Bg\le m$. Then $\int_Bag\le c_0\sup\{\int_Ea:E\subset B,|E|\le m/c_0\}$; if $B=\R^d$ and $a$ is radial nonincreasing, the
+supremum is attained at the centred ball of volume $m/c_0$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tr-compress} of the complete supplement.
+
+
+The facts (F3) and (F5) of Section~\ref{sec:toollik} hold for every design, with and without noise:
+
+\begin{lemma}[Bounds for compressions]\label{lem:gdhs}
+Let $\mu$ be the spectral measure of $n$ locations in $D$ (with or without noise), and $G=g\oplus cI$, $g$ real and even.
+\begin{enumerate}[label=(\alph*)]
+\item $\|\Pi G\Pi\|_{\mathrm{op}}\le\max\{\|g\|_\infty,|c|\}$; $\|\Pi G\Pi\|_\HS^2\le\|G\Pi\|_\HS^2=\int g^2\,d\mu+c^2\sigma_\epsilon^2\tr(\Sigma_0^{-1})\le\int g^2\,d\mu+c^2n$; $\tr(\Pi|G|\Pi)=\int|g|\,d\mu+|c|\sigma_\epsilon^2\tr(\Sigma_0^{-1})$; without noise
+$\tr(\Pi g\Pi)=\int g\,d\mu_T$.
+\item Under Assumption~\ref{ass:tr-density}(i), $\mu$ has density at most $C_0$, so $\int_{|\omega|\le A}|g|\,d\mu\le C_0|B_1|A^d\sup_{|\omega|\le A}|g|$ and $\int_{|\omega|>A}g^2\,d\mu\le C_0\int_{|\omega|>A}g^2\,d\omega$.
+\item Under Assumption~\ref{ass:tr-density}(i)--(ii), without noise, with $\rho$ the radius of Lemma~\ref{gd-lem:christ} for $\varepsilon=1$ and $V_n=(2\pi)^dn/|D|$,
+$\int|g|\,d\mu_T\le C_0\int_{|\omega|<\rho}|g|+2\frac{|D|}{(2\pi)^d}\sup\{\int_E|g|:E\subset\{|\omega|\ge\rho\},|E|\le V_n\}$, and the same with $g^2$.
+\item Let $a\ge0$ be radial nonincreasing. Under Assumption~\ref{ass:tr-density}(i), $\int a\,d\mu_T\le C\int_{|\omega|\le n^{1/d}}a$; with noise and $f_0\le C(1+|\omega|)^{-2\beta}$,
+$\int a\,d\mu^\epsilon_T\le C\int a\min\{1,n(1+|\omega|)^{-2\beta}\}$, and $\int w_\gamma^2\,d\mu^\epsilon_T\le C\int_{|\omega|\le N_n}w_\gamma^2$ for $0\le\gamma\le d/2$. So if $|g|\le Bw_\gamma$, then
+$\int|g|\,d\mu_T\le CB(1+n^{1-\gamma/d})$ for $0\le\gamma<d$, and $\int g^2\,d\mu_T\le CB^2(1+\log n)$ for $\gamma=d/2$, $\le CB^2$ for $\gamma>d/2$.
+\end{enumerate}
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tr-compress} of the complete supplement.
+
+
+\subsection{Restricted norms}\label{sec:tr-sigma}
+For an operator $G$ let $\sigma(G)=\sup\{\|Gw\|:w\in V,\|w\|=1\}$; for self-adjoint $G$, $\sigma(G)=\|G\Pi\|_{\mathrm{op}}\ge\|\Pi G\Pi\|_{\mathrm{op}}$. Restricted norms replace sup norms for unbounded
+symbols (the score of the smoothness), and are controlled by $\varkappa=\sup\{|w_1(\omega)|^2:w\in V,\|w\|=1,\omega\in\R^d\}=\sup k$.
+
+\begin{lemma}[Restricted norms and truncation]\label{lem:tr-sigma}
+Let $G=g\oplus cI$ and $A\ge0$.
+\begin{enumerate}[label=(\alph*)]
+\item $\sigma(G)^2\le\sup_{|\omega|\le A}g^2+c^2+\varkappa\int_{|\omega|>A}g^2f_0$, and $\int_{|\omega|>A}g^2\,d\mu\le\varkappa\int_{|\omega|>A}g^2f_0$.
+\item (Truncation) Let $f_0\le C(1+|\omega|)^{-2\beta_0}$, $2\beta_0>d$, $\varkappa\le n^{C_1}$, and $|g|\le n^{C_4}(1+|\omega|)^{\kappa}$ with $2\beta_0-d-2\kappa\ge\delta>0$. For every $C_3$ there is $C_2$, depending only on
+$C_1,C_3,C_4,\delta$ and the constants of $f_0$, with $\varkappa\int_{|\omega|>n^{C_2}}g^2f_0\le n^{-C_3}$ for all $n\ge2$; so $\int_{|\omega|>n^{C_2}}g^2\,d\mu\le n^{-C_3}$, and $\sigma(g\oplus0)\le C(\log n)^k$ for $n\ge2$ if
+$|g|\le C(1+\log(1+|\omega|))^k$, $k\ge0$.
+\item (Noise) With measurement error, $\varkappa\le n/\sigma_\epsilon^2$.
+\item (Separated points) Without noise, let $c(1+|\omega|)^{-2\beta_0}\le f_0\le C(1+|\omega|)^{-2\beta_0}$, $2\beta_0>d$, and the points of $T_n$ be at least $\varrho\le1$ apart. Then $\lambda_{\min}(\Sigma_0)\ge c\varrho^{2\beta_0-d}$
+and $\varkappa=\sup k_T\le n\lambda_{\min}(\Sigma_0)^{-1}\le Cn\varrho^{d-2\beta_0}$; if $\varrho\ge n^{-C_0}$, then $\lambda_{\min}(\Sigma_0)\ge n^{-C}$ and $\varkappa\le n^{C_1}$.
+\end{enumerate}
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tr-sigma} of the complete supplement.
+
+
+\subsection{Folded densities}\label{sec:tr-fold}
+On grids symbols are folded; these estimates transfer pointwise bounds to foldings ($m_\gamma$ the periodic envelopes of Section~\ref{sec:setting}). They are instances of one lemma, for a class of
+envelopes closed under products. For $h\le1$ call a pair $(W,W^h)$, $W\ge0$ and $W^h\ge0$ $\Lambda_h^*$-periodic, \emph{admissible with exponent $a\ge0$} if, for $\omega\in C_h$ and $q\in\Z^d\setminus\{0\}$,
+$W(\omega)\le C_WW^h(\omega)$ and $W(\omega+2\pi q/h)\le C_W(2+|q|)^aW^h(\omega)$. Products of admissible pairs are admissible (constants multiply, exponents add).
+
+\begin{lemma}[Folding]\label{lem:foldgen}
+Let $f$ be even with $c(1+|\omega|)^{-2b}\le f\le C(1+|\omega|)^{-2b}$, $2b>d$, and $h\le1$. Then $(w_\gamma,m_\gamma)$, $\gamma\ge0$, is admissible with exponent $0$ and a constant depending only on $\gamma$, $d$; and if $(W,W^h)$
+is admissible with exponent $a<2b-d$ and $|g|\le Wf$, then $|g_h|\le C'W^hf_h$ on $\R^d$, with $C'$ depending only on $c$, $C$, $b$, $d$, $a$, $C_W$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tr-fold} of the complete supplement.
+
+
+\begin{lemma}[Folded densities]\label{lem:fold}
+Under Assumptions~\ref{ass:A}--\ref{ass:B}, uniformly in $\theta\in\Theta'$ and $h\le1$:
+\begin{enumerate}
+\item $c\,m_{2\beta}\le f_{\theta,h}\le C\,m_{2\beta}$; hence $c(1+|\xi|)^{-2\beta}f_{\theta,h}(\omega)\le f_{\theta,h}(\omega+\xi)\le C(1+|\xi|)^{2\beta}f_{\theta,h}(\omega)$;
+\item if $|g|\le Cw_\gamma f_\theta$, $\gamma\ge0$, then $|g_h|\le C'm_\gamma f_{\theta,h}$; if moreover $|\nabla g|\le Cw_\gamma w_1f_\theta$, then $|\nabla g_h|\le C'm_\gamma m_1f_{\theta,h}$;
+\item $|s_{\theta,j}|\le Cm_j$, $|\nabla s_{\theta,j}|\le Cm_jm_1$ ($m_j=m_{\gamma_j}$), and $|\nabla\log f_{\theta,h}|\le Cm_1$.
+\end{enumerate}
+(1)--(2) use only that $f_\theta$ is even with $c(1+|\omega|)^{-2\beta}\le f_\theta\le C(1+|\omega|)^{-2\beta}$, $2\beta>d$, and $|\nabla_\omega\log f_\theta|\le Cw_1$ gives $|\nabla\log f_{\theta,h}|\le Cm_1$; so they
+hold for any single such density, with constants depending only on $c$, $C$, $\beta$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tr-fold} of the complete supplement.
+
+
+For unknown smoothness (Section~\ref{sec:unknown}): $F^{\mathrm c}(\omega;\tjetc)=f_{\tjet}(\omega)$ is the centred density, $\kappa_h=\partial_\beta\log f+2\log(1/h)$ the centred score, $|\kappa_h|\le C\Lambda_h$
+(Assumption~\ref{ass:F}(i)), $\Lambda_h(\omega)=1+|\log\{h(1+|\omega|)\}|$ and $\Lh(\omega)=1+|\log\{h(1+\dist(\omega,\Lambda_h^*))\}|$; $\Lh=\Lambda_h$ on $C_h$ and $1\le\Lh\le C\log(1/h)$ for $h\le\frac12$.
+
+\begin{lemma}[Folded envelopes]\label{lem:foldS}
+Let $\tjetc$ range over $N_h$ with $|\beta-\beta_0|\le\varepsilon_h$, $\varepsilon_h\to0$, $\varepsilon_h\log(1/h)\le C$, image in raw coordinates in $U$, and
+$|\log\{F^{\mathrm c}(\omega;\tjetc)/F^{\mathrm c}(\omega;\tjetcz)\}|\le C+C\varepsilon_h\Lambda_h(\omega)$. Let $M\in\{1,w_j,w_jw_k,w_{\gamma'},w_jw_{\gamma'},\Lambda_h,w_j\Lambda_h,w_{\gamma'}\Lambda_h,\Lambda_h^2\}$ and $M^h$
+its periodic counterpart ($w_j\to m_{\gamma_j}$, $w_{\gamma'}\to m_{\gamma'}$, $\Lambda_h\to\Lh$). If $|g|\le CMF^{\mathrm c}(\cdot;\tjetc)$, then $|g_h|\le C'M^hf_h$, $C'$ uniform in small $h$ and
+$\tjetc\in N_h$; the same for $\omega$-gradients with an extra factor $w_1$, resp.\ $m_1$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tr-fold} of the complete supplement.
+
+
+\begin{lemma}[Score symbols in centred coordinates]\label{lem:symS}
+Under Assumptions~\ref{ass:E}--\ref{ass:F}: $|s_j|\le Cm_{\gamma_j}$, $|\nabla s_j|\le Cm_{\gamma_j}m_1$, $|s_\beta|\le C\Lh$, $|\nabla s_\beta|\le C\Lh m_1$, $|\nabla\log f_h|\le Cm_1$, and
+$\Lh(\omega+\xi)\le\{1+\log(1+|\xi|)\}\Lh(\omega)\le2(1+|\xi|)^{1/2}\Lh(\omega)$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tr-fold} of the complete supplement.
+
+
+\begin{lemma}[Integrals]\label{lem:intS}
+As $h\to0$: $\int_{C_h}\Lh^2\asymp h^{-d}$; $h^d\int_{C_h}\Lh^2m_1^2\to0$; $h^d\int_{B(0,\rho)}\Lh^2\to0$ for fixed $\rho$; and $\Lh\le C_0$ on $C_h\setminus C_h^\delta$, $C_h^\delta=[-(1-\delta)\pi/h,(1-\delta)\pi/h]^d$,
+with $C_0$ independent of $\delta\in(0,\frac12]$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:tr-fold} of the complete supplement.
+

@@ -1,0 +1,2 @@
+real 30 days: 75 s wall (4 proc); QV real + 150 simulated days: 249 s wall
+per real day CPU (fits, info, halves, nu free at s=4,2): median 9.1 s; per simulated day: median 5.9 s

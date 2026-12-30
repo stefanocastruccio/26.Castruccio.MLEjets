@@ -1,0 +1,4 @@
+gamma = 0.5, no noise, mu1 = 0: boundary entry, exact I_11, Whittle J_11, difference
+n=  250  I11  1.4012  J11  1.1237  I11-J11 0.2776
+n= 1000  I11  1.6249  J11  1.3443  I11-J11 0.2806
+n= 4000  I11  1.8465  J11  1.5661  I11-J11 0.2804

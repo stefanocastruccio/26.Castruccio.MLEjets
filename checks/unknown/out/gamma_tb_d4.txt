@@ -1,0 +1,5 @@
+d=4, beta=2.5, 200000 Monte Carlo frequencies (shared by all rows)
+Q=2 tail correction=no : rho0 = -0.9719  (Monte Carlo s.e. 0.0002)
+Q=2 tail correction=yes: rho0 = -0.9683  (Monte Carlo s.e. 0.0002)
+Q=3 tail correction=yes: rho0 = -0.9682  (Monte Carlo s.e. 0.0002)
+Q=4 tail correction=yes: rho0 = -0.9682  (Monte Carlo s.e. 0.0002)

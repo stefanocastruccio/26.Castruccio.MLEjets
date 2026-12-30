@@ -1,0 +1,142 @@
+label,number,title,section,lean_theorems
+thm:designs,Theorem 2(a),Any design,Main text,MLEJets.Part1Lower.designs_paper_F5
+thm:genlan,"Theorem 2(b), (c)",Any design,Main text,MLEJets.Bridge.genlan_paper_LAM' MLEJets.NlBeta.RevS.main1c_raw
+thm:genmle,Theorem 2(b),Any design,Main text,MLEJets.Bridge.genmle_paper_F5 MLEJets.Bridge.genmle_paper_F5_attains
+cor:reml,Corollary S15,Unknown mean,Main text,MLEJets.Bridge.cor_reml_paper_55j
+thm:bvm,Theorem S16,Bernstein-von Mises,Main text,MLEJets.Bridge.thm_bvm_paper_52h
+thm:semipar,Theorem S17,Only the jet needs to be modelled,Main text,MLEJets.Bridge.semipar_paper_55n
+cor:verify,Corollary S9,Designs and models covered,Main text,MLEJets.Bridge.P1ScoreLocal'.cor_verify_a_paper MLEJets.Bridge.P1ScoreLocal'.cor_verify_a_tau_only MLEJets.Bridge.P1ScoreLocal'.cor_verify_a_main1b_51r MLEJets.Bridge.P1ScoreLocal'.cor_verify_b_paper_B2 MLEJets.Bridge.P1ScoreLocal'.cor_verify_b_main1b_51r MLEJets.Bridge.P1ScoreLocal'.cor_verify_c_paper_51s MLEJets.Bridge.P1ScoreLocal'.cor_verify_d_paper_51r MLEJets.Bridge.P1ScoreLocal'.cor_verify_d_main1b_51r MLEJets.NlBeta.NlBetaFamily.cor_verify_d_paper_unknown RvKB.prop_qumle_IV RvKA.gramDir_const
+thm:part2,Theorem 4,"Any design, with measurement error",Main text,MLEJets.Bridge.R55j.thm_part2_paper_55j
+thm:gridnoise,Theorem 5,"Regular grids, with measurement error",Main text,RvK2.thm_gridnoise_bundle RvK2.gridnoise_a_i_ii RvK2.gridnoise_a_iii
+thm:efficiency,Theorem 1,Efficiency of maximum likelihood,Main text,MLEJets.Bridge.thm_efficiency_paper_58f RvF1.thm_efficiency_ab_local
+lem:pd-mono,Lemma S58,Monotonicity of the trace,Measurement error,MLEJets.DensityR56f.lem_pd_mono_paper_58f
+lem:pd-weights,Lemma S59,Weights with the local density,Measurement error,MLEJets.DensityR56f.lem_pd_weights_paper_58f
+lem:pd-gram,Lemma S60,Gram matrix of several tapers,Measurement error,MLEJets.DensityR56f.lem_pd_gram_paper_58f RvJ.lem_pd_gram_inf
+prop:density,Proposition S21,Designs with a density,Measurement error,MLEJets.DensityR56f.prop_density_paper_56f
+prop:densitycounter,Proposition S20,Weak convergence of the design is not enough,Measurement error,MLEJets.DensCounterR56f.prop_densitycounter_bundle_56f
+thm:grid,Theorem 3,Regular grids,Main text,MLEJets.Bridge.thm_grid_paper_final_51m RvS.grid_c_literal_pilot RvM.linkOK_of_deriv RvM.linkOK5b_of_deriv
+cor:quad,Corollary S10,Maximum likelihood against the quadrature estimator,Main text,MLEJets.CorQuadR53q.cor_quad_paper_53q MLEJets.CorQuadR53q.cor_quad_paper_tau_53q MLEJets.CorQuadR53t.cor_quad_paper_b_53t MLEJets.CorQuadR53t.V_clause_interior_paper_53t MLEJets.CorQuadR53q.V_clause_boundary_53q
+cor:closedform,Corollary 2,Spectral moment estimator on grids,Main text,RvM.cor_closedform_known RvR.cor_closedform_known_estimator RvM.cor_closedform_matern_lead RvM.cor_closedform_matern_d4 RvKP.cor_closedform_unknown RvQ.cor_closedform_estimator RvQ.cor_closedform_estimator_ratio MLEJets.Bridge.AnyRefR54c.closedform_a1_ev_anyref_54c MLEJets.Bridge.AnyRefR54c.closedform_a1_d4_unknown_anyref_ev_54c
+cor:matern,Corollary 1,Matérn model on grids,Main text,MLEJets.Bridge.cor_matern_paper_54a
+lem:tr-rep,Lemma S1,Representation,Trace representation,MLEJets.TrR57g.lem_tr_rep_a_paper_57g MLEJets.TrR57g.lem_tr_rep_b_paper_57g
+lem:trace,Lemma S2,,Trace representation,MLEJets.TraceR56g.lem_trace_paper_56g
+lem:tr-kl,Lemma S3,Likelihood ratio and divergences,Trace representation,MLEJets.TrR57g.RevB.lem_tr_kl_gen MLEJets.TrR57g.lem_tr_kl_paper_57g
+gd-lem:bessel,Lemma S4,Trace and Bessel,Trace representation,MLEJets.TrR57g.gd_lem_bessel_paper_57g
+gd-lem:christ,Lemma S5,Christoffel function of the domain,Trace representation,GaussianLean.Christoffel.christoffel_bound GaussianLean.Christoffel.christoffel_sharp GaussianLean.Christoffel.christoffel_sharp_far GaussianLean.Christoffel.christoffel_periodic
+lem:christoffel,Lemma S6,Christoffel function on grids,Trace representation,MLEJets.TrR57g.lem_pc_facts_paper_57g RvKA.christoffel_AB RvKA.gridWeight_add
+lem:nlmass,Lemma S7,Mass of the noisy spectral measure,Trace representation,MLEJets.NlMass.lem_nlmass_paper
+gd-lem:bathtub,Lemma S8,Bathtub,Trace representation,GaussianLean.bathtub GaussianLean.bathtub_radial RvKA.bathtub_ball
+lem:gdhs,Lemma S9,Bounds for compressions,Trace representation,MLEJets.TrR57g.lem_gdhs_a_paper_57g MLEJets.TrR57g.lem_gdhs_b_paper_57g MLEJets.TrR57g.lem_gdhs_c_paper_57g MLEJets.TrR57g.lem_gdhs_d_paper_57g
+lem:tr-sigma,Lemma S10,Restricted norms and truncation,Trace representation,MLEJets.TrSigmaR55e.lem_tr_sigma_paper_55e
+lem:fold,Lemma S12,Folded densities,Trace representation,RvKA.lem_fold_AB RvKA.lem_fold_single
+lem:foldS,Lemma S13,Folded envelopes,Trace representation,RvKA.lem_foldS
+lem:symS,Lemma S14,Score symbols in centred coordinates,Trace representation,MLEJets.Bridge.lem_symS_paper_58g
+lem:intS,Lemma S15,Integrals,Trace representation,RvKA.lem_intS
+lem:foldgen,Lemma S11,Folding,Trace representation,GaussianLean.foldgen GaussianLean.foldAdmissible_wEnv
+lem:lower,Lemma S16,Hilbert-Schmidt test,Test vectors,MLEJets.TV57b.lower_57b
+lem:tv-generic,Lemma S17,Test vectors with a model,Test vectors,MLEJets.TV57b.lem_tv_generic_paper_57b MLEJets.TV57b.eK_props_57b MLEJets.TV57b.dK_props_57b
+gd-lem:taperc,Lemma S18,Tapered exponentials,Test vectors,GaussianLean.Taper.qnorm_ge GaussianLean.TaperGrid.qnorm_ge_unif GaussianLean.Taper.qnorm_asymp GaussianLean.Taper.qinner_normalized_le_uniform GaussianLean.Taper.qinner_asymp GaussianLean.Taper.weighted_qnorm_le_uniform GaussianLean.Taper.symbol_qnorm_le_uniform GaussianLean.Taper.qinner_rate_uniform GaussianLean.TaperGrid.gram_op_asymp RvKA.taperc_three_inf
+lem:tv-sum,Lemma S19,Integral form,Test vectors,MLEJets.TV57b.lem_tv_sum_paper_57b MLEJets.TV57b.kappa_unif
+lem:taper,Lemma S20,,Test vectors,GaussianLean.TaperGrid.taper_lower_unif GaussianLean.TaperGrid.taper_two_unif MLEJets.TV57b.taper_three_unif_58b MLEJets.TV57b.taper_four_unif_58b RvKA.taper_one_two_unif RvM.tauT_tendsto
+lem:tv-gridsum,Lemma S21,Integral form on grids,Test vectors,MLEJets.TV57b.lem_tv_gridsum_paper_58b
+gd-lem:lpr,Lemma S22,Local polynomial reproduction,Test vectors,MLEJets.LprR55e.gd_lem_lpr_paper_55e
+gd-lem:high,Lemma S23,High frequencies,Test vectors,GaussianLean.Taper.gd_lem_high_a GaussianLean.Taper.gd_lem_high_b_i GaussianLean.Taper.gd_lem_high_b_ii GaussianLean.Taper.gd_lem_high_b_iii GaussianLean.Taper.gd_lem_high_b_iv
+gd-lem:close,Lemma S24,The test vectors are close to tapered exponentials,Test vectors,GaussianLean.Taper.gd_lem_close GaussianLean.Taper.close_exponent_identity GaussianLean.Taper.close_eps_tendsto RvKA.close_contributions RvM.gd_lem_close_all
+lem:tv-close,Lemma S25,From closeness to the hypotheses of Lemma `lem:tv-generic`,Test vectors,GaussianLean.ModelClose.norm_delta_le GaussianLean.ModelClose.epsU_le MLEJets.TvClose.tv_close_weighted_paper MLEJets.TvClose.tv_close_a_paper MLEJets.TvClose.tv_close_a_power_paper MLEJets.TvClose.tv_close_b_paper
+lem:tv-noise,Lemma S26,Noise components,Test vectors,GaussianLean.Taper.tv_noise RvKA.tv_noise_power
+lem:quL2,Lemma S27,Error in $L^2$ over a band,Test vectors,GaussianLean.Taper.lem_quL2
+lem:quclose,Lemma S28,Test vectors up to a fraction of the sampling rate,Test vectors,MLEJets.QuCloseC.quclose_a_tv_power_unif MLEJets.QuCloseC.quclose_a_tv_log_unif MLEJets.QuClose.lem_quclose_b_tv_unif MLEJets.QuCloseC.lem_quclose_c_epsU_paper MLEJets.QuCloseC.lem_quclose_c_power_paper MLEJets.QuCloseC.lem_quclose_c_log_paper
+lem:nllpr,Lemma S29,Local polynomial reproduction with small weights,Test vectors,GaussianLean.nllpr GaussianLean.isLPRWeights_nllpr GaussianLean.Taper.gd_eq_low GaussianLean.Taper.gd_lem_high_a GaussianLean.Taper.gd_lem_high_b_i GaussianLean.Taper.gd_lem_high_b_ii GaussianLean.Taper.gd_lem_high_b_iii GaussianLean.Taper.gd_lem_high_b_iv
+lem:nliid,Lemma S30,Random designs,Test vectors,AsymptoticStats.RandomDesign.lem_nliid_paper
+lem:kl-main,Lemma S31,Identifiability,Identifiability,MLEJets.TV57b.lem_kl_main_paper_57b
+cor:kl-int,Corollary S1,Integral form,Identifiability,MLEJets.TV57b.cor_kl_int_paper_57b
+prop:kl-ID,Proposition S1,Identifiability at a scale,Identifiability,MLEJets.TV57b.prop_kl_ID_paper_57b
+lem:lk-quad,Lemma S32,Likelihood algebra,Likelihood theorem,MLEJets.TrR57g.lem_tr_kl_paper_57g GaussianLean.lk_quad_score GaussianLean.lk_score_trace GaussianLean.lk_score_coords AsymptoticStats.gaussScore_mean AsymptoticStats.gaussScore_info AsymptoticStats.chaos_moment_le RvKA.psi_sum_bounds RvKA.psi_const RvM.lk_scorep
+lem:lk-bounds,Lemma S33,Consequences of the hypotheses,Likelihood theorem,MLEJets.Bridge.lem_lk_bounds_57e RvB1.lk_bounds_iii_iv_wN RvB1.lk_bounds_iii_iv_wN_grid
+lem:lk-sup,Lemma S34,Suprema of chaos fields,Likelihood theorem,MLEJets.LkSupR58g.lem_lk_sup_paper_58g
+thm:lk-main,Theorem S2,Likelihood theorem,Likelihood theorem,MLEJets.Bridge.thm_lk_main_paper_57e RvL2.lk_main_bounds RvL2.c1_eig
+cor:lk-near,Corollary S2,Near region,Likelihood theorem,MLEJets.Bridge.cor_lk_near_full_57e
+lem:remlfin,Lemma F35,Finite-rank change,Likelihood theorem,RvKA.lem_remlfin AsymptoticStats.Contrast.abs_trace_sub_proj_le
+lem:lk-pencil,Lemma F36,Finite-rank change of a pencil,Likelihood theorem,RvKA.lk_pencil_i RvKA.lk_pencil_ii
+lem:proj,Lemma S35,Projections,Likelihood theorem,GaussianLean.fieldSpan_starProjection_tendsto
+lem:condexp,Lemma S36,Conditional expectations,Likelihood theorem,GaussianLean.field_tendsto_condExp
+lem:mixing,Lemma S37,Mixing for the second chaos,Likelihood theorem,MLEJets.Mixing58b.lem_mixing_paper_58b
+thm:lk-field,Theorem S3,The field on $D$,Likelihood theorem,MLEJets.Bridge.thm_lk_field_paper_57e
+thm:lk-verify,Theorem S1,Verification,Likelihood theorem,MLEJets.Verify57c.thm_lk_verify_paper_57c MLEJets.Verify57c.thm_lk_verify_BU_57c
+lem:far-affinity,Lemma S38,Affinity and Ostrowski's theorem,Far region,RvKA.far_affinity RvKA.far_affinity_X
+lem:nlaffinity,Lemma S39,Affinity with noise,Far region,RvN.nlaffinity_X
+prop:far,Proposition S2,Far-region bound,Far region,RvN.prop_far_paper
+lem:far-lattice,Lemma S40,Separation from a band condition,Far region,GaussianLean.far_lattice_paper GaussianLean.halfSpaceLike_open GaussianLean.halfSpaceLike_lex
+lem:far-contrast,Lemma S41,Contrasts,Far region,GaussianLean.lem_far_contrast
+lem:far-brackets,Lemma S42,Brackets,Far region,MLEJets.Far56c.lem_far_brackets_paper_56c
+lem:nlbrackets,Lemma S43,Brackets with noise,Far region,RvKB.nlbrackets_paper RvN.nlbrackets_s2
+lem:far-sparse,Lemma S44,Tapered coefficients on grids,Far region,MLEJets.Far56c.lem_far_sparse_paper_56c
+lem:nlsparse,Lemma S45,Sparse coefficients,Far region,MLEJets.Far56c.lem_nlsparse_a_paper_56c MLEJets.Far56c.lem_nlsparse_b_paper_56c MLEJets.Far56c.FarSetting.classG
+cor:far,Corollary S3,Far region in the three settings,Far region,MLEJets.Far56c.cor_far_paper_56c
+thm:far-U,Theorem S4,Unknown smoothness,Far region,RvG1.thm_far_U_sub
+gd-thm:bound,Theorem S5,Design-free upper bound,General designs,MLEJets.Partials19c.gd_thm_bound_paper RvKB.gd_thm_bound_const
+gd-cor:rates,Corollary S4,Rates,General designs,MLEJets.Bridge.gd_cor_rates_paper_56b MLEJets.Bridge.gd_cor_rates_a_nolearn_56b MLEJets.Bridge.rates_a_nbhd_56b
+gd-cor:minimax,Corollary S5,Lower bound for every design and every estimator,General designs,MLEJets.Bridge.gd_cor_minimax_paper_56b
+gd-thm:lower,Theorem S6,Lower bound,General designs,MLEJets.Part1Lower.gd_thm_lower_paper MLEJets.Part1Lower.gd_cor_universal_paper
+gd-cor:universal,Corollary S6,Universality for boundary coefficients,General designs,MLEJets.Part1Lower.gd_cor_universal_paper RvKB.gd_cor_universal_matern
+gd-cor:intermediate,Corollary S7,Rates for intermediate orders,General designs,MLEJets.Bridge.gd_cor_intermediate_paper_56b
+pa-lem:verify,Lemma S46,Verification,General designs,MLEJets.Verify56b.pa_lem_verify_known_paper_56b MLEJets.Verify56b.pa_lem_verify_unknown_paper_56b
+thm:gdlan,Theorem S7,Universal local asymptotic normality,General designs,MLEJets.Bridge.P1ScoreLocal'.thm_gdlan_paper_56b
+thm:gdmle,Theorem S8,Maximum likelihood under general designs,General designs,MLEJets.Bridge.P1ScoreLocal'.thm_gdmle_a_paper_55e MLEJets.Bridge.P1ScoreLocal'.thm_gdmle_b1_paper_55e MLEJets.Bridge.P1ScoreLocal'.thm_gdmle_b2_paper_55e
+lem:gdkl,Lemma S47,Kullback-Leibler divergence under general designs,General designs,MLEJets.Bridge.P1ScoreLocal'.lem_gdkl_paper_53y
+thm:gdperiodic,Theorem S9,Periodic designs,General designs,MLEJets.Bridge.P1ScoreLocal'.gdperiodic_ev
+prop:gdpattern,Proposition S3,The constant of a periodic pattern,General designs,MLEJets.Bridge.P1ScoreLocal'.prop_gdpattern_paper_full_56n
+prop:gdconc,Proposition S4,Concentration for random designs,General designs,MLEJets.RandomDesignInfo.prop_gdconc_concrete
+prop:random,Proposition S5,Random designs,General designs,MLEJets.RandomDesignF.prop_random_F RvN.random_d_L2
+prop:quorders,Proposition S6,Exact orders on quasi-uniform designs,General designs,MLEJets.Bridge.prop_quorders_paper_56b
+lem:quadleak,Lemma S49,Quadrature error,General designs,MLEJets.QuadleakR57d.quadleak_paper_57d
+lem:quadcoup,Lemma S50,Coupling,General designs,MLEJets.QuadCoupR53e.hcoup_contPath_53e
+prop:quad,Proposition S11,Quadrature estimator against maximum likelihood,General designs,MLEJets.QuadR57d.quad_a_paper_57d MLEJets.QuadR57d.quad_b_info_paper_57d MLEJets.QuadR57d.quad_c_boundary_paper_57d MLEJets.QuadR57d.quad_d_paper_57d RvS.quad_c_boundary_designI_inv
+prop:quident,Proposition S7,"Identifiability on quasi-uniform designs, known smoothness",General designs,MLEJets.Bridge.P1ScoreLocal'.cor_verify_d_paper
+prop:qumle,Proposition S8,Unknown smoothness on quasi-uniform designs,General designs,RvKB.prop_qumle_IV MLEJets.NlBeta.NlBetaLocal.exists_extend RvN.nlbetaIVL_of_print MLEJets.NlBeta.NlBetaLocal.prop_qumle_local_law_58f
+prop:qureml,Proposition S9,REML and profile likelihood with unknown smoothness,General designs,MLEJets.Bridge.prop_qureml_bundle_56n
+lem:qucommute,Lemma S48,Decoupling of a sharp coordinate,General designs,MLEJets.TrR57g.lem_qucommute_paper_57g MLEJets.TrR57g.prodCmp_eq_57g
+prop:qucommute,Proposition S10,Boundary constant with unknown smoothness,General designs,MLEJets.Bridge.R56d.prop_qucommute_paper_56d
+cor:field,Corollary S8,The field on $D$ and the estimated nuisance,General designs,MLEJets.Bridge.P1ScoreLocal'.cor_field_paper_56b
+thm:nugget,Theorem S22,Measurement error on grids,Measurement error,MLEJets.Bridge.P1ScoreLocal'.thm_nugget_paper_56d
+prop:nlnoise,Proposition S15,"Noise variance and decoupling, every design",Measurement error,MLEJets.NlNoiseR55e.prop_nlnoise_paper_55e
+prop:nlorders,Proposition S16,Exact orders on designs with fill distance $O(n^{-1/d})$,Measurement error,MLEJets.Bridge.prop_nlorders_paper_53x
+prop:nlboundary,Proposition S17,Boundary coefficients on designs without large gaps,Measurement error,MLEJets.Bridge.P1ScoreLocal'.prop_nlboundary_paper_55e
+prop:nlkl,Proposition S18,Kullback-Leibler divergence with measurement error,Measurement error,MLEJets.Bridge.P1ScoreLocal'.prop_nlkl_paper_56d
+prop:nlregular,Proposition S19,Locally regular designs,Measurement error,MLEJets.Bridge.prop_nlregular_paper_56d
+prop:secondorder,Proposition S22,Second-order upper bound,Measurement error,MLEJets.SecondR58d.prop_secondorder_paper_58d
+prop:secondlimit,Proposition S23,Second-order limit,Measurement error,MLEJets.Bridge.prop_secondlimit_paper_58e
+prop:nlbeta,Proposition S24,Unknown smoothness with noise,Measurement error,MLEJets.NlBeta.NlBetaFamily.prop_nlbeta_paper_56n
+prop:reml,Proposition S25,,REML/BvM,MLEJets.Bridge.prop_reml_paper_53x
+prop:bvm,Proposition S26,,REML/BvM,MLEJets.Bridge.thm_bvm_paper_52h MLEJets.MeanE.MeanData.LFlat_eq_LA
+lem:semiaug,Lemma S61,,Semipar,MLEJets.SemiAug56c.lem_semiaug_paper_56c
+thm:info,Theorem S10,Information,Regular grids,MLEJets.Bridge.P3_thm_info_AB_closed
+thm:lan,Theorem S11,Local asymptotic normality,Regular grids,MLEJets.Bridge.P3FoldModelAB.P3_thm_lan_paper_AB
+thm:mle,Theorem S12,Maximum likelihood and REML,Regular grids,MLEJets.Bridge.P3FoldModelAB.P3_thm_mle_paper_L2
+lem:pc-env,Lemma S51,Envelopes for known smoothness,Regular grids,RvKB.pc_env_paper
+lem:pc-facts,Lemma S52,Grid facts,Regular grids,MLEJets.TrR57g.lem_pc_facts_paper_57g MLEJets.TrR57g.lem_pc_facts_fold_57g
+lem:pc-symb,Lemma S53,Symbol bounds,Regular grids,MLEJets.Bridge.lem_pc_symb_paper_56n
+lem:pc-lower,Lemma S54,Lower bound on grids,Regular grids,RvKB.pc_lower_paper
+lem:pc-K,Lemma S55,Identifiability on grids,Regular grids,MLEJets.Bridge.P3_lem_pc_K_grid
+lem:pc-local,Lemma S56,Local hypotheses,Regular grids,MLEJets.Bridge.P3FoldModelAB.P3_lem_pc_local_paper_E MLEJets.Bridge.P3_lem_pc_local_S_E
+lem:pc-info,Lemma F59,Information on grids,Regular grids,MLEJets.Bridge.P3_thm_info_folded_env RvKB.pc_info_gFold
+thm:infoS,Theorem S13,Information,Regular grids,MLEJets.Bridge.P3_thm_infoS' MLEJets.Bridge.P3_thm_infoS_raw
+thm:lanS,Theorem S14,Local asymptotic normality in centred coordinates,Regular grids,MLEJets.Bridge.P3_thm_lanS
+thm:gammaS,Theorem S15,The limit $\Gamma$,Regular grids,MLEJets.Bridge.thm_gammaS_paper_57a
+cor:boundsS,Corollary S11,Efficiency bounds,Regular grids,MLEJets.Bridge.cor_boundsS_paper_56a
+prop:infolimit,Proposition S12,Information of finite designs,Regular grids,MLEJets.P3_prop_infolimit MLEJets.P3_designInfo_eq_trace MLEJets.P3_prop_infolimit_paper
+thm:nuislan,Theorem S16,Local asymptotic normality at every nuisance value,Regular grids,MLEJets.Bridge.P3FoldModelABH.P3_thm_nuislan_paper_H
+thm:indep,Theorem S17,Asymptotic independence and the limit experiment,Regular grids,MLEJets.Bridge.thm_indep_paper_56e
+cor:adaptive,Corollary S12,Adaptive estimation of the jet,Regular grids,MLEJets.Bridge.cor_adaptive_paper_56a
+prop:nuisbias,Proposition S13,The score at a wrong nuisance,Regular grids,MLEJets.Bridge.P3FoldModelABH.prop_nuisbias_paper_56a
+lem:pc-nuis,Lemma F60,Nuisance hypotheses on grids,Regular grids,MLEJets.Bridge.lem_pc_nuis_paper_58a MLEJets.Bridge.centSets_near_58a MLEJets.Bridge.centSets_local_58a MLEJets.Bridge.knownSets_local_58a MLEJets.Bridge.knownSets_mle_58a
+lem:pc-norm,Lemma F61,Change of norming,Regular grids,MLEJets.Bridge.lem_pc_norm_paper_56a
+thm:jointmle,Theorem S18,Joint maximum likelihood,Regular grids,MLEJets.Bridge.P3FoldModelABH.P3_thm_jointmle_paper_H
+thm:globalmle,Theorem S19,Maximum likelihood with unknown smoothness,Regular grids,MLEJets.Bridge.grid_paper_globalmle_unknown_box MLEJets.Bridge.GlobalMLER53z.thm_globalmle_paper_53z
+thm:jointbeta,Theorem S20,Joint maximum likelihood with unknown smoothness,Regular grids,MLEJets.Bridge.centNuis_jointbeta_box_paper_J_51l MLEJets.Bridge.centNuis_jointbeta_eta_field_J_51l
+lem:pc-near,Lemma F63,The near region,Regular grids,MLEJets.Bridge.lem_pc_near_paper_57a RvP1.pc_near_sigma
+thm:onestep,Theorem S21,One-step estimator,Regular grids,MLEJets.Bridge.thm_onestep_paper_56a
+prop:uniform,Proposition S14,Uniform local expansion,Regular grids,MLEJets.Bridge.P3_prop_uniform_paper_all
+cor:onestepmatern,Corollary S13,Matérn range in $d=4$,Regular grids,MLEJets.Bridge.OneStepMaternR54c.cor_onestepmatern_paper_55d
+cor:onestepdle3,Corollary S14,"Matérn, $d\le 3$, fixed range",Regular grids,MLEJets.Bridge.OneStepMaternR54c.cor_onestepdle3_paper_55d
+lem:bandmatern,Lemma S57,Band condition for the Matérn family,Regular grids,MLEJets.lem_bandmatern

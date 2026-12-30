@@ -1,0 +1,6 @@
+gamma = 0.5, nugget variance 0.1: diagonal entries (log mu0, mu1, nugget), exact / Whittle
+n=  250  tau    16.34    16.09   mu1  1.066  0.799   nug   8009.0   8031.0   mu1_eff  0.426  0.281
+n=  500  tau    22.72    22.48   mu1  1.125  0.854   nug  18498.4  18521.8   mu1_eff  0.499  0.332
+n= 1000  tau    31.82    31.57   mu1  1.184  0.910   nug  40697.1  40721.3   mu1_eff  0.568  0.383
+n= 2000  tau    44.73    44.48   mu1  1.241  0.965   nug  86768.4  86793.0   mu1_eff  0.634  0.435
+n= 4000  tau    63.04    62.79   mu1  1.298  1.021   nug 181236.8 181261.6   mu1_eff  0.698  0.487

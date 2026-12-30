@@ -1,0 +1,59 @@
+\section{Part II: with measurement error}\label{sec:part2}\label{sec:part2gen}\label{sec:part2grid}
+This part adds measurement error: Theorem~\ref{thm:main3} for any design and Theorem~\ref{thm:main4} for regular grids. As in Part~I, the aim is to find the Fisher information, which gives both the convergence
+rate and the asymptotic variance.
+The data are $Y(t)+\epsilon_t$ at $n$ locations $t$ in $D$,
+not necessarily distinct, where the $\epsilon_t$ are independent $\mathcal N(0,\sigma_\epsilon^2)$ variables independent of $Y$, with $\sigma_\epsilon^2>0$ unknown.
+
+\paragraph{Summary of Theorem~\ref{thm:main3} (any design, with measurement error)} The theorem answers the three questions of Theorem~\ref{thm:main1} again. Part~(a): how
+much can a design tell us? The sampling frequency is still $n^{1/d}$, but above a lower frequency, the \emph{noise frequency}, the variation of the field is smaller than the measurement error, so the data carry information about the
+field only up to it. Every rate of Theorem~\ref{thm:main1} therefore slows down: the standard error of the leading term is of order
+$n^{-d/(4\beta)}$ instead of $n^{-1/2}$, that is $n^{-1/4}$ for the Ornstein--Uhlenbeck process, the rate of \citet{ChenSimpsonYing2000}, and $n^{-1/3}$ for the Mat\'ern model with $\nu=1/2$ in $d=2$; at the
+boundary order the rate stays logarithmic and only the constant changes. The noise variance itself is learned at the usual rate $n^{-1/2}$, and does not interfere with the jet. Designs without large gaps attain these
+orders. Apart from the noise variance and the boundary order, only these orders are explicit: the asymptotic variances are the inverse of the exact information of the design at hand, computed numerically,
+and on grids the asymptotic variances can be computed explicitly (Theorem~\ref{thm:main4}). The slower rates are a limit of the data, which no estimator can beat, not a weakness of maximum likelihood. Part~(b): on designs without large gaps, Theorem~\ref{thm:efficiency} applies, so the one-step estimator and maximum likelihood are efficient.
+Part~(c): the same holds when the smoothness is estimated as well; as in Part~I, the leading term is then taken at a reference frequency, now the noise frequency instead of the sampling frequency.
+
+\noindent In the theorem, $N_n$ is the noise frequency, of order $n^{1/(2\beta)}$. We write $\tjetu{\epsilon}=(\tjet,\sigma_\epsilon^2)$ for the jet terms together with the noise variance. The fourth and fifth
+conditions of Section~\ref{sec:setting} carry over (Assumptions~\ref{S-ass:infoeps} and~\ref{S-ass:identeps}): the information about each jet term and about the noise variance is as large as the model allows up to $N_n$, and the likelihood has no distant
+near-maximisers.
+
+\begin{theorem}[Any design, with measurement error]\label{thm:main3}\label{thm:part2}
+Let the conditions of Section~\ref{sec:setting} hold, with $\log f$ varying slowly in frequency at the truth.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Information.}
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Bounds for every design.} No set of $n$ locations gives more information than the frequencies up to $N_n$ carry: of order $N_n^d$ about the leading term of the jet, of order $N_n^{d-2\gamma_j}$ about a
+term of order $\gamma_j<d/2$, at most $\kappa_J\frac d{2\beta}\log n\{1+o(1)\}$ about a term of the boundary order, with $\kappa_J$ as in Theorem~\ref{thm:main1}, and at most
+$n/(2\sigma_\epsilon^4)$ about the noise variance. Since information limits precision, no estimator of a term of the boundary order, on any design, can have mean squared error below
+$2\beta/(d\kappa_J\log n)$, the inverse of this bound, uniformly near the truth.
+\item \emph{The noise variance.} On every design it is learned as well as if the measurement errors were observed directly, with information $n/(2\sigma_\epsilon^4)\{1+o(1)\}$. With the smoothness known, estimating
+it does not affect the jet terms whose information is as large as the model allows, nor do they affect it.
+\item \emph{Designs without large gaps.} With the smoothness known, on designs without large gaps the information about every jet term is as large as the model allows. At the boundary order this holds on a
+wider class of designs, also when the other coordinates and the noise variance are estimated.
+\end{enumerate}
+\item \emph{Efficiency: known smoothness.} When the information is as large as the model allows, no estimator of the jet and the noise variance does better than the bound of Theorem~\ref{thm:efficiency}, whatever the value of the
+nuisance, and the one-step estimator attains it. So does maximum likelihood, with the nuisance fixed or maximised jointly, when the likelihood has no distant near-maximisers.
+\item \emph{Efficiency: unknown smoothness.} On designs without large gaps, and for models that include the Mat\'ern family in every dimension, (a)(iii) and~(b) hold with the smoothness estimated, for the leading term
+taken at the noise frequency. In particular, maximum likelihood over all parameters jointly, the nuisance and the noise variance included, is efficient.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Precise conditions and proof.} Section~\ref{S-sec:outline-thm4} of the Supplementary Material.
+
+\noindent For the isotropic Mat\'ern model with a nugget, $\log\phi$ is therefore learned at rate $n^{-d/(4\beta)}$, the rate found by \citet{ChenSimpsonYing2000} for the Ornstein--Uhlenbeck process and by
+\citet{TangZhangBanerjee2021} on grids in $d\le3$; in $d=4$ the bound for $\alpha^2$ is larger by the factor $\beta/2$ than without noise. On the designs of \citet{QaqishBanerjeeLi2026b}, with Gaussian errors, the
+theorem adds local asymptotic normality, the efficiency bound and efficient estimators (Section~\ref{S-sec:complements}).
+
+\paragraph{Summary of Theorem~\ref{thm:main4} (regular grids, with measurement error)} As is the case in Theorem~\ref{thm:main2}, we show that on a grid the information has an explicit form:
+it is approximated by the Whittle information of the noisy data, whose folded spectral density is $f_h+\sigma_\epsilon^2(h/2\pi)^d$. With Theorems~\ref{thm:efficiency} and~\ref{thm:part2}, this gives the asymptotic variances explicitly. We write $\tilde I^\epsilon_h$ for this Whittle information, defined as in Section~\ref{sec:part1}
+with the noisy folded density and the noise variance as a coordinate, and require it to satisfy the same growth and nondegeneracy condition, with the bound of the second condition of Section~\ref{sec:setting} multiplied by the fraction of signal in the noisy density.
+
+\begin{theorem}[Regular grids, with measurement error]\label{thm:main4}\label{thm:gridnoise}
+Let the data on the grid carry measurement error, with the smoothness known and no nuisance, under the conditions of Theorem~\ref{thm:main2} with $\tilde I^\epsilon_h$ in place of $\tilde I_h$.
+Theorems~\ref{thm:efficiency} and~\ref{thm:part2} apply. In addition, as $h\to0$, the Whittle information $\tilde I^\epsilon_h$ approximates the Fisher information of the grid data. Therefore the asymptotic variances can be computed explicitly. The leading term of the jet has information of order $N_n^d\asymp n^{d/(2\beta)}$, a
+coordinate of the boundary order of order $\log n$, and the noise variance $n/(2\sigma_\epsilon^4)\{1+o(1)\}$.
+\end{theorem}
+\noindent\emph{Precise conditions and proof.} Section~\ref{S-sec:outline-thm5} of the Supplementary Material.
+
+\noindent For example, for the Ornstein--Uhlenbeck process with the range known, observed at $n$ equally spaced points of $[0,1]$, $n^{1/4}(\hat\phi-\phi)$ has
+asymptotic variance $2^{5/2}\sigma_\epsilon\phi^{3/2}$, the constant of \citet{ChenSimpsonYing2000} (Section~\ref{S-sec:comp-part2}).

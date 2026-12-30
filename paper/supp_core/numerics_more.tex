@@ -1,0 +1,34 @@
+\section{Further numerical results}\label{sec:num:more}
+This section contains two numerical studies that the simulation study summarises in one sentence each (Section~\ref{sec:num:joint}): maximum likelihood against the quadrature version of the spectral moment estimator
+off the grid, and checks under scattered designs, unknown smoothness and misspecification. The tables behind them are in Section~\ref{F-app:numerics}.
+
+\subsection{Maximum likelihood and the quadrature estimator off the grid}\label{sec:num:quad}
+We illustrate Corollary~\ref{cor:quad} with the Mat\'ern model on $[0,1]$, $\nu=1/2$ and $3/2$ known, inverse range $\alpha=4$ and $\phi=1$, on a grid, a
+jittered grid (jitter $1/2$), a stratified design and independent uniform points, $n=100,\dots,1600$, $1000$ replicates with a new design each time. Maximum
+likelihood for $\tau=\log\phi$ holds the range at the truth or at the wrong value $\alpha_b=6$. The quadrature estimator is that of
+\citet{Castruccio2026} with weights $1/n$, fitted on the band $N=h^{-a}$ with $a$ at $95\%$ of the threshold of Corollary~\ref{cor:quad} (for the
+jittered grid, which the corollary does not cover, the stratified threshold). Figure~\ref{fig:quad} shows the standard deviations. Maximum likelihood is
+within $4\%$ of the bound $(2/n)^{1/2}$ on every design for $n\ge400$, with either range. On the grid the quadrature estimator loses a constant
+factor of about $2$ in standard deviation, and one Fisher-scoring step removes it. Off the grid the loss grows with $n$, like $n^{(1-a)/2}$:
+at $n=1600$ the quadrature estimator is $8$, $8$ and $20$ times less precise than maximum likelihood on the jittered, stratified and uniform designs for
+$\nu=1/2$, and $20$, $20$ and $26$ times for $\nu=3/2$. For $\nu=1/2$ on the jittered and stratified designs ($a=0.633$), one Fisher-scoring step
+from it reduces the gap to a factor of about $2$ at $n=1600$ ($2.1$ and $2.0$, from $3.4$ and $2.7$ at $n=400$), and the factor is still decreasing. For
+$\nu=3/2$ ($a=0.439$ on these designs) and for independent points ($a=0.380$ and $0.211$) the step does not close the gap: at $n=1600$ the one-step
+estimator is $12$ to $35$ times less precise than maximum likelihood. This failure is specific to the step in $\tau$. With the range fixed the model is a scale
+family, so a scoring step in $\phi$ returns the maximum likelihood estimate exactly from any pilot, whereas the step in $\tau$ differs from it by $e^\delta-1-\delta\approx\delta^2/2$,
+$\delta=\hat\tau_{\mathrm{ML}}-\tilde\tau$; this is $o(n^{-1/2})$ only if the pilot error is $o(n^{-1/4})$, as that of the quadrature estimator, of order $n^{-a/2}$, is when $a>1/2$. On the full band $N\asymp1/h$ the
+quadrature estimator is biased, by the low-frequency leakage of Proposition~\ref{prop:quad}(d). Details are in Section~\ref{F-sec:numerics:quad} and Table~\ref{F-tab:quad}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\textwidth]{figures/irregular_mle_vs_quad}
+\caption{Mat\'ern on $[0,1]$, $\nu=1/2$ (top) and $3/2$ (bottom) known: standard deviation of the estimators of $\tau=\log\phi$ against $n$ on four designs,
+for maximum likelihood, the quadrature estimator on its admissible band, and one Fisher-scoring step from it, with the bound $(2/n)^{1/2}$.}\label{fig:quad}
+\end{figure}
+
+\subsection{Scattered designs, unknown smoothness and misspecification}\label{sec:num:general}
+Section~\ref{F-sec:numerics:general} checks the newer results numerically in $d=1$. The exact information about the smoothness has the predicted order, $n$ without noise and $n^{1/(2\beta)}$ with
+noise, on grids, jittered grids and independent uniform points, with a design-dependent constant without noise and nearly the same constant for all three designs with noise; and
+REML loses nothing asymptotically. When the truth is a mixture of exponential covariances, which has the same jet as the exponential working model but is not in it, the normalised
+maximum likelihood error of the microergodic parameter is close to standard normal, whether the range is fixed at $1$ or $5$ or estimated: its standard deviation is within $6\%$ of
+one throughout, and its mean, $0.2$ at $n=1000$ with the range fixed at $5$ (about six Monte Carlo standard errors), decreases to within Monte Carlo error by $n=10^5$. When the truth has an extra term of relative order $\frac14<d/2$, which the working model cannot represent, the normalised error drifts upward, at the rate $n^{1/4}$ asymptotically, as
+Corollary~\ref{thm:semipar} says it must.

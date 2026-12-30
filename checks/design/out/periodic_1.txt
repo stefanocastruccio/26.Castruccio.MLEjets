@@ -1,0 +1,10 @@
+design                         n     exact I11  Whittle I11   exact Ieff  Whittle Ieff
+grid (p=1)                    1000      16.773      16.430        2.249        2.024
+grid (p=1)                    2000      23.662      23.315        3.172        2.928
+grid as two-point pattern     1000      16.773      16.430        2.249        2.024
+grid as two-point pattern     2000      23.662      23.315        3.172        2.928
+p=2, offsets 0.2,0.8          1000      16.400      16.061        2.341        2.114
+p=2, offsets 0.2,0.8          2000      23.137      22.793        3.301        3.055
+p=4 random                    1000      14.754      14.419        3.492        3.253
+p=4 random                    2000      20.811      20.470        4.925        4.667
+done1

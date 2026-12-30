@@ -1,0 +1,44 @@
+\section{Application to daily temperature}\label{sec:application}
+We use a year of daily station temperatures to see which predictions of the theory are visible in real data. The analysis has three parts. First, we fit the Mat\'ern model with a nugget and, with the
+parameters estimated, simulate Gaussian data from the fitted model on the same station layouts. We therefore have a simulation study with known truth at the sample sizes and designs of the data, which
+shows what is learned and what is not, separately from the effects of the data. In the same part, we also analyse the real data as a diagnostic of the fitted model. Second, to compare maximum likelihood with the spectral moment
+estimator in the setting where the theory covers both, we simulate from the fitted model with the nugget set to zero. Third, we fit to the observed temperatures other models with the same jet but different
+lower-order terms: two mixtures of Mat\'ern covariances and, with the smoothness unknown, the Mat\'ern and the generalised Cauchy model. The aim is not to find the best-fitting model, but to check that what is
+learned does not depend on the choice of model.
+Controlled simulations on grids, without measurement error and with unknown smoothness, are in Section~\ref{S-sec:numerics} of the Supplementary Material.
+
+\paragraph{Data and design} We use the daily maximum temperature in 2024 from the Global Historical Climatology Network-Daily database \citep{Menne2012}, at stations read in the
+morning, so that all record the same 24-hour window, in a flat rectangle of $940\times1720$~km on the central plains of the United States, within one time zone. We subtract a station
+climatology fitted to 2014--2023 and remove erroneous stations and $1.2\%$ of the remaining readings; about $587$ irregularly placed stations remain per day (between $550$ and $611$, as not every station reports every day). Each of the $366$ days is a replicate with its own parameters, and within a day a random
+ordering of the stations gives nested designs with fractions $1/16$, $1/8$, $1/4$, $1/2$ and $1$ of them ($n\approx37$ to $587$): a fixed region observed ever more densely. On each design we fit by REML
+a linear mean and a Mat\'ern covariance with a nugget, with $\nu$ fixed at $1$, close to its estimates on these data. The nugget ($\hat\sigma_\epsilon^2\approx0.5\,^\circ$C$^2$) hides the field at
+the highest frequencies the stations sample. We are therefore in the setting of Theorem~\ref{thm:main3}, measurement error on an irregular design. The only jet term is $\log\phi$, the noise variance $\sigma_\epsilon^2$ is estimated with it, the range is a nuisance, and the variance of
+$\log\hat\phi$ is asymptotically of order $n^{-d/(2\beta)}=n^{-1/2}$.
+
+\paragraph{Part 1: infill asymptotics for the Mat\'ern model} For each day we estimate the parameters, simulate four independent realisations with these parameters, and analyse them exactly as the real data. In this setting the theory predicts that only $\log\phi=\log(\sigma^2\alpha^2)$ is learned, while estimating the range leads to a random limit, not to the
+true value. Because the estimates of $\log\phi$ and of the range are asymptotically independent, and $\log\hat\sigma^2=\log\hat\phi-2\log\hat\alpha$, the errors of $\log\hat\sigma^2$ and $\log\hat\alpha$ must be negatively correlated, with a correlation
+tending to $-1$ asymptotically. We observe this in the simulation: on every design, the correlation computed from the standard deviations of the errors of $\log\hat\phi$ and $\log\hat\alpha$,
+treating these as independent, matches the observed one, from $-0.94$ with the fewest stations to $-0.99$ with all of them. The error of $\log\hat\phi$ keeps shrinking as stations are added, while those of $\log\hat\alpha$ and
+$\log\hat\sigma^2$ level off (Figure~\ref{fig:temp}(a)), and the real data show the same pattern. In practice, this study implies that $\log\hat\phi$ should be
+reported with its interval, and $\hat\sigma^2$ and $\hat\alpha$ not separately.
+
+The analysis above used simulated data, where the truth is known. On the real data it is not, but the model still predicts how much the estimate of $\log\phi$ should change
+when stations are removed, and if the model is correct the observed changes match this prediction, as they do in the simulation. A discrepancy indicates that the model is misspecified. On the real data the changes
+are about $1.3$ times larger than predicted, so the assumption of a stationary Mat\'ern field is not quite supported by the data: as one would expect, stationarity is not tenable over so large a domain (details in Section~\ref{S-sec:comp-application} of the Supplementary Material).
+
+\paragraph{Part 2: maximum likelihood against the spectral moment estimator} Corollary~\ref{cor:closedform}, with its extension to irregular designs in Section~\ref{sec:closedformgrid}, predicts that the spectral moment estimator of
+\citet{Castruccio2026} is less efficient than maximum likelihood, and increasingly so as $n$ grows. The spectral moment estimator assumes no measurement error, so we verify the corollary on fields simulated as above but with the nugget set to zero, on the same
+stations and designs, on two bands of frequencies: a narrow band, as close to that of the corollary as these sample sizes allow, and a wide band set by the station spacing. The prediction holds (Figure~\ref{fig:temp}(b)):
+from about $70$ stations on, the standard deviation of maximum likelihood is very close to the standard error predicted by the theory, while the standard deviation of the spectral moment estimator decreases only slowly, so that the ratio of the two grows with $n$, as the corollary predicts. With measurement error, outside the corollary, the gap is smaller but also grows with $n$, in the simulation and
+in the real data alike (Section~\ref{S-sec:comp-application} of the Supplementary Material).
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\textwidth]{figures/temperature_plains}
+\caption{Daily maximum temperature, 366 days of 2024; simulations are on the real station layouts; $\phi=\sigma^2\alpha^2$ ($\nu=1$). (a) SD across days of the error (estimate minus that day's true value) of the maximum likelihood
+estimates of $\log\sigma^2$, $\log\alpha$ and $\log\phi$, pooling four simulated realisations per day. (b) SD across days of the error of $\log\hat\phi$ in the simulation without measurement error, for maximum likelihood, the spectral moment estimator on a narrow and on a wide band of frequencies (`spectral, narrow' and `spectral, wide'), and its exact standard error from the theory (dashed). Bars are $95\%$ bootstrap intervals over days.}\label{fig:temp}
+\end{figure}
+
+\paragraph{Part 3: same jet, different models} The theory is not specific to the Mat\'ern model: asymptotically, models that share the jet learn it equally well, whatever their lower-order terms. To check this, on the same days and designs we also fit
+other models with the same jet as the Mat\'ern model: two mixtures of Mat\'ern covariances and, with the smoothness unknown, the generalised Cauchy model \citep{GneitingSchlather2004}, compared with the Mat\'ern model with the smoothness unknown. The models fit the data equally well: their maximised log-likelihoods differ from the Mat\'ern by less than one unit on most days, and they predict left-out stations equally well (Table~\ref{S-tab:tempmodels} of the Supplementary Material). Their estimates agree where the theory says they should: the smoothness and the leading term of the jet agree across models, typically within one standard error, whereas the fitted ranges differ by a factor of up to four. On some days the models differ by more than their standard errors suggest, because with measurement error the leading term of the jet is learned slowly (Theorem~\ref{thm:main3}).
+
+\paragraph{Practical recommendations} Fit all parameters jointly by maximum likelihood and report only the parameters that can be learned from the jet (for the Mat\'ern model in $d\le3$, $\log\phi$), with confidence intervals from the exact Fisher information, computed with the range estimated jointly: at these sample sizes this matches the observed variability, while the asymptotic variance and the information with the range fixed are too small (Section~\ref{S-sec:comp-application} of the Supplementary Material). The range, or the variance and the range separately, should not be reported with an interval. When maximum likelihood is too costly, one or two Fisher-scoring steps from the spectral moment estimator suffice on a grid without measurement error. The intervals rely on the model, so its fit should be checked on the data, as above.

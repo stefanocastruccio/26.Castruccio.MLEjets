@@ -1,0 +1,5 @@
+random offsets, p per cell, n = 1000: mean (sd over 6 draws) of raw and efficient Whittle information
+p=  8  raw 14.378 (1.072)  eff 2.870 (0.517)
+p= 16  raw 14.772 (0.480)  eff 2.567 (0.155)
+p= 32  raw 14.663 (0.256)  eff 2.590 (0.080)
+p= 64  raw 14.535 (0.355)  eff 2.647 (0.113)

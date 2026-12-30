@@ -1,0 +1,5 @@
+n=  250  corr(tau_c score, L)=-0.0890  corr(beta_c score, L)=-0.3475  Var(L quad part)=1.5665  ||Delta(W-B0)||_HS=0.5370
+n=  500  corr(tau_c score, L)=-0.0630  corr(beta_c score, L)=-0.2826  Var(L quad part)=1.5687  ||Delta(W-B0)||_HS=0.4448
+n= 1000  corr(tau_c score, L)=-0.0446  corr(beta_c score, L)=-0.2259  Var(L quad part)=1.5698  ||Delta(W-B0)||_HS=0.3607
+n= 2000  corr(tau_c score, L)=-0.0315  corr(beta_c score, L)=-0.1781  Var(L quad part)=1.5704  ||Delta(W-B0)||_HS=0.2876
+n= 4000  corr(tau_c score, L)=-0.0223  corr(beta_c score, L)=-0.1389  Var(L quad part)=1.5707  ||Delta(W-B0)||_HS=0.2263

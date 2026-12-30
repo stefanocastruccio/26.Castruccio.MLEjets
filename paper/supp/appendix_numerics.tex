@@ -1,0 +1,336 @@
+\section{Exact information computations}\label{app:numerics}
+This appendix reports the numerical checks: exact Fisher information matrices on grids for the first-order theory of Sections~\ref{sec:known}--\ref{sec:nuisance},
+the constants and band conditions used in the proofs with unknown smoothness, simulations of the one-step and joint maximum likelihood estimators, exact information under general
+designs and with measurement error, and simulations under misspecification. The code for these computations and for Section~\ref{sec:numerics} is in the folder \texttt{checks} of the
+repository accompanying the paper, and every number quoted below is taken from an output file stored there (folder \texttt{out} of each check, or \texttt{checks/known/*.out}).
+
+\begin{remark}[Finite samples]\label{rem:finite}
+The first-order limits are approached slowly in two respects. In a boundary coordinate the exact information exceeds the Whittle information by
+an amount that is still large at practical sample sizes: by a factor of about two at $n=4096$ for a boundary coefficient in $d=2$
+(Section~\ref{sec:numerics:known}). And the decoupling of a boundary coordinate from the other coordinates, and from a misspecified nuisance, is only
+logarithmic. For inference, the exact information $I_h$ should be used rather than its limit (at the estimate with the nuisance fixed this is covered by Theorem~\ref{M-thm:efficiency}(b); with the
+nuisance estimated jointly only when $\tau$ is the only jet coordinate), and in the one-step estimator
+the exact information gives a better step than the Whittle information.
+\end{remark}
+
+\subsection{Known smoothness}\label{sec:numerics:known}
+We compute $I_h$ exactly (dense Cholesky factorisation) and $\tilde I_h$ by folding, for $f=(1+|\omega|^2)^{-p_0}+(1+|\omega|^2)^{-p_0-
+\gamma/2}$ on $[0,1]^d$, with $\theta=(\mu_0,\mu_1)$ the two coefficients.
+\begin{center}
+\begin{tabular}{rcc|rcc}
+\multicolumn{3}{c|}{$d=1$, $p_0=1$} & \multicolumn{3}{c}{$d=2$, $p_0=2$, $\gamma=0.5$}\\
+$n$ & $I_{22}/\tilde I_{22}$, $\gamma=0.25$ & $I_{22}/\tilde I_{22}$, $\gamma=0.5$ & $n$ & $I_{11}/\tilde I_{11}$ & $I_{22}/\tilde I_{22}$\\\hline
+250 & 1.018 & 1.128 & 256 & 0.982 & 1.173\\
+1000 & 1.009 & 1.101 & 1024 & 0.993 & 1.106\\
+4000 & 1.004 & 1.082 & 4096 & 0.997 & 1.064
+\end{tabular}
+
+\smallskip
+$d=2$, $p_0=2$, $\gamma=1=d/2$: $I_{22}/\tilde I_{22}=2.22,\ 2.07,\ 1.94$ at $n=256,1024,4096$, with $I_{22}-\tilde I_{22}\approx0.27$--$0.31$.
+\end{center}
+In $d=1$ the difference $I_{22}-\tilde I_{22}$ is about $0.09$ at every $n$, so the relative error is $O(1/\tilde I_{22})$; at $\gamma=d/2$ it
+decays like $1/\log n$, as Theorem~\ref{thm:info} allows. In the boundary case the $O(1)$ excess is not negligible at practical sample sizes: for $d=2$, $\gamma=1$, the exact information is still about twice the Whittle information at $n=4096$. First-order Whittle approximations to the variance of the boundary coefficient therefore overstate it (they are conservative) in finite samples, and the exact $I_h$ should be used for inference.
+\subsection{Unknown smoothness}\label{sec:numerics:unknown}
+For $d=1$, $D=[0,1)$ and $f=e^\tau\{(1+\omega^2)^{-\beta}+\theta(1+\omega^2)^{-\beta-1/4}\}$, with $\beta_0=\theta_0=1$, the coefficient $\theta$ has
+the boundary order $\gamma=1/2$. The exact information in centred coordinates compares with the
+folded Whittle information as follows (\texttt{checks/unknown/info\_beta\_d1.py}, output \texttt{out/info\_beta\_d1\_g05.txt}; the closed-form value below is from \texttt{rho0\_d1.py} and the
+large-$n$ Whittle values from \texttt{whittle\_log.py}, outputs in the same folder).
+\begin{center}
+\begin{tabular}{rcccc}
+\toprule
+$n$ & $I_{\tau\tau}/\tilde I_{\tau\tau}$ & $I_{\theta\theta}/\tilde I_{\theta\theta}$ & $I_{\beta\beta}/\tilde I_{\beta\beta}$ & $(\Delta \tilde I\Delta)_{\tau\beta}$\\\midrule
+250 & 1.000 & 1.128 & 1.059 & $-0.348$\\
+1000 & 1.000 & 1.101 & 1.025 & $-0.347$\\
+4000 & 1.000 & 1.082 & 1.010 & $-0.347$\\\bottomrule
+\end{tabular}
+\end{center}
+The smoothness ratio tends to $1$ roughly like $n^{-2/3}$, and the boundary ratio like $1/\log n$. The $(\tau^{\mathrm c},\beta)$ entry agrees with the
+closed-form value $-0.3478$. In the Whittle matrix computed for very large $n$, the boundary--smoothness
+correlation is $0.34$, $0.29$ and $0.23$ at $n=10^4,10^8,10^{12}$, tending to zero like $(\log n)^{-1/2}$ only asymptotically: the cross entry $\tilde I_{\theta\beta}/\tilde I_{\beta\beta}^{1/2}$ is itself still increasing at these $n$
+($0.294$, $0.383$, $0.456$, $0.472$, $0.475$ at $n=10^3,10^4,10^6,10^8,10^{12}$), and the correlation even rises between $n=10^3$ and $10^4$ ($0.309$ to $0.341$; Remark~\ref{rem:slow}).
+
+\subsection{Nuisance parameters}\label{sec:numerics:nuisance}
+For $d=1$ and $f=e^\tau(a+\omega^2)^{-\beta}$, with $\beta_0=1$, $a_0=1$, the range $a$ is a nuisance. Under $P_0$, we compare the jet scores with
+the log-likelihood ratio $L_h$ of the change $a_0=1\to a=4$ (\texttt{checks/nuisance/a3\_nuisance\_d1.py}, output \texttt{out/a3\_nuisance\_d1.txt}, which also has $n=500,2000$).
+\begin{center}
+\begin{tabular}{rcccc}
+\toprule
+$n$ & $\mathrm{corr}(Z_{h,\tau},L_h)$ & $\mathrm{corr}(Z_{h,\beta},L_h)$ & variance of $L_h$ & score stability\\\midrule
+250 & $-0.089$ & $-0.348$ & 1.566 & 0.537\\
+1000 & $-0.045$ & $-0.226$ & 1.570 & 0.361\\
+4000 & $-0.022$ & $-0.139$ & 1.571 & 0.226\\\bottomrule
+\end{tabular}
+\end{center}
+Here ``variance of $L_h$'' is the variance of its quadratic part under $P_0$, and ``score stability'' is $\|\Delta_{\beta\beta}(W-B_0)\|_\HS$ from
+the proof of Theorem~\ref{thm:nuislan}(c) for the smoothness score. The correlations vanish, at rate $n^{-1/2}$ for the leading coefficient
+and roughly $n^{-1/2}\log n$ for the smoothness, as Theorem~\ref{thm:indep}(b) requires. The variance of $L_h$ converges, as it must for
+equivalent laws (Theorem~\ref{thm:indep}(a)). The score-stability quantity tends to $0$ slowly.
+
+\subsection{The constant $\rho_0$}
+The constant $\rho_0$ of Theorem~\ref{thm:gammaS} is $-0.348$ for $d=1$, $\beta_0=1$, by quadrature of the folded series ($-0.3478$; \texttt{checks/unknown/rho0\_d1.py}), and $-0.968$ for $d=4$,
+$\nu=1/2$, by Monte Carlo integration over $[-\pi,\pi)^4$ with $2\times10^5$ frequencies, with the aliasing series summed over $|q|_\infty\le Q$ and the remaining tail replaced by its integral
+(\texttt{checks/unknown/gamma\_tb\_d4.py}, output \texttt{out/gamma\_tb\_d4.txt}): the computed values are $-0.9683$, $-0.9682$ and $-0.9682$ for $Q=2,3,4$, each with Monte Carlo standard error
+$0.0002$. The same frequencies are used for every $Q$, so the agreement across $Q$ shows that the truncation error is below $10^{-4}$, while the value itself is determined only to about
+$\pm5\times10^{-4}$. Without the tail correction, $Q=2$ gives $-0.9719$: the truncation biases $\rho_0$ by about $-0.004$, because the folded series converges slowly in $d=4$.
+
+\subsection{One-step simulation}\label{sec:numerics:onestep}
+Table~\ref{tab:onestep} gives the numbers behind Figure~\ref{fig:onestep}, together with a second Fisher-scoring step. The column ``fb'' counts
+the replicates in which the Gauss--Newton refinement of the spectral moment estimator returned a nonpositive leading coefficient and the
+Whittle-profile value was kept instead. A scoring step that would leave the parameter set ($\nu\in[0.05,3]$) is halved (the number of halvings was not recorded).
+Two restrictions affect the table. The spectral moment estimator restricts $\nu$ to the grid range $[0.2,0.8]$, that is $\hat\beta\in[1.2,1.8]$, and its value is clipped to that range; it sits at the
+clip in $75$ of $300$ replicates at $m=16$ ($22$ at $\hat\beta=1.2$, $53$ at $1.8$), $6$ of $300$ at $m=24$, $1$ of $200$ at $m=32$ (all at $1.8$) and none at $m=40$
+(\texttt{checks/onestep/out}), so the column ``closed'' is the standard deviation of this truncated estimator, which can differ from that of an unrestricted one, notably at $m=16$. Maximum likelihood is computed over $\beta\in[\beta_0-0.4,\beta_0+0.4]$; no replicate reached that boundary.
+\begin{table}[ht]
+\centering\small
+\input{tables/onestep_d2}
+\caption{Mat\'ern, $d=2$, $\nu=1/2$ unknown, inverse range held at $\alpha_b=6$ (truth $\alpha=4$): standard deviations of the spectral moment estimator
+(closed; $\hat\nu$ clipped to $[0.2,0.8]$, which binds in $75$, $6$, $1$, $0$ replicates at $m=16,24,32,40$), one and two Fisher-scoring steps from it (one, two), maximum likelihood (ML, over
+$|\beta-\beta_0|\le0.4$), and the bound from the exact information.}\label{tab:onestep}
+\end{table}
+
+\subsection{Joint maximum likelihood}\label{sec:numerics:joint}
+Table~\ref{tab:jointmle} gives the results of Section~\ref{sec:num:joint}.
+\begin{table}[ht]
+\centering\small
+\input{tables/jointmle_d2}
+\caption{Mat\'ern, $d=2$, $\nu=1/2$ known, truth $\alpha=4$, $\phi=1$: maximum likelihood of $\tau=\log(C_\nu\phi)$ with the inverse range estimated jointly
+(joint) or fixed at $\alpha_b=6$; standard deviation and bias of $\hat\tau$, the bound $(2/n)^{1/2}$, quartiles of the joint estimate $\hat\alpha$, and the
+correlation of $\hat\tau$ (joint) with $\log\hat\alpha$.}\label{tab:jointmle}
+\end{table}
+
+\subsection{The band condition for the Mat\'ern family}\label{sec:numerics:annulus}
+Lemma~\ref{lem:bandmatern} proves the band condition for every $d$ and $\nu$. An earlier version of Example~\ref{ex:globalmatern} used instead the stronger slope inequality $g_b(w)=r\,\partial_r\partial_b\log\Psi_b(w)\le-c$ on the annulus $\pi/4\le|w|\le\pi/2$, where $r=|w|$ and
+$\Psi_b(w)=\sum_q|w+2\pi q|^{-2b}$. Near $b=d/2$ the series converges slowly and most of $\Psi_b$ comes from large $|q|$, so a plain truncation is
+badly biased. In $d=1$ we use the exact expression through the Hurwitz zeta function. In $d\ge2$ we sum over $|q|_\infty\le Q$ and replace the rest by
+its integral, at two values of $Q$; the maxima agree to within $10^{-3}$ (\texttt{checks/globalmle/out/annulus.txt}). Derivatives are central differences, the maximum is over $9$ radii and,
+for $d\ge2$, $62$ directions (one direction in $d=1$), and the script is \texttt{checks/globalmle/annulus\_check.py}. The maxima of $g_b$ are:
+\begin{center}\small
+\begin{tabular}{lrrrrrrrr}\toprule
+$b-d/2$ & $0.005$ & $0.02$ & $0.1$ & $0.2$ & $0.5$ & $1$ & $3$ & $10$\\\midrule
+$d=1$ & $-3.65$ & $-3.61$ & $-3.42$ & $-3.21$ & $-2.41$ & $-2.06$ & $-2.00$ & $-2.00$\\
+$d=2$ & $-9.67$ & $-9.07$ & $-6.76$ & $-3.78$ & $-2.25$ & $-2.03$ & $-2.00$ & $-2.00$\\
+$d=3$ & $-28.1$ & $-23.0$ & $-5.01$ & $-2.77$ & $-2.08$ & $-2.01$ & $-2.00$ & $-2.00$\\
+$d=4$ & $-83.0$ & $-21.4$ & $-2.90$ & $-2.21$ & $-2.02$ & $-2.00$ & $-2.00$ & $-2.00$\\
+$d=5$ & $-71.0$ & $-6.83$ & $-2.19$ & $-2.04$ & $-2.00$ & $-2.00$ & $-2.00$ & $-2.00$\\
+$d=6$ & $-15.9$ & $-2.88$ & $-2.03$ & $-2.01$ & $-2.00$ & $-2.00$ & $-2.00$ & $-2.00$\\\bottomrule
+\end{tabular}
+\end{center}
+The values tend to $-2$ from below as $b$ grows. This agrees with an expansion: writing $\ell_q=\log|w+2\pi q|^2$, $\rho_q=r\partial_r\ell_q$ and
+$p_q\propto e^{-b\ell_q}$, one has $g_b=-\sum_qp_q\rho_q+b\,\Cov_p(\ell,\rho)$, with $\rho_0=2$, $|\rho_q|\le2/3$ and $\ell_q-\ell_0\ge2\log3$ for $q\ne0$, so that
+$g_b+2=-\sum_{q\ne0}p_q(2-\rho_q)\{b(\ell_q-\ell_0)-1\}+O(p_{\ne0}^2)<0$ when $p_{\ne0}=\sum_{q\ne0}p_q$ is small. For $b-d/2\ge3$ the stored maxima are $-2.000$ to the three decimals printed,
+so they do not resolve the sign of $g_b+2$ there; the expansion does. The slope bound $-1.99$ holds with room to spare; it is no longer needed.
+
+
+\subsection{General designs}\label{sec:numerics:designs}
+For Theorem~\ref{M-thm:designs} we compute the exact information on $[0,1]^d$ for three designs with the same $n$: the regular grid, a jittered
+grid (one uniform point in each cell) and independent uniform points (for the last two, averages over four draws in $d=1$ and three in
+$d=2$; the standard deviations of $I_{11}$ over draws are at most $0.08$). The model is $f=\mu_0(1+|\omega|^2)^{-\beta}+\mu_1(1+|\omega|^2)^{-\beta-\gamma/2}$ at $\mu_1=0$, $\mu_0=1$, with $\beta=1$ in $d=1$
+and $\beta=3/2$ in $d=2$, so the score symbol of $\mu_1$ has order $\gamma$. We report $I_{11}$ and the efficient information
+$I_{11}^{\mathrm{eff}}=I_{11}-I_{10}^2/I_{00}$ after the leading coefficient; $I_{00}=n/2$ exactly for every design, as Theorem~\ref{M-thm:designs}(i) states.
+\begin{center}\small
+\begin{tabular}{rr|ccc|ccc|ccc}\toprule
+& & \multicolumn{3}{c|}{boundary, $I_{11}$} & \multicolumn{3}{c|}{intermediate, $I_{11}$} & \multicolumn{3}{c}{intermediate, $I^{\mathrm{eff}}_{11}$}\\
+$d$ & $n$ & grid & jitter & i.i.d. & grid & jitter & i.i.d. & grid & jitter & i.i.d.\\\midrule
+1 & 250 & 1.401 & 1.387 & 1.333 & 8.45 & 8.22 & 7.56 & 1.117 & 1.185 & 1.419\\
+1 & 1000 & 1.625 & 1.609 & 1.555 & 16.77 & 16.34 & 14.87 & 2.249 & 2.392 & 2.868\\
+1 & 4000 & 1.847 & 1.831 & 1.776 & 33.40 & 32.54 & 29.52 & 4.469 & 4.748 & 5.769\\
+2 & 256 & 0.664 & 0.663 & 0.646 & 4.40 & 4.26 & 3.97 & 0.973 & 1.038 & 1.125\\
+2 & 1024 & 0.750 & 0.747 & 0.733 & 8.26 & 7.93 & 7.45 & 1.780 & 1.915 & 2.048\\
+2 & 4096 & 0.823 & 0.819 & 0.807 & 15.77 & 15.08 & 14.12 & 3.218 & 3.461 & 3.727\\\bottomrule
+\end{tabular}
+\end{center}
+The boundary coefficient ($\gamma=d/2$) has the same growth in $\log n$ for all designs, and the differences between designs are constant in $n$; in $d=1$
+the growth per doubling of $n$ is close to $\kappa_J\log2=\log2/(2\pi)=0.110$, with $\kappa_J$ the slope in $\log n$ of Theorem~\ref{M-thm:designs}(ii). In $d=2$ the common slope
+in $\log n$ is about $0.057$, still above $\kappa_J=1/(8\pi)=0.040$, because the excess of the exact information over its first-order value is still growing at these
+sizes (Remark~\ref{rem:finite}). The intermediate coefficient
+($\gamma=1/4$ in $d=1$, $\gamma=1/2$ in $d=2$) grows like $n^{1-2\gamma/d}$ for every design, with constants that depend on the design and whose ratios are
+stable in $n$: independent points have $0.88$--$0.89$ ($d=1$) and $0.90$ ($d=2$) times the information of the grid, but $1.27$--$1.30$ ($d=1$) and $1.14$--$1.16$ ($d=2$) times its
+efficient information. The design-free bound of Theorem~\ref{M-thm:designs}(ii) is $(n/\pi)^{1/2}=35.7$ at $n=4000$ in $d=1$.
+
+For periodic designs (Theorem~\ref{thm:gdperiodic}) we compare, in $d=1$ for $\gamma=1/4$, the exact information with $\tilde I^{\mathrm{per}}_h$ (raw, then efficient), computing $\tilde I^{\mathrm{per}}_h$
+by Gauss--Legendre quadrature on panels refined near $\omega=0$ (a uniform frequency grid is inaccurate here, because the integrand varies on an $O(1)$ scale near the origin while the cell
+has length of order $n$):
+\begin{center}\small
+\begin{tabular}{lrcccc}\toprule
+pattern & $n$ & exact $I_{11}$ & $\tilde I^{\mathrm{per}}_{11}$ & exact $I^{\mathrm{eff}}_{11}$ & $\tilde I^{\mathrm{per,eff}}_{11}$\\\midrule
+grid ($p=1$) & 1000 & 16.77 & 16.43 & 2.249 & 2.024\\
+grid ($p=1$) & 2000 & 23.66 & 23.32 & 3.172 & 2.928\\
+$p=2$, offsets $0.2,0.8$ & 1000 & 16.40 & 16.06 & 2.341 & 2.114\\
+$p=2$, offsets $0.2,0.8$ & 2000 & 23.14 & 22.79 & 3.301 & 3.055\\
+$p=4$, random offsets & 1000 & 14.75 & 14.42 & 3.492 & 3.253\\
+$p=4$, random offsets & 2000 & 20.81 & 20.47 & 4.925 & 4.667\\\bottomrule
+\end{tabular}
+\end{center}
+The grid computed as a two-point pattern gives the same values to four digits. In every row $\tilde I^{\mathrm{per}}_h$ is below the exact information by a nearly constant amount, about
+$0.34$ for the raw and $0.23$--$0.26$ for the efficient information, at both $n$; this is a second-order offset, small against $\tilde I^{\mathrm{per}}_h\asymp n^{1/2}$, as for the boundary coordinate on
+grids. For random designs (Proposition~\ref{prop:random}), the mean of $\tilde I^{\mathrm{per}}_h$ over six draws of $p$ random offsets per cell, at $n=1000$, is $14.38$, $14.77$, $14.66$, $14.54$ (raw) and $2.87$, $2.57$,
+$2.59$, $2.65$ (efficient) for $p=8,16,32,64$, with standard deviations over draws from $1.07$ and $0.52$ down to about $0.3$ and $0.1$; independent uniform points give $14.87$ and $2.87$.
+The differences, $0.1$--$0.5$ (raw) and $0$--$0.3$ (efficient), are of the size of the second-order offset for periodic designs.
+
+The comparison is sharper on the scale of the constants, where the offset disappears. Proposition~\ref{prop:gdpattern} gives the limits $\kappa$ of $n^{-1/2}\tilde I^{\mathrm{per}}$ directly. Averaged
+over twelve random patterns per $p$ (standard errors in parentheses; \texttt{checks/design/out/pattern\_constant.txt}):
+\begin{center}\small
+\begin{tabular}{lcc}\toprule
+pattern & raw $\kappa$ & efficient $\kappa$\\\midrule
+grid & 0.5256 & 0.0693\\
+two points, $\delta=0.05$ & 0.4423 & 0.0983\\
+random, $p=8$ & 0.4710 (0.0060) & 0.0889 (0.0025)\\
+random, $p=16$ & 0.4714 (0.0036) & 0.0878 (0.0011)\\
+random, $p=32$ & 0.4657 (0.0029) & 0.0896 (0.0015)\\
+random, $p=64$ & 0.4651 (0.0021) & 0.0894 (0.0012)\\\bottomrule
+\end{tabular}
+\end{center}
+For independent uniform points, $n^{-1/2}I_{11}$ is $0.478$, $0.470$, $0.467$ and $n^{-1/2}I^{\mathrm{eff}}_{11}$ is $0.0898$, $0.0907$, $0.0912$ at $n=250,1000,4000$. Fitting $a+bn^{-1/2}$ to these values gives $0.463$ (raw) and
+$0.0917$ (efficient); the same fit to the grid values at the same $n$ (\texttt{checks/design/out/design\_d1.txt}) gives $0.5262$ and $0.0709$, against $\kappa=0.5256$ and $0.0693$, so the extrapolation is accurate to
+about $0.1\%$ (raw) and $2.5\%$ (efficient). The ratios of the fitted constants to those of the grid are $0.880$ (raw) and $1.29$ (efficient) for independent points, against $\kappa(P_{64})/\kappa_{\mathrm{grid}}=0.885$ and $1.29$. So the constants for independent points are close
+to those of large random periodic patterns, to within a few percent, with the caveats that the independent-point values come from four draws and that the dependence of $\kappa(P_p)$ on $p$ is not
+clearly converged. Here $\gamma=d/4$, covered by Proposition~\ref{prop:random} but not by Proposition~\ref{prop:gdconc}; the standard deviation over draws of $I_{11}$ is
+at most $0.08$, about $0.3\%$ of $I_{11}$ at $n=4000$.
+
+A check of Corollary~\ref{cor:verify}(a) in $d=2$: for the Mat\'ern model with $\nu=1/2$, $\alpha=4$, observed at $n$ independent uniform points (a new design for each
+of $300$ replicates), maximum likelihood of $\log\phi$ with the inverse range fixed at $\alpha_b=6$ has standard deviation $1.05$, $1.02$, $1.04$ and $1.02$ times $(2/n)^{1/2}$
+at $n=256,576,1024,2048$. As on the grid (Section~\ref{sec:numerics}), the wrong range causes a finite-sample bias, here $0.53$, $0.43$, $0.51$ and $0.30$ standard deviations.
+
+
+\subsection{Measurement error}\label{sec:numerics:nugget}
+For Theorem~\ref{thm:nugget}, in $d=1$ on grids of $[0,1]$, with $f=\mu_0(1+\omega^2)^{-1}+\mu_1(1+\omega^2)^{-5/4}$ at $\mu_0=1$, $\mu_1=0$ (so $\beta=1$ and $\mu_1$ has the boundary order $1/2$) and
+noise variance $\sigma_\epsilon^2=0.1$, the exact information and $\tilde I^\epsilon_h$ are:
+\begin{center}\small
+\begin{tabular}{rcccccc}\toprule
+$n$ & $I_{\tau\tau}$ & $\tilde I^\epsilon_{\tau\tau}$ & $I_{11}$ & $\tilde I^\epsilon_{11}$ & $I_{\epsilon\epsilon}$ & $\tilde I^\epsilon_{\epsilon\epsilon}$\\\midrule
+250 & 16.34 & 16.09 & 1.066 & 0.799 & 8009 & 8031\\
+1000 & 31.82 & 31.57 & 1.184 & 0.910 & 40697 & 40721\\
+4000 & 63.04 & 62.79 & 1.298 & 1.021 & 181237 & 181262\\\bottomrule
+\end{tabular}
+\end{center}
+The information about the leading coefficient grows like $n^{1/2}=n^{d/(2\beta)}$ rather than $n$, that about the boundary coefficient by $0.057$--$0.059$ per doubling of $n$, close to
+$\frac1{2\pi}\cdot\frac12\log2=0.055$ ($\log N_h=\frac12\log n$), and that about the noise variance approaches $n/(2\sigma_\epsilon^4)$ (the ratio is $0.64$, $0.81$ and $0.91$ at $n=250,1000,4000$, the deficit being the
+fraction $O((N_hh)^d)=O(n^{-1/2})$ of frequencies below $N_h$). The differences $I-\tilde I^\epsilon$ are nearly constant in $n$: $0.25$, $0.27$--$0.28$ and
+$-22$ to $-25$, consistent with the first-order theorem; Proposition~\ref{prop:secondlimit} covers only the boundary coordinate without noise, and the noisy values are numerically close to its limit. At $\mu_1=0$ without noise the boundary difference $I_{11}-\tilde I_{11}$ is $0.2776$, $0.2806$ and
+$0.2804$ at $n=250,1000,4000$ (\texttt{checks/nugget/nugget\_nonoise.py}, output \texttt{out/nugget\_nonoise.txt}), so the noise barely changes it.
+
+\paragraph{Other designs} For Proposition~\ref{prop:density}, Table~\ref{tab:nuggetdesigns} compares, in the same model with noise variance $0.1$, the exact information for the grid, a jittered
+grid and independent uniform points (means over three draws for the random designs; \texttt{checks/nugget/nugget\_designs.py}, output \texttt{out/nugget\_designs.txt}), and for the
+non-uniform quantile design $t_k=F^{-1}((k-\frac12)/n)$ with density $\rho(x)=0.25+1.5x$ on $[0,1]$ (\texttt{nugget\_density.py}, output \texttt{out/nugget\_density.txt}), with two predictions:
+the Whittle formula for a uniform design, $\tilde I=\frac1{4\pi}\int_{\R}\partial_ag\,\partial_bg/g^2$ with $g=f+\sigma_\epsilon^2/(2\pi n)$ (unfolded), and its local-density version $\tilde I^\rho$, in which the
+noise level at $x$ is $\sigma_\epsilon^2/(2\pi n\rho(x))$ and the integrand is averaged over $x\in[0,1]$. The three uniform-density designs agree closely: for $\tau$ they differ by at most $0.55$, a relative
+difference that falls from $2.5\%$ at $n=500$ to $0.5\%$ at $n=2000$, and for the boundary coefficient by at most $0.011$ ($0.004$ at $n=2000$). The intermediate coefficient ($\gamma=1/4$) behaves in the same way, with
+$I_{11}=3.659$, $3.660$, $3.603$ at $n=500$ and $5.131$, $5.132$, $5.086$ at $n=2000$ (grid, jitter, i.i.d.). The non-uniform design moves the information away from the grid value by about the
+amount that $\tilde I^\rho$ predicts: for $\tau$ at $n=2000$ the exact value is $43.56$ against $44.73$ on the grid, and $\tilde I^\rho$ is $43.13$ against $44.31$ for the uniform formula; the offsets
+exact minus formula, $0.60$, $0.51$, $0.43$ for the quantile design (against $\tilde I^\rho$) and $0.58$, $0.49$, $0.42$ for the grid (against $\tilde I$) at $n=500,1000,2000$, are nearly the same. For the
+boundary coefficient the shift is $-0.012$ or $-0.011$ (exact) against $-0.010$ or $-0.009$ ($\tilde I^\rho-\tilde I$). For the non-uniform design this change lies between the two bounds of Proposition~\ref{prop:density}, and is close to the lower one.
+\begin{table}[h]\centering\small
+\caption{Measurement error under other designs ($d=1$, $\sigma_\epsilon^2=0.1$, $\gamma=1/2$): exact information about $\tau=\log\mu_0$ and the boundary coefficient $\mu_1$, and the
+Whittle predictions for uniform density ($\tilde I$) and for the density $\rho$ of the quantile design ($\tilde I^\rho$).}\label{tab:nuggetdesigns}
+\begin{tabular}{lcccccc}\toprule
+& \multicolumn{3}{c}{$I_{\tau\tau}$} & \multicolumn{3}{c}{$I_{11}$}\\
+design & $n=500$ & $1000$ & $2000$ & $n=500$ & $1000$ & $2000$\\\midrule
+grid & 22.72 & 31.82 & 44.73 & 1.125 & 1.184 & 1.241\\
+jittered grid & 22.83 & 31.93 & 44.83 & 1.125 & 1.184 & 1.241\\
+i.i.d.\ uniform & 22.28 & 31.51 & 44.60 & 1.114 & 1.176 & 1.237\\
+Whittle $\tilde I$ (uniform) & 22.14 & 31.33 & 44.31 & 0.855 & 0.910 & 0.965\\\midrule
+quantile design, $\rho$ & 22.15 & 31.00 & 43.56 & 1.113 & 1.172 & 1.230\\
+Whittle $\tilde I^\rho$ & 21.55 & 30.49 & 43.13 & 0.845 & 0.901 & 0.956\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Unknown smoothness, REML and misspecification under scattered designs}\label{sec:numerics:general}
+These checks concern the results of Sections~\ref{sec:nuggetbeta}, \ref{sec:quasi} and~\ref{sec:semipar}; the code is in \texttt{checks/general}.
+
+\paragraph{Unknown smoothness} For $f=e^\tau(1+\omega^2)^{-\beta}$ in $d=1$ on $[0,1]$, Table~\ref{tab:unkdesigns} reports the exact Fisher information about the smoothness in the centred
+coordinates, divided by its predicted order ($n$ without noise, $N_n=n^{1/(2\beta_0)}$ with noise variance $0.1$), the normalised cross information of $\tau^{\mathrm c}$ and $\beta$, the smallest
+eigenvalue of $\Gamma_n$, and the ratio of the REML information (unknown constant mean) to the maximum likelihood information about $\beta$, for the grid, a jittered grid and
+independent uniform points (means over three designs for the random ones). Without noise the normalised information is stable in $n$ for every design, with a constant that depends on the
+design, as predicted (Proposition~\ref{prop:quorders}); for independent uniform points, which are not covered by that proposition, it is also of order $n$. With noise the three designs
+differ by at most $4\%$ (by $2.8\%$, $2.2\%$, $3.5\%$ and $3.6\%$ between the largest and the smallest value at $n=250,500,1000,2000$), much less than without noise, in line with
+Proposition~\ref{prop:density}(c), which gives the same limit for the grid, the jittered grid and independent uniform points; at these $n$ the spread is not yet shrinking. For the grid and the jittered grid the normalised
+information decreases slowly, by smaller amounts at each doubling ($0.685$, $0.434$, $0.259$ and $0.630$, $0.471$, $0.302$), consistent with convergence; for independent points the decreases
+($0.253$, $0.298$, $0.253$) show no such pattern. The
+smallest eigenvalue of $\Gamma_n$ stays away from zero, and the REML information approaches the maximum likelihood information.
+
+\begin{table}[h]\centering\small
+\caption{Unknown smoothness under scattered designs ($d=1$).}\label{tab:unkdesigns}
+\begin{tabular}{rlrrrr}\hline
+$n$ & design & $I_{\beta\beta}/\text{scale}$ & corr$(\tau^{\mathrm c},\beta)$ & min eig $\Gamma_n$ & REML/ML\\\hline
+\multicolumn{6}{l}{$\beta_0=1$, no noise (scale $n$)}\\
+250 & grid & 3.0664 & -0.326 & 0.674 & 0.9294\\
+250 & jitter & 3.8077 & -0.377 & 0.623 & 0.9432\\
+250 & iid & 7.4609 & -0.496 & 0.504 & 0.9710\\
+500 & grid & 3.0352 & -0.334 & 0.666 & 0.9543\\
+500 & jitter & 3.7169 & -0.382 & 0.618 & 0.9626\\
+500 & iid & 7.6865 & -0.505 & 0.495 & 0.9818\\
+1000 & grid & 3.0092 & -0.340 & 0.660 & 0.9712\\
+1000 & jitter & 3.7819 & -0.391 & 0.609 & 0.9771\\
+1000 & iid & 7.6437 & -0.508 & 0.492 & 0.9887\\
+2000 & grid & 2.9901 & -0.343 & 0.657 & 0.9823\\
+2000 & jitter & 3.7088 & -0.392 & 0.608 & 0.9857\\
+2000 & iid & 7.4984 & -0.508 & 0.492 & 0.9929\\
+\multicolumn{6}{l}{$\beta_0=1.5$, no noise (scale $n$)}\\
+250 & grid & 2.4770 & -0.166 & 0.834 & 0.9095\\
+250 & jitter & 2.7806 & -0.212 & 0.788 & 0.9194\\
+250 & iid & 5.5664 & -0.407 & 0.593 & 0.9596\\
+500 & grid & 2.4115 & -0.179 & 0.821 & 0.9406\\
+500 & jitter & 2.7288 & -0.228 & 0.772 & 0.9475\\
+500 & iid & 5.8870 & -0.400 & 0.600 & 0.9756\\
+1000 & grid & 2.3622 & -0.188 & 0.812 & 0.9623\\
+1000 & jitter & 2.6804 & -0.236 & 0.764 & 0.9667\\
+1000 & iid & 5.1263 & -0.401 & 0.599 & 0.9826\\
+2000 & grid & 2.3279 & -0.193 & 0.807 & 0.9767\\
+2000 & jitter & 2.6520 & -0.241 & 0.759 & 0.9795\\
+2000 & iid & 5.2346 & -0.392 & 0.608 & 0.9896\\
+\multicolumn{6}{l}{$\beta_0=1$, noise variance $0.1$ (scale $n^{1/2}$)}\\
+250 & grid & 12.2493 & -0.633 & 0.252 & 0.9376\\
+250 & jitter & 12.4044 & -0.637 & 0.269 & 0.9383\\
+250 & iid & 12.0667 & -0.630 & 0.308 & 0.9366\\
+500 & grid & 11.5643 & -0.631 & 0.291 & 0.9393\\
+500 & jitter & 11.7749 & -0.634 & 0.298 & 0.9404\\
+500 & iid & 11.8141 & -0.632 & 0.321 & 0.9406\\
+1000 & grid & 11.1299 & -0.633 & 0.316 & 0.9438\\
+1000 & jitter & 11.3040 & -0.635 & 0.318 & 0.9446\\
+1000 & iid & 11.5161 & -0.634 & 0.331 & 0.9457\\
+2000 & grid & 10.8705 & -0.636 & 0.330 & 0.9499\\
+2000 & jitter & 11.0023 & -0.637 & 0.331 & 0.9505\\
+2000 & iid & 11.2634 & -0.638 & 0.338 & 0.9517\\
+\hline\end{tabular}\end{table}
+
+\paragraph{Misspecification} The working model is the exponential covariance, with spectral density $\phi(\alpha^2+\omega^2)^{-1}$, whose jet in $d=1$ is $\phi$; its maximum likelihood estimate is computed
+exactly in $O(n)$ operations from the Markov property, with $\alpha$ fixed at $1$ or $5$ or chosen by maximising the profile likelihood over a grid of $120$ log-spaced values in $[0.05,50]$. In the first case the truth is the mixture $\frac12(1+\omega^2)^{-1}+\frac12(4+\omega^2)^{-1}$,
+which is not exponential but has the same jet ($\phi_\star=1$; deviation of relative order $2>d/2$). Corollary~\ref{thm:semipar} predicts that $(n/2)^{1/2}\log\hat\phi$ is asymptotically standard normal, and
+Table~\ref{tab:misspec} confirms this for every choice of the range, up to $n=10^5$ (1000 replicates, 250 for $n=10^5$). In the second case the truth is $(1+\omega^2)^{-1}+\frac12(1+\omega^2)^{-9/8}$, whose
+second term has relative order $\frac14<d/2$, so that the working model misses part of the jet: the normalised error drifts, as predicted, its mean growing like $n^{1/4}$ (a factor $4^{1/4}\approx1.41$ per quadrupling of $n$) only
+asymptotically (400 replicates). For $\alpha=1$ the observed factors are $1.57$ and $1.49$ (grid) and $1.30$ and $1.45$ (jittered grid); for $\alpha=5$ they are $1.13$ and $1.29$ (grid) and $1.02$
+and $1.27$ (jittered grid), so there the predicted rate is approached only slowly. The standard deviation is between $0.967$ and $1.051$ for $\alpha=1$, but exceeds one at small $n$ for $\alpha=5$
+($1.344$ and $1.220$ at $n=250$ for the grid and the jittered grid).
+
+\begin{table}[h]\centering\small
+\caption{Mean / standard deviation of $(n/2)^{1/2}\log\hat\phi$ for the exponential working model ($d=1$).}\label{tab:misspec}
+\begin{tabular}{lrccc}\hline
+design & $n$ & $\alpha=1$ & $\alpha=5$ & $\alpha$ estimated\\\hline
+\multicolumn{5}{l}{Same jet: truth $\frac12(1+\omega^2)^{-1}+\frac12(4+\omega^2)^{-1}$}\\
+grid & 1000 & $-0.053$ / 0.985 & $0.194$ / 1.002 & $-0.022$ / 0.987\\
+grid & 10000 & $-0.031$ / 1.008 & $0.053$ / 1.013 & $-0.022$ / 1.008\\
+grid & 100000 & $-0.059$ / 1.036 & $-0.031$ / 1.038 & $-0.057$ / 1.036\\
+jitter & 1000 & $-0.052$ / 0.999 & $0.217$ / 1.026 & $-0.025$ / 1.003\\
+jitter & 10000 & $-0.015$ / 0.995 & $0.071$ / 0.999 & $-0.006$ / 0.995\\
+jitter & 100000 & $-0.037$ / 1.056 & $-0.008$ / 1.058 & $-0.034$ / 1.056\\
+\multicolumn{5}{l}{Jet missed at relative order $\frac14$: truth $(1+\omega^2)^{-1}+\frac12(1+\omega^2)^{-9/8}$}\\
+grid & 250 & $1.144$ / 0.967 & $1.990$ / 1.344 & ---\\
+grid & 1000 & $1.791$ / 1.008 & $2.242$ / 1.103 & ---\\
+grid & 4000 & $2.670$ / 1.038 & $2.900$ / 1.053 & ---\\
+jitter & 250 & $1.323$ / 0.987 & $2.130$ / 1.220 & ---\\
+jitter & 1000 & $1.726$ / 0.995 & $2.162$ / 1.063 & ---\\
+jitter & 4000 & $2.508$ / 1.051 & $2.744$ / 1.079 & ---\\
+\hline\end{tabular}\end{table}
+
+\subsection{Maximum likelihood and the quadrature estimator off the grid}\label{sec:numerics:quad}
+Setting of Section~\ref{sec:num:quad}. The quadrature estimator uses the taper and the coefficients of \citet{Castruccio2026}, with weights $1/n$ and
+no prewhitening, on the frequencies $2\le j\le\max\{3,\lfloor n^a/4\rfloor\}$, $a=0.95\,a_{\rm iid}$ or $0.95\,a_{\rm strat}$; on the grid the full band with the aliased
+regressors. The one-step estimator is one scoring step in $\tau$; a step in $\phi$ would return the maximum likelihood estimate with the range fixed exactly, as the model is then a scale family. For $\nu=3/2$ the admissible band contains only $2\le j\le6$, where the wrong range in
+the regressors gives a bias of about $0.4$--$0.5$ that does not decrease with $n$. For $\nu=3/2$ and uniform points, $586$ of the $4000$ replicates
+needed a relative nugget $10^{-12}$ for the Cholesky factorisation. Code and replicate-level output: \texttt{checks/irregular/} in the repository.
+
+\begin{table}[ht]
+\centering
+{\scriptsize\setlength{\tabcolsep}{2pt}\input{tables/irregular_mle_vs_quad}}
+\caption{Standard deviations and biases of the estimators of $\tau=\log\phi$ on four designs (Section~\ref{sec:num:quad}).}\label{tab:quad}
+\end{table}

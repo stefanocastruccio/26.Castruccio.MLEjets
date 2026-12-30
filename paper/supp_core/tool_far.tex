@@ -1,0 +1,206 @@
+\section{Far from the true smoothness}\label{sec:toolfar}
+Far from the true smoothness, $|\beta-\beta_0|\ge C_0/\Lsc $ ($\Lsc $ the logarithm of the highest informative frequency), $f_p/f_0$ behaves like $|\omega|^{-2(\beta-\beta_0)}$ and the likelihood has
+no useful expansion; we show that it is there exponentially smaller than at the truth, uniformly. On each small cube of parameters the covariances are bracketed at a cost $e^{n\delta/2}$, and the
+Hellinger affinity between the truth and the upper bracket is bounded by that of sparse, nearly uncorrelated Fourier-type coefficients in a band (Ostrowski's theorem). The hypotheses of the abstract
+bound (Section~\ref{sec:far-abstract}) are verified for grids, quasi-uniform designs and measurement error in Sections~\ref{sec:far-brackets}--\ref{sec:far-settings}. Matrix norms are operator norms.
+
+\subsection{The abstract bound}\label{sec:far-abstract}
+\emph{Setting.} $Y\in\R^n$ has law $P_p=\mathcal N(0,\Sigma_p)$, $p\in\mathcal P\subset\R^q$ compact, containing the truth $p_0$, inside an open convex $\mathcal P'$. For a design $T_n$, an even
+integrable spectral density $g$ and $s^2\ge0$, let $\Sigma[g]=(K_g(t-u))_{t,u\in T_n}$, $K_g(x)=\int e^{i\omega\cdot x}g(\omega)\,d\omega$, and $\Sigma[g,s^2]=\Sigma[g]+s^2I$; so
+$\Sigma_p=\Sigma[f_p,\sigma_\epsilon^2]$, with $\sigma_\epsilon^2$ a coordinate of $p$ under measurement error and $0$ otherwise. Let $L_n(p)=\log(dP_p/dP_{p_0})(Y)$, $\beta$ the smoothness coordinate,
+$\Lsc\to\infty$ the logarithmic scale of the setting (Section~\ref{M-sec:setting}), $C_0\ge1$, and $\mathcal P_{\rm far}=\{p\in\mathcal P:|\beta-\beta_0|\ge C_0/L\}$, the other coordinates (jet, nuisance, noise variance) being arbitrary.
+
+\emph{The statistic.} Let $\mathcal K\subset\R^d$ be finite, $w_k\in\C^n$, $X_k=\sum_jw_{k,j}Y_j=U_k+iV_k$, and $\mathbf X=(U_k,V_k)_{k\in\mathcal K}\in\R^m$, $m=2\#\mathcal K$. Under
+$\mathcal N(0,\Sigma[g,s^2])$ its covariance is $A[g]+s^2A^\epsilon$, with $A[g]$ computed from $\Sigma[g]$ and $A^\epsilon$ from $I$. Each $g$ has nominal values $\varphi_g(k)>0$ ($g_h(k)$ on grids, $g(k)$
+otherwise); $D_g$ is diagonal with entries $\kappa\varphi_g(k)$, each repeated for $U_k,V_k$, $\kappa>0$ not depending on $g$; $x_k(g)=\log\{\varphi_g(k)/\varphi_{f_0}(k)\}$ and $x_k(p)=x_k(f_p)$. With
+$C_{kl}=\E X_k\overline{X_l}$ and $P_{kl}=\E X_kX_l$, $\E U_kU_l,\E V_kV_l=\frac12\mathrm{Re}(C_{kl}\pm P_{kl})$ and $\E U_kV_l,\E V_kU_l=\frac12\mathrm{Im}(P_{kl}\mp C_{kl})$. Real and imaginary parts of a
+complex matrix have norm at most its own, so, with $\hat C,\hat P$ the matrices $C,P$ divided by $2\kappa\{\varphi_g(k)\varphi_g(l)\}^{1/2}$,
+\begin{equation}\label{eq:far-real}
+\|D_g^{-1/2}A[g]D_g^{-1/2}-I\|\le2(\|\hat C-I\|+\|\hat P\|),
+\end{equation}
+and the same without the two $I$'s for $A^\epsilon$ normalised by $D_{f_0}$.
+
+\emph{Hypotheses.} There are $\rho_n,\delta_n,\delta'_n,\varepsilon_n,\varepsilon'_n\ge0$, $\mathcal N_n\ge1$, $c_0>0$ with:
+\begin{enumerate}[label=(FR\arabic*)]
+\item\label{far-H1} \emph{Brackets.} $\mathcal P_{\rm far}$ is covered by $\mathcal N_n$ cubes $Q\subset\mathcal P'$ of side $\rho_n$ with centres $p_Q\in\mathcal P_{\rm far}$, each with spectral densities $f^\pm_Q$ and $s^2_\pm\ge0$
+($=0$ without noise) such that $\Sigma^\pm_Q=\Sigma[f^\pm_Q,s^2_\pm]$ satisfy $0<\Sigma^-_Q\le\Sigma_p\le\Sigma^+_Q$ ($p\in Q$) and $\Sigma^+_Q\le e^{\delta_n}\Sigma^-_Q$, and $|x_k(f^+_Q)-x_k(p_Q)|\le\delta'_n$
+for $k\in\mathcal K$.
+\item\label{far-H2} \emph{Statistic.} $\|D_g^{-1/2}A[g]D_g^{-1/2}-I\|\le\varepsilon_n$ for $g=f_0$ and $g=f^+_Q$ (every $Q$); $A^\epsilon\ge0$ and $s^2\|D_{f_0}^{-1/2}A^\epsilon D_{f_0}^{-1/2}\|\le\varepsilon'_n$
+for $s^2\in\{\sigma_{\epsilon,0}^2\}\cup\{s^2_+\}$; $\varepsilon'_n=0$ without noise.
+\item\label{far-H3} \emph{Separation.} $\sum_{k\in\mathcal K}\min\{x_k(p_Q)^2,1\}\ge c_0m\Lsc ^{-2}$ for every centre $p_Q$.
+\end{enumerate}
+Let $\bar\varepsilon_n=\varepsilon_n+\varepsilon'_n$, $\zeta(x)=\log\cosh(x/2)$, $\bar\zeta=\min\{\zeta,1\}$, $c_\zeta>0$ with $\bar\zeta(x)\ge c_\zeta\min\{x^2,1\}$, and, for positive definite $A_1,A_2$,
+$\Phi(A_1,A_2)=\frac12\sum_i\bar\zeta(\log\mu_i)$, $\mu_i$ the eigenvalues of $A_1^{-1}A_2$. The Hellinger affinity of $\mathcal N(0,A_1)$ and $\mathcal N(0,A_2)$ is $\prod_i\{2\mu_i^{1/2}/(1+\mu_i)\}^{1/2}$ and
+$(1+\mu)/(2\mu^{1/2})=\cosh(\frac12\log\mu)$, so its $-\log$ is $\frac12\sum_i\zeta(\log\mu_i)\ge\Phi(A_1,A_2)$.
+
+\begin{lemma}[Affinity and Ostrowski's theorem]\label{lem:far-affinity}
+Let $A_1,A_2$ be positive definite $m\times m$ and $D_1,D_2$ positive diagonal with $\|D_j^{-1/2}A_jD_j^{-1/2}-I\|\le\varepsilon\le\frac13$, and $a_1\le\dots\le a_m$ the sorted $\log(D_2/D_1)_{ii}$. Then
+$\Phi(A_1,A_2)\ge\frac14\sum_i\bar\zeta(a_i)-m\varepsilon^2$; for $\mathbf X$ without noise, $D_1=D_{f_0}$, $D_2=D_g$, this is $\Phi\ge\frac12\sum_{k}\bar\zeta(x_k(g))-m\varepsilon^2$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:far-abstract} of the complete supplement.
+
+
+\begin{lemma}[Affinity with noise]\label{lem:nlaffinity}
+Let \ref{far-H2} hold with $\bar\varepsilon_n\le\frac1{20}$, $g=f^+_Q$, $s^2=s^2_+$, $\mathcal A$ the affinity of the laws of $\mathbf X$ under $(f_0,\sigma_{\epsilon,0}^2)$ and $(g,s^2)$, $x_k=x_k(g)$,
+$\mathcal K_\pm=\{k:x_k\ge-1\}$, $\{k:x_k<-1\}$, $m_\pm=2\#\mathcal K_\pm$, $A_0=A[f_0]+\sigma_{\epsilon,0}^2A^\epsilon$, $A_g=A[g]+s^2A^\epsilon$, and $\Phi_\pm=\Phi(A_0^\pm,A_g^\pm)$ for the principal
+blocks $A^\pm$ indexed by $\mathcal K_\pm$. Then, with absolute constants $c_A>0$, $C_A$,
+$-\log\mathcal A\ge\frac12(\Phi_++\Phi_-)\ge c_A\sum_{k\in\mathcal K}\min\{x_k^2,1\}-C_Am\bar\varepsilon_n^2$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:far-abstract} of the complete supplement.
+
+
+\begin{proposition}[Far-region bound]\label{prop:far}
+Let \ref{far-H1}--\ref{far-H3} hold with $\bar\varepsilon_n\le\frac1{20}$. Then, for every $t\ge0$,
+\begin{equation}\label{eq:far-main}
+P_{p_0}\Big(\sup_{p\in\mathcal P_{\rm far}}L_n(p)\ge-t\Big)\le\mathcal N_n\exp\Big\{\frac t2+\frac{n\delta_n}4+c_Am\delta'_n+C_Am\bar\varepsilon_n^2-c_Ac_0\frac m{L^2}\Big\}.
+\end{equation}
+Let $\kappa_n=c_Ac_0m\Lsc ^{-2}$. If $\frac14n\delta_n+c_Am\delta'_n+C_Am\bar\varepsilon_n^2\le\frac12\kappa_n$, the right side is at most $\mathcal N_ne^{t/2-\kappa_n/2}$; if also $\kappa_n\to\infty$ and
+$\log\mathcal N_n=o(\kappa_n)$, then $P_{p_0}(\sup_{\mathcal P_{\rm far}}L_n\ge-\frac12\kappa_n)\le\mathcal N_ne^{-\kappa_n/4}\to0$, so, as $L_n(p_0)=0$, with probability tending to one every maximiser over $\mathcal P$ lies outside $\mathcal P_{\rm far}$, and
+$P_{p_0}(\sup_{\mathcal P_{\rm far}}L_n\ge-M)\to0$ for every $M$.
+\end{proposition}
+\noindent\emph{Proof.} In Section~\ref{F-sec:far-abstract} of the complete supplement.
+
+
+\begin{lemma}[Separation from a band condition]\label{lem:far-lattice}
+Let $K\ge1$, $B=\{K/2\le|\omega|\le K\}$, $H$ an open half-space through $0$ or the lexicographically positive half-space (so $H\cap(-H)=\emptyset$ and $\R^d\setminus(H\cup-H)$ lies in a hyperplane),
+$s\le K/C$, $\mathcal K=s\Z^d\cap B\cap H$, so $m=2\#\mathcal K\in[cs^{-d}K^d,Cs^{-d}K^d]$, and $x$ real and even, $C^1$ on the $\sqrt d\,s$-neighbourhood of $B$ with $|\nabla x|\le G$ there. Then
+$\sum_{k\in\mathcal K}\min\{x(k)^2,1\}\ge cm\{K^{-d}\int_B\min\{x^2,1\}\,d\omega-C(s/K+Gs)\}$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:far-abstract} of the complete supplement.
+
+
+\begin{lemma}[Contrasts]\label{lem:far-contrast}
+Let $M$ be a known $n\times r_0$ matrix of rank $r_0$ and $A$ an $n\times(n-r_0)$ matrix of rank $n-r_0$ with $A^\top M=0$. Under the hypotheses of Proposition~\ref{prop:far}, \eqref{eq:far-main} holds for
+the log-likelihood ratio of the contrasts $A^\top Y$ (REML) with an extra factor $e^{Cr_0}$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:far-abstract} of the complete supplement.
+
+
+\subsection{Brackets}\label{sec:far-brackets}
+Throughout, on $\mathcal P'$, where $p$ has dimension $q$ and smoothness $\beta\in[\beta_-,\beta_+]$, $\beta_->d/2$: each $f_p$ is even and continuous with
+$c(1+|\omega|)^{-2\beta}\le f_p\le C(1+|\omega|)^{-2\beta}$, $C^1$ on $\R^d\setminus\{0\}$ with $|\nabla_\omega\log f_p|\le Cw_1$ there, and satisfies the \emph{log-score bounds}
+$|\partial_{p_a}\log f_p|\le C(1+\log(1+|\omega|))$ for every coordinate $a$ but the noise variance. For the parameters of Section~\ref{sec:unknown} these follow from Assumption~\ref{ass:F}(i):
+$|\partial_\tau\log f|=1$, $|\partial_{\theta_j}\log f|\le C$, $|\partial_\beta\log f|\le C+2\log(1+|\omega|)$. Every $p$ in a cube $Q\subset\mathcal P'$ of side $\rho$ is within $\sqrt q\rho/2$ of its centre
+$p_Q$, so, integrating along the segment, $|\log f_p-\log f_{p_Q}|\le C_4\rho(1+\log(1+|\omega|))$, $C_4$ the constant of the log-score bounds times $q/2$ (the $\ell^1$ distance to $p_Q$ is at most $q\rho/2$). Let
+\begin{equation}\label{eq:far-brackets}
+f^\pm_Q=f_{p_Q}\exp\{\pm C_4\rho(1+\log(1+|\omega|))\},\qquad s^2_\pm=\sigma^2_Q\pm\rho\ \ (\text{with noise}).
+\end{equation}
+
+\begin{lemma}[Brackets]\label{lem:far-brackets}
+Let $\rho\le1/\Lsc $ be small.
+\begin{enumerate}[label=(\roman*)]
+\item For $p\in Q$, $f^-_Q\le f_p\le f^+_Q$, hence $\Sigma^-_Q\le\Sigma_p\le\Sigma^+_Q$ for every design. The brackets are even and continuous, satisfy the two-sided bound with smoothness
+$\beta_Q\mp C_4\rho/2$, and are $C^1$ off the origin with $|\nabla_\omega\log f^\pm_Q|\le Cw_1$ there, with constants independent of $Q$.
+\item \emph{Grids} ($\Lsc =\log(1/h)$). $f^+_{Q,h}\le e^{C'\rho \Lsc }f^-_{Q,h}$ and $|\log f^+_{Q,h}-\log f_{p_Q,h}|\le C'\rho \Lsc $ on $\R^d$; hence $\Sigma[f^+_Q]\le e^{C'\rho \Lsc }\Sigma[f^-_Q]$,
+$\log\det(\Sigma[f^-_Q]^{-1}\Sigma[f^+_Q])\le C'n\rho \Lsc $, and~\ref{far-H1} holds with $\delta_n=\delta'_n=C'\rho \Lsc $.
+\item \emph{Other designs.} Let $\rho\ge n^{-C_\rho}$ and $\lambda_{\min}(\Sigma^-_Q)\ge n^{-C_\lambda}$ for every cube; this holds if the points of $T_n$ are at least $n^{-C_s}$ apart (without noise), or with noise whose
+variance ranges over a compact subset of $(0,\infty)$. Then for large $n$, $\Sigma^+_Q\le e^\delta\Sigma^-_Q$ with $\delta=C'\rho\log n$; so~\ref{far-H1} holds with $\delta_n=C'\rho\log n$ and, if $\varphi_g=g$ and
+$\mathcal K\subset\{|\omega|\le n\}$, $\delta'_n=C\rho\log n$.
+\end{enumerate}
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:far-brackets} of the complete supplement.
+
+
+\begin{lemma}[Brackets with noise]\label{lem:nlbrackets}
+Let $\sigma_\epsilon^2$ range over a compact subset of $(0,\infty)$ and $Q\subset\mathcal P'$ be a cube of side $\rho\ge n^{-C_\rho}$ with brackets~\eqref{eq:far-brackets}. For some $C'$ and large $n$,
+\ref{far-H1} holds with $\delta_n=C'\rho\log n$, and $\delta'_n=C\rho\log n$ for $\mathcal K\subset\{|\omega|\le n\}$.
+\end{lemma}
+\noindent This is Lemma~\ref{lem:far-brackets}(i),~(iii).
+
+\subsection{Sparse statistics}\label{sec:far-sparse}
+\emph{Grids.} Fix a real $\chi\in C_c^\infty(D^\circ)$, $\chi\not\equiv0$, supported in a cube of side $L_\chi$; let $B_h=\{\pi/(4h)\le|\omega|\le\pi/(2h)\}$, for an integer $R\ge1$ let $\mathcal K_R$ be the
+points of $(2\pi R/L_\chi)\Z^d\cap B_h$ in the lexicographically positive half-space, $X_k=h^d\sum_{t\in G_h}\chi(t)e^{-ik\cdot t}Y(t)$, $m=2\#\mathcal K_R\asymp(Rh)^{-d}$, and $\mathcal G_h$ the class of even
+continuous $g$ with $c(1+|\omega|)^{-2b}\le g\le C(1+|\omega|)^{-2b}$ for some $b\in[(\beta_-+d/2)/2,\beta_+]$, $C^1$ off the origin with $|\nabla_\omega\log g|\le Cw_1$; by
+Lemma~\ref{lem:far-brackets}(i) it contains $f_p$, $p\in\mathcal P'$, and the upper brackets.
+
+\begin{lemma}[Tapered coefficients on grids]\label{lem:far-sparse}
+For every $M$, uniformly in $g\in\mathcal G_h$, with $\varphi_g=g_h$ and $\kappa=\frac12(2\pi)^d\|\chi\|_2^2$: the variances of $\mathrm{Re}\,X_k$, $\mathrm{Im}\,X_k$ are $\kappa g_h(k)\{1+O(h)\}$, and
+\ref{far-H2} holds with $\varepsilon_n=C_M(R^{-M}+h^M)+Ch$, $\varepsilon'_n=0$. Moreover $|\nabla\log g_h|\le Ch$ on $B'_h=\{\pi/(8h)\le|\omega|\le3\pi/(4h)\}$.
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:far-sparse} of the complete supplement.
+
+
+\emph{Designs with local polynomial reproduction.} Let $T'$, $h$, $u_t$, $a_t(g)=\int u_tg$, $\chi$, $L_\chi$, $\Lambda=(2\pi/L_\chi)\Z^d$, $g_k=\chi e^{-ik\cdot x}$, $p_k=\sum_ta_t(g_k)e^{i\omega\cdot t}$ and
+$q_k=\check\chi(\cdot-k)$ be as in Section~\ref{sec:tooltest} (Lemmas~\ref{gd-lem:lpr}, \ref{gd-lem:close}, \ref{gd-lem:taperc}); under Assumption~\ref{ass:nlregular}, use the whole design, the weights of
+Lemma~\ref{lem:nllpr} and $r_n$ in place of $h$. For a band $B=\{K/2\le|\omega|\le K\}$ and $R=\lceil \Lsc^2\rceil$, let $\mathcal K_R$ be the points of $R\Lambda\cap B$ in a fixed open half-space,
+$X_k=\sum_ta_t(g_k)\{Y(t)+\epsilon_t\}$ ($\epsilon_t=0$ without noise), $m=2\#\mathcal K_R\asymp(K/R)^d$. Under $(g,s^2)$, with $\langle gp,p'\rangle=\int gp\bar p'$ and $a(g)=(a_t(g))_t$,
+$\E X_k\overline{X_l}=\langle gp_k,p_l\rangle+s^2\langle a(g_k),a(g_l)\rangle$ and $\E X_kX_l=\langle gp_k,p_{-l}\rangle+s^2\langle a(g_k),a(g_{-l})\rangle$. Let $\mathcal G$ be the class of densities with
+the bounds at the beginning of Section~\ref{sec:far-brackets}, some smoothness in $[(\beta_-+d/2)/2,\beta_++1]$ and fixed constants; it contains $f_0$ and the upper brackets.
+
+\begin{lemma}[Sparse coefficients]\label{lem:nlsparse}
+Take $\varphi_g=g$, $\kappa=\frac12(2\pi)^d\|\chi\|_2^2$, $b_-=(\beta_-+d/2)/2$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{With noise.} Let $N_n=n^{1/(2\beta_0)}$, $\Lsc =\log N_n$, $M_n=\Lsc ^{\kappa_1}$, $K=N_n/M_n$; let the design satisfy the fill-distance hypothesis of Proposition~\ref{prop:nlorders} or
+Assumption~\ref{ass:nlregular}, and the degree $m$ of reproduction satisfy $(m+1)(1/d-1/(2\beta_0))>d/(2\beta_0)$ (true under Assumption~\ref{ass:nlregular}, see the proof of
+Proposition~\ref{prop:nlbeta}(a); otherwise take $m$ large), and also $2m+2+d>2(\beta_++1)$ (under the fill-distance hypothesis take $m$ large; under Assumption~\ref{ass:nlregular} this is an additional condition on its degree $m$). For every $\kappa_2$ there is a choice of the auxiliary $\lambda$ of Lemma~\ref{gd-lem:close}, a power of $\Lsc $, such that, uniformly in
+$g\in\mathcal G$, \ref{far-H2} holds with $\varepsilon_n=C\Lsc ^{-\kappa_2}$, $\varepsilon'_n=CM_n^{-2\beta_0}$.
+\item \emph{Quasi-uniform designs without noise.} Let $T_n$ satisfy Assumption~\ref{ass:quasi}, $\Lsc =\frac1d\log n$, $K=n^{1/d}\Lsc ^{-\kappa_1}$, $m\ge\beta_++d+1$. Uniformly in $g\in\mathcal G$,
+\ref{far-H2} holds with $\varepsilon_n=C(\Lsc ^{-\kappa_1b_-}\log\Lsc +\tau_{\Lsc}+\Lsc ^{-2M+2d})$ for every $M$, $\varepsilon'_n=0$, where $\tau_{\Lsc}\le C_M\Lsc ^{-M}$.
+\end{enumerate}
+\end{lemma}
+\noindent\emph{Proof.} In Section~\ref{F-sec:far-sparse} of the complete supplement.
+
+
+\subsection{The three settings}\label{sec:far-settings}
+In each setting the hypotheses are the bounds at the beginning of Section~\ref{sec:far-brackets} on $\mathcal P'$ (nuisance and noise variance being coordinates of $p$) and a band condition: on grids,
+for $p\in\mathcal P$ with $|\beta-\beta_0|\ge1/\Lsc $ and $h\le h_0$,
+\begin{equation}\label{eq:far-bandgrid}
+\inf_{a\in\R}h^d\int_{B_h}\min\Big\{\Big(\log\frac{f_{p,h}}{f_{0,h}}-a\Big)^2,1\Big\}\,d\omega\ge c\min\{(\beta-\beta_0)^2,1\}
+\end{equation}
+(Assumption~\ref{ass:K}(ii)); for other designs, for $p\in\mathcal P$, $K\ge K_0$ and $|\beta-\beta_0|\ge1/\log K$,
+\begin{equation}\label{eq:far-bandK}
+\inf_{a\in\R}K^{-d}\int_{K/2\le|\omega|\le K}\min\Big\{\Big(\log\frac{f_p}{f_0}-a\Big)^2,1\Big\}\,d\omega\ge c\min\{(\beta-\beta_0)^2,1\}
+\end{equation}
+(Assumption~\ref{ass:nlbeta}(iii)). Under Assumption~\ref{ass:K} the bounds of Section~\ref{sec:far-brackets} are its part~(i) with Assumption~\ref{ass:F}(i),(iii) on $\Theta'$; under
+Assumption~\ref{ass:nlbeta}, its part~(i). Constants below may depend on $C_0$.
+
+\begin{corollary}[Far region in the three settings]\label{cor:far}
+Assume the bounds of Section~\ref{sec:far-brackets}, let $\mathcal P_{\rm far}=\{p\in\mathcal P:|\beta-\beta_0|\ge C_0/\Lsc \}$, and assume one of:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{grids}, $\Lsc =\log(1/h)$, \eqref{eq:far-bandgrid}, $C_0\ge1$; let $N=C\Lsc ^{(2d+3)q}$, $\kappa=n\Lsc ^{-2d-2}$;
+\item \emph{quasi-uniform designs}, $\Lsc =\frac1d\log n$: Assumption~\ref{ass:quasi} (no noise), \eqref{eq:far-bandK}, $C_0\ge2$; let $N=C\Lsc ^{\kappa_3q}$, $\kappa=n\Lsc ^{-(\kappa_1+2)d-2}$;
+\item \emph{measurement error}, $\Lsc =\log N_n$, $N_n=n^{1/(2\beta_0)}$: data $Y(t)+\epsilon_t$, noise variance in a compact subset of $(0,\infty)$, the fill-distance hypothesis of
+Proposition~\ref{prop:nlorders} or Assumption~\ref{ass:nlregular} (in the latter case with $2m+2+d>2(\beta_++1)$ for its degree $m$, as Lemma~\ref{lem:nlsparse}(a) requires), \eqref{eq:far-bandK}, $C_0\ge2$; let $N=n^C$, $\kappa=N_n^dL^{-(\kappa_1+2)d-2}$.
+\end{enumerate}
+Then, for suitable $\kappa_1,\kappa_3$ (depending on $d$, $\beta_\pm$) in (b),(c), there is $c>0$ with $P_{p_0}(\sup_{\mathcal P_{\rm far}}L_n\ge-t)\le Ne^{t/2-c\kappa}$ for all $t\ge0$ and small $h$ (large
+$n$). Consequently, with probability tending to one, $L_n\le-\frac c2\kappa$ on $\mathcal P_{\rm far}$ ($\kappa=n(\log n)^{-C}$ in~(b), $N_n^d(\log n)^{-C}$ in~(c)), every maximiser lies outside
+$\mathcal P_{\rm far}$, and $P_{p_0}(\sup_{\mathcal P_{\rm far}}L_n\ge-M)\to0$ for every $M$.
+\end{corollary}
+\noindent\emph{Proof.} In Section~\ref{F-sec:far-settings} of the complete supplement.
+
+
+\noindent With nuisance coordinates on grids (Theorem~\ref{thm:jointbeta}), the log-score bound in $\trem$ holds as $|\partial_{\trem}\log f|\le C$, and~\eqref{eq:far-bandgrid} at $(\tjet,\trem)$ follows from
+the condition at $(\tjet,\tremz)$ whenever $|\log f_{\tjet,\trem,h}-\log f_{\tjet,\tremz,h}|\le Ch^{\gamma'}$ on $B_h$, since $|\min\{x^2,1\}-\min\{y^2,1\}|\le2|x-y|$ for every level $a$.
+
+\subsection{Unknown smoothness: near and far regions combined}\label{sec:far-U}
+Every result with the smoothness unknown has the same proof: the likelihood theorem on the near region $\{|\beta-\beta_0|<C_0/\Lsc\}$ in centred coordinates (Corollary~\ref{cor:lk-near}), and Corollary~\ref{cor:far}
+on the far region. Theorem~\ref{thm:far-U} does this once, for maximum likelihood with the nuisance fixed or maximised, REML and profile likelihood, and the posterior.
+
+\emph{Setting.} $\tjet$ includes the smoothness $\beta$; $\Theta$ is a compact box containing $\tjetz$ in its interior and $\Theta'$ an open convex neighbourhood; with noise, $\tjet$ includes the noise variance and
+$\Theta$ is replaced by $\Theta\times S$, $S$ a compact subset of $(0,\infty)$. $H$ is a compact convex nuisance set containing $\tremz$ ($H=\{\tremz\}$ without nuisance), $\Lsc$ the logarithmic scale of one of the
+settings of Corollary~\ref{cor:far}, $C_{\min}=1$ on grids and $2$ otherwise, $\Theta_{\mathrm{near}}=\Theta\cap\{|\beta-\beta_0|<C_0/\Lsc\}$, and $u=\Delta_n^{-1}(\tjetc-\tjetcz)$ in centred coordinates.
+
+\begin{theorem}[Unknown smoothness]\label{thm:far-U}
+Assume:
+\begin{enumerate}[label=(U\arabic*)]
+\item (near region) for some $C_0\ge C_{\min}$, all the hypotheses of Section~\ref{sec:lk-hyp} hold with $U_n$ the image of $\Theta_{\mathrm{near}}$, $\mathcal U_n$ that of $\Theta'\cap\{|\beta-\beta_0|<2C_0/\Lsc\}$, and the
+nuisance set $H$;
+\item (far region) the bounds of Section~\ref{sec:far-brackets} hold on an open convex $\mathcal P'\supset\Theta\times H$, and the remaining hypotheses of Corollary~\ref{cor:far} in one of the settings (a)--(c), the band
+condition holding at every $(\tjet,\trem)\in\Theta\times H$.
+\end{enumerate}
+Let $H_1\subset H$ be closed and nonempty, and $\kappa$ as in Corollary~\ref{cor:far}. Then, under $P_0$:
+\begin{enumerate}[label=(\alph*)]
+\item (far region) with probability tending to one, $L_n\le-c\kappa$ on $\{|\beta-\beta_0|\ge C_{\min}/\Lsc\}\times H$, and every maximiser of the likelihood over $\Theta\times H_1$ lies in $\Theta_{\mathrm{near}}\times H_1$;
+\item (maximum likelihood) every maximiser over $\Theta\times H_1$ satisfies $\hat u=\Gamma_n^{-1}Z_n+o_P(1)$;
+\item (unknown mean) if the eigenvalues of $\Sigma_p$, $p\in\Theta\times H$, lie in $[n^{-C},n^C]$, then, with a mean as in Theorem~\ref{thm:lk-main}(e), every maximiser over $\Theta\times H_1$ of the restricted and of
+the profile likelihood satisfies $\hat u=\Gamma_n^{-1}Z_n+o_P(1)$ under every value of the mean;
+\item (posterior) if $\Delta_{n,\beta\beta}\Lsc\to0$ and $\Delta_{n,aa}\ge n^{-C}$ for every coordinate (for instance, if $\Delta_n\asymp\diag(I_n)^{-1/2}$ and the diagonal entries of $I_n$ are at most $n^C$), then, with the mean known and a prior $\pi(d\tjet)\,\pi_H(d\trem)$ on $\Theta\times H_1$ as in Theorem~\ref{thm:lk-main}(f) (the density of $\pi$ bounded,
+and continuous and positive at $\tjetz$, in raw coordinates), the conclusions of Theorem~\ref{thm:lk-main}(f) hold for the posterior on $\Theta\times H_1$.
+\end{enumerate}
+\end{theorem}
+\noindent\emph{Proof.} In Section~\ref{F-sec:far-U} of the complete supplement.
+
+
+\noindent \emph{Applications.} Theorems~\ref{thm:globalmle} and~\ref{thm:jointbeta} (grids), Proposition~\ref{prop:qumle} (quasi-uniform designs) and Proposition~\ref{prop:nlbeta}(c) (measurement error) verify (U1)--(U2);
+Proposition~\ref{prop:qureml} and Remark~\ref{F-rb-rem:beta} read off~(c) and~(d), and Section~\ref{sec:semipar} applies the theorem to an augmented family. The lower bound $\Delta_{n,aa}\ge n^{-C}$ of~(d) holds on grids, where $\Delta_h$ is comparable to the Whittle norming ($\Delta_{h,aa}^{-2}\asymp\int_{C_h}m_a^2\le h^{-C}$), and for the general-design
+norming $\Delta_n=\diag(I_n)^{-1/2}$, whose diagonal entries of $I_n$ are at most $n^C$.

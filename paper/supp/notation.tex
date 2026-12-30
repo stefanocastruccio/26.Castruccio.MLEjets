@@ -1,0 +1,104 @@
+\section{Notation and detailed setting}\label{sec:setting}
+\subsection{Data and notation}
+Let $D\subset\R^d$ be bounded, with nonempty interior and $|\partial D|=0$. For $h\in(0,1]$ the data are $Y(t)$, $t\in G_h=h\Z^d\cap D$,
+where $Y$ is a real stationary Gaussian field with mean zero and covariance $K_\theta(x)=\int e^{i\omega\cdot x}f_\theta(\omega)\,d\omega$,
+$\theta\in\Theta\subset\R^p$. Write $n=\#G_h$, so $nh^d\to|D|$. Let $\Sigma_\theta=(K_\theta(t-s))_{t,s\in G_h}$ and, for an integrable even
+function $g$, $\Sigma[g]=(K_g(t-s))_{t,s}$ with $K_g(x)=\int e^{i\omega\cdot x}g(\omega)\,d\omega$.
+
+Let $C_h=[-\pi/h,\pi/h)^d$ and $\Lambda_h^*=(2\pi/h)\Z^d$. The \emph{folding} of $g$ is $g_h(\omega)=\sum_{q\in\Z^d}g(\omega+2\pi q/h)$; it
+is $\Lambda_h^*$-periodic. For $a\in\C^{G_h}$ put $\hat a(\omega)=\sum_ta_te^{-i\omega\cdot t}$. Then, for $a,b\in\C^{G_h}$,
+\begin{equation}\label{eq:form}
+b^*\Sigma[g]a=\sum_{s,t}\bar b_sa_t\int e^{i\omega\cdot(s-t)}g(\omega)\,d\omega=\int_{\R^d}g\,\hat a\,\overline{\hat b}\,d\omega=\int_{C_h}g_h\,\hat a\,\overline{\hat b}\,d\omega .
+\end{equation}
+Since $C_h$ is the Voronoi cell of $0$ in $\Lambda_h^*$, $\dist(\omega,\Lambda_h^*)=|[\omega]|$, where $[\omega]$ is the representative of
+$\omega$ in $C_h$. For $\gamma\ge0$ we use the periodic envelopes
+\[
+m_\gamma(\omega)=(1+\dist(\omega,\Lambda_h^*))^{-\gamma},\qquad\text{so }m_\gamma(\omega)=(1+|\omega|)^{-\gamma}\text{ on }C_h .
+\]
+Since $\dist(\cdot,\Lambda_h^*)$ is $1$-Lipschitz, $m_\gamma(\omega+\xi)\le(1+|\xi|)^\gamma m_\gamma(\omega)$ for all $\omega,\xi$. We also
+write $w_\gamma(\omega)=(1+|\omega|)^{-\gamma}$ for the non-periodic envelope on $\R^d$; $w_\gamma=m_\gamma$ on $C_h$. As in the main text, $c$ and $C$ denote positive constants that may change from one occurrence to the next; $|B_1|$ and $|S^{d-1}|$ are the volume of the unit ball and the area of the unit sphere of $\R^d$. For operators on a
+Hilbert space, $\langle A,B\rangle_\HS=\tr(B^*A)$.
+Throughout, $D$ is also assumed to be contained in the closure of its interior; this is used in the statements about the field on $D$ (Sections~\ref{sec:lk-field}, \ref{sec:gdconditional} and~\ref{sec:nuisance}).
+
+\subsection{The assumptions of the main text}\label{sec:mainass}
+Section~\ref{M-sec:setting} of the main text summarises these assumptions in words. We write $T_n\subset D$ for the design, the set of the $n$ observation points. Assumptions~\ref{ass:ellip} and~\ref{ass:score} concern the model, Assumption~\ref{ass:design} the design, and Assumptions~\ref{ass:info} and~\ref{ass:ident} the model and the design together, through the information and the likelihood of the data; Assumptions~\ref{ass:infoeps} and~\ref{ass:identeps} are the versions of the last two with measurement error (Part~II of the main text).
+
+\begin{assumption}[Power-law decay]\label{ass:ellip}
+$\beta_0>d/2$, the spectral densities are even and continuous, and $c(1+|\omega|)^{-2\beta_0}\le f_{\tjetz,\tremz}(\omega)\le C(1+|\omega|)^{-2\beta_0}$.
+\end{assumption}
+\noindent The spectral density decays like the same power of $|\omega|$ in every direction.
+
+\begin{assumption}[Score bounds]\label{ass:score}
+\begin{enumerate}[label=(\alph*),ref=\theassumption(\alph*)]
+\item\label{ass:scorebounds} On $U\times H'$, where $U$ is a convex neighbourhood of $\tjetz$ and $H'$ an open convex set containing the set $H$ of nuisance values considered,
+$\log f$ is twice continuously differentiable in the parameters, with
+$|\partial_{\theta_j}\log f|\le Cw_{\gamma_j}$, $|\partial_\beta\log f+\log(1+|\omega|^2)|\le C$, $|\partial_{\trem}\log f|\le Cw_{\gamma'}$, and second derivatives bounded by
+$C w_aw_b$, where $w_a=w_{\gamma_j}$ for $a=\theta_j$ and $w_a=1$ for $\tau$ and $\beta$ (by $Cw_{\gamma'}$ for $\partial_{\trem}^2$). At $\tjetz$ and every $\trem\in H$, these functions are also differentiable in $\omega$, with gradients smaller by the factor
+$w_1$. At every $\trem\in H$, Assumption~\ref{ass:ellip} holds with constants not depending on $\trem$.
+\item\label{ass:regjet} The smoothness is known, there are no nuisance coordinates, $\log f$ varies slowly in frequency at the truth (its derivatives with respect to each coordinate of the frequency $\omega$ are at most $C/(1+|\omega|)$), and each jet coordinate $\theta_j$, of order $\gamma_j$, has score
+symbol $s_j=\partial_{\theta_j}\log f$ with $s_j(\omega)^2\sim A_j|\omega|^{-2\gamma_j}$ as $|\omega|\to\infty$, where $A_j>0$. For the minimax bound of Theorem~\ref{M-thm:designs}, the gradient bound and the bounds
+of~(a) hold with the same constants at every parameter value in a neighbourhood of the truth, not only at the truth.
+\end{enumerate}
+\end{assumption}
+\noindent (a) Each coordinate changes $\log f$ at high frequencies by at most the amount its order allows; (b) for the information constants, by exactly that amount.
+
+\begin{assumption}[Design]\label{ass:design}
+For every compact set $K$ in the interior of $D$, $\sup_{x\in K}\min_{t\in T_n}|x-t|\le n^{-1/d+o(1)}$.
+\end{assumption}
+\noindent The design has no large gaps: grids, jittered grids and, almost surely, independent uniform points qualify (Section~\ref{sec:quad}). Let $m_a$ be the envelope of the \emph{score symbol} $\partial_a\log f_\theta$ of
+the coordinate $a$ ($m_a=w_{\gamma_j}$ for $\theta_j$, $1$ for $\tau$, and $1+|\log\{(1+|\omega|)n^{-1/d}\}|$ for $\beta$), and $\mu_T$ the measure on frequencies, of total mass $n$, defined in Section~\ref{sec:tooltrace}.
+
+\begin{assumption}[Information of the right order]\label{ass:info}
+For all large $n$ and every jet coordinate $a$, $I_{n,aa}\ge c\int_{|\omega|\le n^{1/d}}m_a^2\,d\omega$, and the smallest eigenvalue of $\Gamma_n=\Delta_nI_n\Delta_n$, where $I_n$ is the Fisher information about $\tjet$ and $\Delta_n=\diag(I_n)^{-1/2}$, is at least $c$. If the smoothness is unknown, moreover
+$\int m_\beta^4\,d\mu_T\le Cn$ and the points of $T_n$ are at least $n^{-C}$ apart.
+\end{assumption}
+\noindent The information about each coordinate has the order allowed by the upper bound of Theorem~\ref{M-thm:designs} (for $\beta$, order $n$), and no coordinate is asymptotically a combination of the others;
+the cases in which this is proved are listed in Corollary~\ref{cor:verify}; on grids it follows from Theorem~\ref{M-thm:main2}(a).
+
+\begin{assumption}[Global identifiability]\label{ass:ident}
+The parameter set is $\Theta\times H$, with $\Theta$ a compact box containing $\tjetz$ in its interior and $H$ a compact convex set with nonempty interior (or a single point). Assumptions~\ref{ass:ellip} and~\ref{ass:scorebounds}
+hold uniformly on a neighbourhood of it, and the Kullback--Leibler divergence of the law of the data at $(\tjet,\tremz)$ from that at $(\tjetz,\tremz)$ is at least
+$c|\Delta_n^{-1}(\tjet-\tjetz)|^2-C$ for $\tjet\in\Theta$ and all large $n$.
+\end{assumption}
+\noindent The likelihood has no distant near-maximisers.
+
+With measurement error (Part~II of the main text), $N_n\asymp n^{1/(2\beta)}$ is the frequency at which the spectral density of the field falls to the level of the noise (Section~\ref{M-sec:part2}), $\tjetu{\epsilon}=(\tjet,\sigma_\epsilon^2)$, $I_n$ is the Fisher information about $\tjetu{\epsilon}$, and $m_a$ are the envelopes above, with $n^{1/d}$ replaced by $N_n$ in that of $\beta$.
+
+\begin{assumption}[Growth and nondegeneracy on grids]\label{ass:nondeg}
+Let $\tilde I_h$ be the Whittle information of Section~\ref{M-sec:part1}. Each diagonal entry of $\tilde I_h$ at the truth is at least a constant times the integral over $C_h$ of the square of the corresponding bound in
+Assumption~\ref{ass:scorebounds}, and, with $\Delta_h=\diag(\tilde I_h)^{-1/2}$ for the jet coordinates, $\Delta_h\tilde I_h\Delta_h\to\Gamma$, positive definite.
+\end{assumption}
+
+\begin{assumption}[Information of the right order, with noise]\label{ass:infoeps}
+For all large $n$ and every jet coordinate $a$, $I_{n,aa}\ge c\int_{|\omega|\le N_n}m_a^2\,d\omega$; $I_{n,\epsilon\epsilon}\ge cn$; and the smallest eigenvalue of $\Gamma_n=\Delta_nI_n\Delta_n$, $\Delta_n=\diag(I_n)^{-1/2}$, is at least
+$c$.
+\end{assumption}
+
+\begin{assumption}[Global identifiability, with noise]\label{ass:identeps}
+Assumption~\ref{ass:ident} holds for the law of the noisy data, with $\tjetu{\epsilon}$ in place of $\tjet$ and $\sigma_\epsilon^2$ in a compact subset of $(0,\infty)$.
+\end{assumption}
+
+\subsection{Coordinates}\label{sec:coords}
+The submitted paper \citep{Castruccio2026} shows that the laws of the field on $D$ for two parameter values are equivalent when their
+$d$-jets agree and mutually singular otherwise, and that the Fisher information of the field observed on $D$ is infinite exactly along
+directions that move the jet. Accordingly, we write the parameter as $(\tjet,\trem)$, where $\tjet$ collects \emph{jet coordinates},
+whose score symbols decay no faster than $|\omega|^{-d/2}$, and $\trem$ collects \emph{nuisance} coordinates, whose score symbols decay faster.
+Section~\ref{sec:known} treats $\tjet$ with the smoothness known and no nuisance, Section~\ref{sec:unknown} adds the smoothness to
+$\tjet$, and Section~\ref{sec:nuisance} adds $\trem$.
+
+\subsection{Three assumption schemas}\label{sec:schemas}
+The assumptions of the different settings are instances of three schemas, with the frequency scale $K$ of the setting ($K\asymp1/h$ on grids, with folded symbols on $C_h$; $K\asymp n^{1/d}$ on general and
+quasi-uniform designs; $K\asymp N_n$ with measurement error) and, with the smoothness unknown, in coordinates centred at $K$. The centring point matters only up to a bounded factor: changing $\Lsc=\log K$ by a bounded amount (for example $\frac1d\log n$, $\log(1/h)$ on a grid, or $\log N_n$ with measurement error) is a bounded linear change of coordinates, which leaves the rates and the efficiency statements unchanged.
+\begin{itemize}
+\item[$\mathrm{REG}$] (\emph{Regularity}) On a neighbourhood of the parameter set, $c(1+|\omega|)^{-2\beta}\le f\le C(1+|\omega|)^{-2\beta}$ with $2\beta>d$, $\beta$ the smoothness of the parameter, and the
+(log-)score bounds with envelopes $w_{\gamma_a}$ ($1+\log(1+|\omega|)$ for the smoothness) and their $\omega$-gradients with an extra factor $w_1$: Assumptions~\ref{ass:ellip} and~\ref{ass:scorebounds},
+\ref{ass:A}--\ref{ass:B}, \ref{ass:E}--\ref{ass:F}, \ref{ass:H}, \ref{ass:L}(i)--(ii), \ref{ass:J}(i)--(ii), \ref{ass:K}(i), \ref{ass:nlbeta}(i), and, at the level of the trace framework, \ref{ass:tr-density}.
+\item[$\mathrm{ND}_K$] (\emph{Nondegeneracy at scale $K$}) The score symbols are not much smaller than their envelopes up to $K$, and their normalised Gram matrix on $\{1\le|\omega|\le K\}$ (on grids, the
+normalised Whittle information) has eigenvalues bounded away from zero: Assumptions~\ref{ass:nondeg}, \ref{ass:C}, \ref{ass:G}, \ref{gd-ass:boundary}, \ref{ass:L}(iii), \ref{ass:nlnondeg}, \ref{ass:nlbeta}(ii).
+\item[$\mathrm{ID}_K$] (\emph{Identifiability at scale $K$}) $\int(f_{\tjet}/f_{\tjetz}-1)^2\ge cQ_K(\tjet)-C$ over the frequencies up to $K$ (on grids, of the folded ratio over $C_h$), $Q_K$ the squared
+local parameter at scale $K$: Assumptions~\ref{ass:global}, \ref{ass:D}, \ref{ass:J}(iii), \ref{ass:L}(iv), \ref{ass:nlglobal}, and, near the true smoothness, \ref{ass:K}(iii), \ref{ass:nlbeta}(iv) and the last
+sentence of \ref{ass:globalbeta}. With the smoothness unknown it comes with the separation on the band $\{K/2\le|\omega|\le K\}$ of Section~\ref{sec:far-settings} (Assumptions~\ref{ass:K}(ii), \ref{ass:nlbeta}(iii)).
+\end{itemize}
+$\mathrm{ND}_K$ gives the lower bounds on the information through Section~\ref{sec:tooltest}; $\mathrm{ID}_K$ gives the band part $B_n\ge c_1Q_n-C_1$ of hypothesis (ID1) of Proposition~\ref{prop:kl-ID},
+while the test-vector inequality of (ID1) comes from $\mathrm{REG}$ and the constructions (Proposition~\ref{prop:kl-ID}(c), or Lemma~\ref{lem:pc-lower} on grids); and $\mathrm{REG}$ gives the remaining hypotheses of
+Theorems~\ref{thm:lk-main} and~\ref{thm:far-U}.

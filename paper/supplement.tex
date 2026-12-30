@@ -1,0 +1,51 @@
+% Journal supplement (numbering S): core arguments and guide. Sources are generated in supp_core/ by tools/build_supplements.py; build with paper/build.sh.
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1in]{geometry}% JRSSB format: 12pt, A4; single-spaced (supplementary material)
+\usepackage[authoryear,round]{natbib}
+\usepackage{booktabs,enumitem,graphicx,longtable,caption,array}
+\usepackage{xr-hyper}
+\usepackage[colorlinks,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\externaldocument[M-]{main}
+\externaldocument[F-]{supplement_full}
+\input{macros}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\renewcommand{\theproposition}{S\arabic{proposition}}
+\renewcommand{\thelemma}{S\arabic{lemma}}
+\renewcommand{\thecorollary}{S\arabic{corollary}}
+\renewcommand{\theremark}{S\arabic{remark}}
+\renewcommand{\theexample}{S\arabic{example}}
+\renewcommand{\theconjecture}{S\arabic{conjecture}}
+\renewcommand{\theassumption}{S\arabic{assumption}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\title{Supplementary Material for ``Efficient estimation for Gaussian fields under infill asymptotics: a unified theory''}
+\author{Stefano Castruccio}
+\date{Draft, \today}
+
+\begin{document}
+\sloppy
+\maketitle
+\input{supp_core/guide}
+\input{supp_core/notation}
+\input{supp_core/outlines}
+\input{supp_core/tool_trace}
+\input{supp_core/tool_test}
+\input{supp_core/tool_kl}
+\input{supp_core/tool_lik}
+\input{supp_core/tool_far}
+\input{supp_core/part1}
+\input{supp_core/part3}
+\input{supp_core/part2}
+\input{supp_core/remlbvm}
+\input{supp_core/semipar}
+\input{supp_core/coverage}
+\input{supp_core/simulations}
+\input{supp_core/numerics_more}
+\input{supp_core/complements}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}
